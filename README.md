@@ -35,6 +35,8 @@ One glance, one card, one plant. Green means leave it alone. Orange means it nee
 - 🖼️ **Feels like a plant, not a spreadsheet.** Add a photo of your plant, and the card shows
   which room it lives in.
 - 📈 **Tap any row** to open the normal Home Assistant history for that sensor.
+- 🌍 **Your language.** The card follows the language of your Home Assistant, in 20 languages
+  (see below), including right-to-left Arabic.
 - 🎛️ **Visual editor.** Pick sensors from a list. No YAML required (YAML works too).
 - 🔋 **Battery included.** Know when the sensor itself needs a new coin cell.
 - 🔒 **Private by design.** No cloud, no account, no outside requests. Everything runs inside
@@ -45,6 +47,22 @@ One glance, one card, one plant. Green means leave it alone. Orange means it nee
 ![Three species side by side on a light dashboard](https://raw.githubusercontent.com/smart-home-guide-blog/ha-plant-care-card/main/docs/screenshot-species.png)
 
 ![The same three cards on a dark dashboard](https://raw.githubusercontent.com/smart-home-guide-blog/ha-plant-care-card/main/docs/screenshot-dark.png)
+
+### 🌍 Your language
+
+The card uses the language you set in Home Assistant:
+
+English · 简体中文 · 繁體中文 · हिन्दी · Español · Français · العربية · বাংলা · Português · Русский ·
+日本語 · Deutsch · Polski · Italiano · 한국어 · Türkçe · Bahasa Indonesia · Nederlands · Українська ·
+Tiếng Việt
+
+Any other language falls back to English. Numbers follow your language too (21,5 °C in Polish,
+12 000 lx). Plant names stay in English and Latin.
+
+The translations were written with AI and have **not** been reviewed by native speakers, so some
+wording may be off. Corrections are very welcome: each language is one small file in
+[`src/locales/`](src/locales/), and a missing string will not compile. To add a language, copy
+`en.ts`, translate it and register it in `src/i18n.ts`.
 
 ## 🚀 Install in a few clicks
 

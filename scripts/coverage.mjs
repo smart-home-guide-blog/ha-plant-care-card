@@ -47,8 +47,7 @@ const result = spawnSync(
     `--test-coverage-lines=${MIN_LINES}`,
     `--test-coverage-branches=${MIN_BRANCHES}`,
     `--test-coverage-functions=${MIN_FUNCTIONS}`,
-    "tests/card.test.mjs",
-    "tests/card-interaction.test.mjs",
+    "tests/*.test.mjs",
   ],
   { stdio: "inherit", env: { ...process.env, PLANT_BUNDLE: OUT_FILE } },
 );

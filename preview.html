@@ -32,6 +32,13 @@ if (params.get("theme") === "dark") {
 }
 const LANGUAGE = params.get("lang") || "en";
 const VIEW = params.get("view") || "states";
+// For README screenshots: ?bare=1 hides the page chrome, ?only=healthy,dry picks the example cards.
+const ONLY = (params.get("only") || "").split(",").filter(Boolean);
+if (params.get("bare")) {
+  for (const el of document.querySelectorAll("h1, p.note, #picker")) {
+    el.hidden = true;
+  }
+}
 
 const READINGS = {
   healthy: { moisture: 42, temperature: 21.5, illuminance: 6000, conductivity: 900, battery: 100 },
@@ -92,7 +99,9 @@ fetch("data/species.json").then((r) => r.json()).then((all) => {
   for (const [key, value] of Object.entries(species)) {
     select.add(new Option(value.name, key));
   }
-  const cards = Object.keys(READINGS).map((key) => ({ key, card: addCard(grid, TITLES[key]) }));
+  const cards = Object.keys(READINGS)
+    .filter((key) => ONLY.length === 0 || ONLY.includes(key))
+    .map((key) => ({ key, card: addCard(grid, TITLES[key]) }));
   function draw() {
     for (const { key, card } of cards) {
       configure(card, key === "mixed" ? "Window sill" : "My plant", select.value, key);
