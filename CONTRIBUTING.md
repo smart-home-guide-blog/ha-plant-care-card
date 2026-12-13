@@ -22,7 +22,7 @@ Thanks for helping. The most useful contribution is a new plant. 🪴
    Replace every `<from source>` with a number from your source. The block shows the shape only.
 
 3. Leave out a parameter the source does not give. Do not estimate it.
-4. Run `node --test tests/species.test.mjs` and `node scripts/build.mjs`, then commit the rebuilt
+4. Run `npm ci` once, then `npm run verify` (lint, typecheck, build, tests, version check), and commit the rebuilt
    `dist/ha-plant-care-card.js` together with your change.
 5. Open `preview.html?view=species` through a static server to see every species at once.
 
@@ -31,7 +31,7 @@ That rule is the whole point of this card.
 
 ## Change the card
 
-- Edit `src/ha-plant-care-card.js`, run `node scripts/build.mjs`, commit the rebuilt `dist/` file.
+- Edit `src/ha-plant-care-card.ts`, run `npm run verify`, commit the rebuilt `dist/` file. `npm run lint:fix` fixes formatting. Open `preview.html` over a local web server after `npm run build` to see the card with mock data.
   CI fails when `dist/` does not match the source.
 - Try it without Home Assistant: serve the repository root with any static server and open
   `preview.html` (add `?theme=dark` to check dark dashboards).

@@ -1,11 +1,15 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { build } from "esbuild";
 
-const SPECIES_PATH = "data/species.json";
-const CARD_SOURCE_PATH = "src/ha-plant-care-card.js";
-const BUNDLE_PATH = "dist/ha-plant-care-card.js";
-
-const species = JSON.parse(readFileSync(SPECIES_PATH, "utf8"));
-const source = readFileSync(CARD_SOURCE_PATH, "utf8");
-
-mkdirSync("dist", { recursive: true });
-writeFileSync(BUNDLE_PATH, `window.__PLANT_CARE_SPECIES__ = ${JSON.stringify(species)};\n${source}`);
+// One readable file, no minification: HACS users and reviewers can read what they install.
+// The species table is imported from data/species.json and bundled, so the card makes no request.
+await build({
+  entryPoints: ["src/ha-plant-care-card.ts"],
+  outfile: "dist/ha-plant-care-card.js",
+  bundle: true,
+  format: "iife",
+  target: "es2022",
+  platform: "browser",
+  charset: "utf8",
+  legalComments: "none",
+  logLevel: "warning",
+});

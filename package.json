@@ -11,14 +11,18 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p .",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "test": "node --test tests/species.test.mjs tests/card.test.mjs",
     "check:version": "node scripts/check-version.mjs",
-    "verify": "npm run lint && npm run build && npm test && npm run check:version"
+    "verify": "npm run lint && npm run typecheck && npm run build && npm test && npm run check:version"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9"
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "22.20.7",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
   },
   "engines": {
     "node": ">=22"

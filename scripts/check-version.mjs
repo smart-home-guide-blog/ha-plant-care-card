@@ -6,8 +6,8 @@ import { readFileSync } from "node:fs";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
 const pkg = JSON.parse(read("package.json")).version;
-const source = read("src/ha-plant-care-card.js").match(/const CARD_VERSION = "([^"]+)"/)?.[1];
-const bundle = read("dist/ha-plant-care-card.js").match(/const CARD_VERSION = "([^"]+)"/)?.[1];
+const source = read("src/ha-plant-care-card.ts").match(/(?:const|var) CARD_VERSION = "([^"]+)"/)?.[1];
+const bundle = read("dist/ha-plant-care-card.js").match(/(?:const|var) CARD_VERSION = "([^"]+)"/)?.[1];
 const changelog = read("CHANGELOG.md").match(/^## \[?v?(\d+\.\d+\.\d+)/m)?.[1];
 
 const found = {

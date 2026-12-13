@@ -1,14 +1,67 @@
+import speciesData from "../data/species.json";
+
+type Param = "moisture" | "temperature" | "illuminance" | "conductivity";
+type SensorKey = Param | "battery";
+type Status = "ok" | "low" | "high" | "unknown";
+
+interface Range {
+  min?: number;
+  max?: number;
+  unit?: string;
+}
+
+type Species = Partial<Record<Param, Range>> & {
+  name: string;
+  source?: string;
+  placeholder?: boolean;
+};
+
+interface HassState {
+  state: string;
+  attributes: { unit_of_measurement?: string; device_class?: string };
+}
+
+interface Hass {
+  states: Record<string, HassState>;
+  entities?: Record<string, { area_id?: string; device_id?: string }>;
+  devices?: Record<string, { area_id?: string }>;
+  areas?: Record<string, { name?: string }>;
+  callWS<T>(message: Record<string, unknown>): Promise<T>;
+}
+
+type CardConfig = Partial<Record<SensorKey, string>> & {
+  type?: string;
+  name?: string;
+  species?: string;
+  image?: string | { media_content_id?: string };
+};
+
+interface HaForm extends HTMLElement {
+  hass?: Hass;
+  data?: CardConfig;
+  schema?: unknown[];
+  computeLabel?: (schema: { name: string }) => string;
+}
+
+declare global {
+  interface Window {
+    customCards?: unknown[];
+  }
+}
+
 const CARD_TAG = "ha-plant-care-card";
 const EDITOR_TAG = "ha-plant-care-card-editor";
 const CARD_VERSION = "0.5.1";
 
-// Injected by scripts/build.mjs (bundle) or by preview.html (dev).
-const SPECIES = window.__PLANT_CARE_SPECIES__ ?? {};
+// The species table is bundled at build time. Keys starting with "_" are notes, not plants.
+const SPECIES = Object.fromEntries(
+  Object.entries(speciesData).filter(([key]) => !key.startsWith("_")),
+) as unknown as Record<string, Species>;
 
-const PARAMS = ["moisture", "temperature", "illuminance", "conductivity"];
-const SENSOR_KEYS = [...PARAMS, "battery"];
+const PARAMS: readonly Param[] = ["moisture", "temperature", "illuminance", "conductivity"];
+const SENSOR_KEYS: readonly SensorKey[] = [...PARAMS, "battery"];
 
-const LABELS = {
+const LABELS: Record<SensorKey, string> = {
   moisture: "Soil moisture",
   temperature: "Temperature",
   illuminance: "Light",
@@ -66,7 +119,15 @@ const ACTION_ICONS = {
   flush: `${SVG_ACTION_OPEN}${DROP_PATH}<path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>`,
 };
 
-const ADVICE = {
+type ActionIcon = keyof typeof ACTION_ICONS;
+
+interface Advice {
+  icon: ActionIcon;
+  title: string;
+  detail: string;
+}
+
+const ADVICE: Record<Param, Record<"low" | "high", Advice>> = {
   moisture: {
     low: { icon: "waterAdd", title: "Water the plant", detail: "The soil is drier than this species likes." },
     high: { icon: "waterStop", title: "Let the soil dry out", detail: "Hold off watering and check drainage." },
@@ -89,7 +150,7 @@ const ADVICE = {
   },
 };
 
-function escapeHtml(text) {
+function escapeHtml(text: unknown): string {
   return String(text ?? "").replace(
     /[&<>"']/g,
     (char) =>
@@ -99,11 +160,11 @@ function escapeHtml(text) {
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#39;",
-      })[char],
+      })[char] ?? char,
   );
 }
 
-function evaluate(rawState, range) {
+function evaluate(rawState: string, range: Range | undefined): Status {
   if (UNAVAILABLE_STATES.includes(String(rawState).toLowerCase()) || !range) {
     return STATUS_UNKNOWN;
   }
@@ -120,7 +181,7 @@ function evaluate(rawState, range) {
   return STATUS_OK;
 }
 
-function formatRange(range) {
+function formatRange(range: Range): string {
   const unit = escapeHtml(range.unit ?? "");
   const hasMin = typeof range.min === "number";
   const hasMax = typeof range.max === "number";
@@ -130,11 +191,13 @@ function formatRange(range) {
   return hasMin ? `at least ${range.min} ${unit}` : `up to ${range.max} ${unit}`;
 }
 
-function isBounded(range) {
-  return Boolean(range) && typeof range.min === "number" && typeof range.max === "number" && range.max !== range.min;
+function isBounded(range: Range | undefined): range is Range & { min: number; max: number } {
+  return (
+    range !== undefined && typeof range.min === "number" && typeof range.max === "number" && range.max !== range.min
+  );
 }
 
-function markerPercent(rawState, range) {
+function markerPercent(rawState: string, range: Range | undefined): number {
   const value = Number.parseFloat(rawState);
   if (Number.isNaN(value) || !isBounded(range)) {
     return 50;
@@ -144,20 +207,24 @@ function markerPercent(rawState, range) {
 }
 
 function speciesOptions() {
-  return Object.entries(SPECIES)
-    .filter(([key]) => !key.startsWith("_"))
-    .map(([key, value]) => ({ value: key, label: value.name }));
+  return Object.entries(SPECIES).map(([key, value]) => ({ value: key, label: value.name }));
 }
 
 class PlantCareCard extends HTMLElement {
+  // Both are always set before _render() does anything: it returns early until setConfig and hass have run.
+  _config!: CardConfig;
+  _hass!: Hass;
+  _imageCache?: { id: string; url: string; expiresAt: number };
+  _imageResolving = false;
+
   static getConfigElement() {
     return document.createElement(EDITOR_TAG);
   }
 
-  static getStubConfig(hass) {
-    const find = (deviceClass) =>
+  static getStubConfig(hass: Hass): CardConfig {
+    const find = (deviceClass: string) =>
       Object.keys(hass.states).find(
-        (id) => id.startsWith("sensor.") && hass.states[id].attributes.device_class === deviceClass,
+        (id) => id.startsWith("sensor.") && hass.states[id]?.attributes.device_class === deviceClass,
       );
     return {
       name: "My plant",
@@ -168,7 +235,7 @@ class PlantCareCard extends HTMLElement {
     };
   }
 
-  setConfig(config) {
+  setConfig(config: CardConfig): void {
     if (!SENSOR_KEYS.some((key) => config[key])) {
       throw new Error("Select at least one sensor entity");
     }
@@ -176,7 +243,7 @@ class PlantCareCard extends HTMLElement {
     this._render();
   }
 
-  set hass(hass) {
+  set hass(hass: Hass) {
     this._hass = hass;
     this._render();
   }
@@ -185,7 +252,7 @@ class PlantCareCard extends HTMLElement {
     return 6;
   }
 
-  _mediaSourceId() {
+  _mediaSourceId(): string | null {
     const image = this._config.image;
     if (image && typeof image === "object") {
       return image.media_content_id ?? null;
@@ -193,7 +260,7 @@ class PlantCareCard extends HTMLElement {
     return typeof image === "string" && image.startsWith("media-source://") ? image : null;
   }
 
-  _imageSource() {
+  _imageSource(): string {
     const mediaId = this._mediaSourceId();
     if (!mediaId) {
       return typeof this._config.image === "string" ? this._config.image : "";
@@ -205,7 +272,7 @@ class PlantCareCard extends HTMLElement {
     if (!this._imageResolving) {
       this._imageResolving = true;
       this._hass
-        .callWS({
+        .callWS<{ url: string }>({
           type: "media_source/resolve_media",
           media_content_id: mediaId,
           expires: MEDIA_URL_LIFETIME_SECONDS,
@@ -224,13 +291,13 @@ class PlantCareCard extends HTMLElement {
     return cached?.id === mediaId ? cached.url : "";
   }
 
-  _ensureShadow() {
+  _ensureShadow(): ShadowRoot {
     if (this.shadowRoot) {
-      return;
+      return this.shadowRoot;
     }
-    this.attachShadow({ mode: "open" });
-    const openMoreInfo = (event) => {
-      const row = event.target.closest("[data-entity]");
+    const root = this.attachShadow({ mode: "open" });
+    const openMoreInfo = (event: Event) => {
+      const row = (event.target as Element | null)?.closest<HTMLElement>("[data-entity]");
       if (!row) {
         return;
       }
@@ -243,20 +310,23 @@ class PlantCareCard extends HTMLElement {
         }),
       );
     };
-    this.shadowRoot.addEventListener("click", openMoreInfo);
-    this.shadowRoot.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
+    root.addEventListener("click", openMoreInfo);
+    root.addEventListener("keydown", (event) => {
+      const { key } = event as KeyboardEvent;
+      if (key === "Enter" || key === " ") {
         openMoreInfo(event);
       }
     });
+    return root;
   }
 
-  _areaName() {
+  _areaName(): string | null {
     const { entities, devices, areas } = this._hass;
     for (const key of SENSOR_KEYS) {
       const entityId = this._config[key];
       const entry = entityId ? entities?.[entityId] : undefined;
-      const areaId = entry?.area_id ?? devices?.[entry?.device_id]?.area_id;
+      const deviceId = entry?.device_id;
+      const areaId = entry?.area_id ?? (deviceId ? devices?.[deviceId]?.area_id : undefined);
       const name = areaId ? areas?.[areaId]?.name : undefined;
       if (name) {
         return name;
@@ -265,7 +335,7 @@ class PlantCareCard extends HTMLElement {
     return null;
   }
 
-  _readSensor(key) {
+  _readSensor(key: SensorKey): { value: string; unit: string } {
     const entityId = this._config[key];
     const state = entityId ? this._hass.states[entityId] : undefined;
     return {
@@ -274,13 +344,13 @@ class PlantCareCard extends HTMLElement {
     };
   }
 
-  _render() {
+  _render(): void {
     if (!this._config || !this._hass) {
       return;
     }
-    this._ensureShadow();
+    const root = this._ensureShadow();
     const config = this._config;
-    const species = SPECIES[config.species];
+    const species = config.species ? SPECIES[config.species] : undefined;
     const rows = PARAMS.filter((param) => config[param]).map((param) => {
       const { value, unit } = this._readSensor(param);
       const range = species?.[param];
@@ -288,9 +358,8 @@ class PlantCareCard extends HTMLElement {
     });
     const problems = rows.filter((row) => row.status === STATUS_LOW || row.status === STATUS_HIGH);
     const battery = config.battery ? this._readSensor("battery") : null;
-    const hasBattery = battery && !UNAVAILABLE_STATES.includes(String(battery.value).toLowerCase());
 
-    let summary;
+    let summary: string;
     if (!species) {
       summary = `<div class="summary info">${ICONS.unknown}Pick a species in the card editor to compare.</div>`;
     } else if (problems.length === 0) {
@@ -331,9 +400,10 @@ class PlantCareCard extends HTMLElement {
     const photo = imageSource
       ? `<img src="${escapeHtml(imageSource)}" alt="${escapeHtml(config.name ?? "Plant")}">`
       : `<div class="ph" aria-hidden="true">\u{1F331}</div>`;
-    const batteryHtml = hasBattery
-      ? `<span class="lbl"><span class="ico">${ICONS.battery}</span>Sensor battery ${escapeHtml(battery.value)} ${escapeHtml(battery.unit)}</span>`
-      : "";
+    const batteryHtml =
+      battery && !UNAVAILABLE_STATES.includes(battery.value.toLowerCase())
+        ? `<span class="lbl"><span class="ico">${ICONS.battery}</span>Sensor battery ${escapeHtml(battery.value)} ${escapeHtml(battery.unit)}</span>`
+        : "";
     let notice = "";
     if (species?.placeholder) {
       notice = "Species ranges are example values, not verified.";
@@ -344,7 +414,7 @@ class PlantCareCard extends HTMLElement {
     const areaHtml = areaName ? `<span class="area">${ICONS.pin}${escapeHtml(areaName)}</span>` : "";
     const noticeHtml = notice ? `<div class="notice">${notice}</div>` : "";
 
-    this.shadowRoot.innerHTML = `
+    root.innerHTML = `
       <style>
         :host { display:block; }
         .card { background: var(--ha-card-background, var(--card-background-color, #fff)); border-radius: var(--ha-card-border-radius, 14px);
@@ -402,20 +472,24 @@ class PlantCareCard extends HTMLElement {
 }
 
 class PlantCareCardEditor extends HTMLElement {
-  setConfig(config) {
+  _config?: CardConfig;
+  _hass?: Hass;
+  _form?: HaForm;
+
+  setConfig(config: CardConfig): void {
     this._config = config;
     this._render();
   }
 
-  set hass(hass) {
+  set hass(hass: Hass) {
     this._hass = hass;
     if (this._form) {
       this._form.hass = hass;
     }
   }
 
-  _schema() {
-    const entity = (name, deviceClass) => ({
+  _schema(): unknown[] {
+    const entity = (name: SensorKey, deviceClass?: string) => ({
       name,
       selector: { entity: { domain: "sensor", ...(deviceClass ? { device_class: deviceClass } : {}) } },
     });
@@ -431,30 +505,33 @@ class PlantCareCardEditor extends HTMLElement {
     ];
   }
 
-  _render() {
+  _render(): void {
     if (!this._form) {
-      this._form = document.createElement("ha-form");
-      this._form.computeLabel = (schema) =>
-        ({
-          name: "Plant name",
-          species: "Species",
-          image: "Photo (choose or upload an image)",
-          moisture: "Soil moisture sensor",
-          temperature: "Temperature sensor",
-          illuminance: "Light sensor",
-          conductivity: "Nutrients (conductivity) sensor",
-          battery: "Sensor battery",
-        })[schema.name] ?? schema.name;
-      this._form.addEventListener("value-changed", (event) => {
+      const form: HaForm = document.createElement("ha-form");
+      this._form = form;
+      form.computeLabel = (schema) =>
+        (
+          ({
+            name: "Plant name",
+            species: "Species",
+            image: "Photo (choose or upload an image)",
+            moisture: "Soil moisture sensor",
+            temperature: "Temperature sensor",
+            illuminance: "Light sensor",
+            conductivity: "Nutrients (conductivity) sensor",
+            battery: "Sensor battery",
+          }) as Record<string, string>
+        )[schema.name] ?? schema.name;
+      form.addEventListener("value-changed", (event) => {
         this.dispatchEvent(
           new CustomEvent("config-changed", {
-            detail: { config: event.detail.value },
+            detail: { config: (event as CustomEvent<{ value: CardConfig }>).detail.value },
             bubbles: true,
             composed: true,
           }),
         );
       });
-      this.appendChild(this._form);
+      this.appendChild(form);
     }
     this._form.hass = this._hass;
     this._form.data = this._config;
