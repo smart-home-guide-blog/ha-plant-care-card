@@ -53,8 +53,8 @@ test("a species the integration does not hold yet is requested once, then shown"
   assert.match(html(card), /Loading species data from Open Plantbook/);
   assert.match(html(card), /monstera deliciosa/, "the requested name is shown while loading");
 
-  card.hass = fakeHass(SENSORS, () => assert.fail("a second update must not ask again"));
-  card.hass = hass;
+  // Another update while the first answer is still on its way must not ask a second time.
+  card.hass = { ...hass, states: { ...SENSORS, "sensor.other": sensor(1) } };
   await flush();
 
   assert.deepEqual(
