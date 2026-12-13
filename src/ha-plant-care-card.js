@@ -31,11 +31,14 @@ const MEDIA_URL_RETRY_MS = 60 * 1000;
 const BAR_ZONE_START_PERCENT = 25;
 const BAR_ZONE_WIDTH_PERCENT = 50;
 
-const SVG_OPEN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+const SVG_OPEN =
+  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
 const SVG_ACTION_OPEN = SVG_OPEN.replace('width="18" height="18"', 'width="26" height="26"');
 const DROP_PATH = '<path d="M12 3C12 3 5.5 10.5 5.5 15a6.5 6.5 0 0 0 13 0C18.5 10.5 12 3 12 3z"/>';
-const SUN_PATH = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
-const LEAF_PATH = '<path d="M20 4C10 4 4 9 4 16c0 1.5.4 2.9 1 4 1.1.6 2.5 1 4 1 7 0 11-6 11-17z"/><path d="M4 20c2-5 5-8 9-10"/>';
+const SUN_PATH =
+  '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const LEAF_PATH =
+  '<path d="M20 4C10 4 4 9 4 16c0 1.5.4 2.9 1 4 1.1.6 2.5 1 4 1 7 0 11-6 11-17z"/><path d="M4 20c2-5 5-8 9-10"/>';
 
 const ICONS = {
   moisture: `${SVG_OPEN}${DROP_PATH}</svg>`,
@@ -74,7 +77,11 @@ const ADVICE = {
   },
   illuminance: {
     low: { icon: "sunAdd", title: "Give it more light", detail: "Move it closer to a window or add a grow light." },
-    high: { icon: "shade", title: "Shade it from direct sun", detail: "Move it back from the window or use a curtain." },
+    high: {
+      icon: "shade",
+      title: "Shade it from direct sun",
+      detail: "Move it back from the window or use a curtain.",
+    },
   },
   conductivity: {
     low: { icon: "feed", title: "Fertilize lightly", detail: "Nutrient level in the soil is low." },
@@ -83,9 +90,17 @@ const ADVICE = {
 };
 
 function escapeHtml(text) {
-  return String(text ?? "").replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-  })[char]);
+  return String(text ?? "").replace(
+    /[&<>"']/g,
+    (char) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[char],
+  );
 }
 
 function evaluate(rawState, range) {
@@ -140,9 +155,10 @@ class PlantCareCard extends HTMLElement {
   }
 
   static getStubConfig(hass) {
-    const find = (deviceClass) => Object.keys(hass.states).find(
-      (id) => id.startsWith("sensor.") && hass.states[id].attributes.device_class === deviceClass,
-    );
+    const find = (deviceClass) =>
+      Object.keys(hass.states).find(
+        (id) => id.startsWith("sensor.") && hass.states[id].attributes.device_class === deviceClass,
+      );
     return {
       name: "My plant",
       species: speciesOptions()[0]?.value,
@@ -188,18 +204,22 @@ class PlantCareCard extends HTMLElement {
     }
     if (!this._imageResolving) {
       this._imageResolving = true;
-      this._hass.callWS({
-        type: "media_source/resolve_media",
-        media_content_id: mediaId,
-        expires: MEDIA_URL_LIFETIME_SECONDS,
-      }).then(({ url }) => {
-        this._imageCache = { id: mediaId, url, expiresAt: Date.now() + MEDIA_URL_REFRESH_MS };
-      }).catch(() => {
-        this._imageCache = { id: mediaId, url: "", expiresAt: Date.now() + MEDIA_URL_RETRY_MS };
-      }).finally(() => {
-        this._imageResolving = false;
-        this._render();
-      });
+      this._hass
+        .callWS({
+          type: "media_source/resolve_media",
+          media_content_id: mediaId,
+          expires: MEDIA_URL_LIFETIME_SECONDS,
+        })
+        .then(({ url }) => {
+          this._imageCache = { id: mediaId, url, expiresAt: Date.now() + MEDIA_URL_REFRESH_MS };
+        })
+        .catch(() => {
+          this._imageCache = { id: mediaId, url: "", expiresAt: Date.now() + MEDIA_URL_RETRY_MS };
+        })
+        .finally(() => {
+          this._imageResolving = false;
+          this._render();
+        });
     }
     return cached?.id === mediaId ? cached.url : "";
   }
@@ -215,9 +235,13 @@ class PlantCareCard extends HTMLElement {
         return;
       }
       event.preventDefault();
-      this.dispatchEvent(new CustomEvent("hass-more-info", {
-        detail: { entityId: row.dataset.entity }, bubbles: true, composed: true,
-      }));
+      this.dispatchEvent(
+        new CustomEvent("hass-more-info", {
+          detail: { entityId: row.dataset.entity },
+          bubbles: true,
+          composed: true,
+        }),
+      );
     };
     this.shadowRoot.addEventListener("click", openMoreInfo);
     this.shadowRoot.addEventListener("keydown", (event) => {
@@ -282,22 +306,26 @@ class PlantCareCard extends HTMLElement {
       summary = `<div class="summary warn">${ICONS.warn}${problems.length === 1 ? "1 thing needs attention." : `${problems.length} things need attention.`}</div>`;
     }
 
-    const rowsHtml = rows.map((row) => {
-      const action = (row.status === STATUS_LOW || row.status === STATUS_HIGH) ? ADVICE[row.param][row.status] : null;
-      const advice = action
-        ? `<div class="advice"><span class="aico">${ACTION_ICONS[action.icon]}</span><div><div class="atitle">${action.title}</div><div class="adetail">${action.detail}</div></div></div>`
-        : "";
-      const rangeText = row.range ? formatRange(row.range) : "no species data";
-      const shown = row.status === STATUS_UNKNOWN && UNAVAILABLE_STATES.includes(String(row.value).toLowerCase())
-        ? "–" : `${escapeHtml(row.value)} ${escapeHtml(row.unit)}`;
-      return `
+    const rowsHtml = rows
+      .map((row) => {
+        const action = row.status === STATUS_LOW || row.status === STATUS_HIGH ? ADVICE[row.param][row.status] : null;
+        const advice = action
+          ? `<div class="advice"><span class="aico">${ACTION_ICONS[action.icon]}</span><div><div class="atitle">${action.title}</div><div class="adetail">${action.detail}</div></div></div>`
+          : "";
+        const rangeText = row.range ? formatRange(row.range) : "no species data";
+        const shown =
+          row.status === STATUS_UNKNOWN && UNAVAILABLE_STATES.includes(String(row.value).toLowerCase())
+            ? "–"
+            : `${escapeHtml(row.value)} ${escapeHtml(row.unit)}`;
+        return `
         <div class="row ${row.status}">
           <div class="head" role="button" tabindex="0" data-entity="${escapeHtml(config[row.param])}" aria-label="${LABELS[row.param]}, show history"><span class="lbl"><span class="ico">${ICONS[row.param]}</span>${LABELS[row.param]}</span><span class="val"><b>${shown}</b><span class="hist">${ICONS.history}</span></span></div>
           ${isBounded(row.range) ? `<div class="bar"><div class="zone"></div><div class="tick" style="left:${markerPercent(row.value, row.range)}%"></div></div>` : ""}
           <div class="meta"><span>ideal ${rangeText}</span><span class="tag">${ICONS[row.status]}${row.status}</span></div>
           ${advice}
         </div>`;
-    }).join("");
+      })
+      .join("");
 
     const imageSource = this._imageSource();
     const photo = imageSource
@@ -406,20 +434,25 @@ class PlantCareCardEditor extends HTMLElement {
   _render() {
     if (!this._form) {
       this._form = document.createElement("ha-form");
-      this._form.computeLabel = (schema) => ({
-        name: "Plant name",
-        species: "Species",
-        image: "Photo (choose or upload an image)",
-        moisture: "Soil moisture sensor",
-        temperature: "Temperature sensor",
-        illuminance: "Light sensor",
-        conductivity: "Nutrients (conductivity) sensor",
-        battery: "Sensor battery",
-      })[schema.name] ?? schema.name;
+      this._form.computeLabel = (schema) =>
+        ({
+          name: "Plant name",
+          species: "Species",
+          image: "Photo (choose or upload an image)",
+          moisture: "Soil moisture sensor",
+          temperature: "Temperature sensor",
+          illuminance: "Light sensor",
+          conductivity: "Nutrients (conductivity) sensor",
+          battery: "Sensor battery",
+        })[schema.name] ?? schema.name;
       this._form.addEventListener("value-changed", (event) => {
-        this.dispatchEvent(new CustomEvent("config-changed", {
-          detail: { config: event.detail.value }, bubbles: true, composed: true,
-        }));
+        this.dispatchEvent(
+          new CustomEvent("config-changed", {
+            detail: { config: event.detail.value },
+            bubbles: true,
+            composed: true,
+          }),
+        );
       });
       this.appendChild(this._form);
     }
@@ -440,4 +473,8 @@ window.customCards.push({
   preview: false,
 });
 
-console.info(`%c PLANT-CARE-CARD %c ${CARD_VERSION} `, "color:white;background:#2e7d32;font-weight:700", "color:#2e7d32");
+console.info(
+  `%c PLANT-CARE-CARD %c ${CARD_VERSION} `,
+  "color:white;background:#2e7d32;font-weight:700",
+  "color:#2e7d32",
+);

@@ -15,7 +15,7 @@
   body.dark { background:#111; --card-background-color:#1c1c1c; --primary-text-color:#e1e1e1;
     --secondary-text-color:#9b9b9b; --secondary-background-color:#2c2c2c; --divider-color:rgba(225,225,225,.12); }
   body.dark h1, body.dark label { color:#e1e1e1; }
-  body.dark p.note, body.dark .cap { color:#9b9b9b !important; }
+  body.dark p.note, body.dark .cap { color:#9b9b9b; }
 </style>
 </head>
 <body>
@@ -43,7 +43,7 @@ const UNITS = { moisture: "%", temperature: "°C", illuminance: "lx", conductivi
 function makeHass(reading) {
   const states = {};
   for (const key of Object.keys(reading)) {
-    states["sensor.mock_" + key] = { state: String(reading[key]), attributes: { unit_of_measurement: UNITS[key] } };
+    states[`sensor.mock_${key}`] = { state: String(reading[key]), attributes: { unit_of_measurement: UNITS[key] } };
   }
   return { states, language: LANGUAGE };
 }
@@ -64,7 +64,7 @@ function configure(card, name, speciesKey, readingKey) {
   card.setConfig({
     name,
     species: speciesKey,
-    ...Object.fromEntries(Object.keys(READINGS[readingKey]).map((p) => [p, "sensor.mock_" + p])),
+    ...Object.fromEntries(Object.keys(READINGS[readingKey]).map((p) => [p, `sensor.mock_${p}`])),
   });
   card.hass = makeHass(READINGS[readingKey]);
 }
@@ -73,7 +73,7 @@ fetch("data/species.json").then((r) => r.json()).then((all) => {
   window.__PLANT_CARE_SPECIES__ = all;
   const species = Object.fromEntries(Object.entries(all).filter(([k]) => !k.startsWith("_")));
   const script = document.createElement("script");
-  script.src = "src/ha-plant-care-card.js?t=" + Date.now();
+  script.src = `src/ha-plant-care-card.js?t=${Date.now()}`;
   document.head.append(script);
   return new Promise((resolve) => { script.onload = () => resolve(species); });
 }).then((species) => {

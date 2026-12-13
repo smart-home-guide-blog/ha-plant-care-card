@@ -9,4 +9,3 @@ const source = readFileSync(CARD_SOURCE_PATH, "utf8");
 
 mkdirSync("dist", { recursive: true });
 writeFileSync(BUNDLE_PATH, `window.__PLANT_CARE_SPECIES__ = ${JSON.stringify(species)};\n${source}`);
-console.log(`Wrote ${BUNDLE_PATH}`);
