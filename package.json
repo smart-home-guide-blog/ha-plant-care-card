@@ -1,0 +1,15 @@
+{
+  "name": "ha-plant-care-card",
+  "version": "0.5.0",
+  "description": "Home Assistant Lovelace card that compares plant sensor readings with species requirements and says what to do.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smart-home-guide-blog/ha-plant-care-card.git"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}

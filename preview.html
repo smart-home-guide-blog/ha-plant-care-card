@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plant Care Card preview</title>
+<style>
+  body { margin:0; padding:24px; background:#f2f4f2; font-family: Roboto, system-ui, sans-serif; }
+  h1 { font-size:16px; font-weight:500; color:#444; margin:0 0 4px; }
+  p.note { font-size:12px; color:#777; margin:0 0 16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; max-width:1000px; }
+  label { font-size:13px; color:#444; }
+  select { margin-left:6px; }
+</style>
+</head>
+<body>
+<h1>Plant Care Card prototype</h1>
+<p class="note">Mock data: readings copied from a Xiaomi BLE plant sensor. Species ranges come from Open Plantbook.</p>
+<p><label>Species <select id="species"></select></label></p>
+<div class="grid" id="grid"></div>
+<script>
+const READINGS = {
+  healthy: { moisture: 42, temperature: 21.5, illuminance: 6000, conductivity: 900, battery: 100 },
+  live:    { moisture: 33, temperature: 19.9, illuminance: 33,   conductivity: 1939, battery: 100 },
+  dry:     { moisture: 8,  temperature: 31,   illuminance: 800,  conductivity: 120, battery: 64 },
+};
+const TITLES = { healthy: "Example: healthy", live: "Live values from the real sensor", dry: "Example: needs help" };
+const UNITS = { moisture: "%", temperature: "°C", illuminance: "lx", conductivity: "µS/cm", battery: "%" };
+
+function makeHass(reading) {
+  const states = {};
+  for (const key of Object.keys(reading)) {
+    states["sensor.mock_" + key] = { state: String(reading[key]), attributes: { unit_of_measurement: UNITS[key] } };
+  }
+  return { states };
+}
+
+fetch("data/species.json").then((r) => r.json()).then((all) => {
+  window.__PLANT_CARE_SPECIES__ = all;
+  const species = Object.fromEntries(Object.entries(all).filter(([k]) => !k.startsWith("_")));
+  const script = document.createElement("script");
+  script.src = "src/ha-plant-care-card.js";
+  document.head.append(script);
+  return new Promise((resolve) => { script.onload = () => resolve(species); });
+}).then((species) => {
+  const select = document.getElementById("species");
+  for (const [key, value] of Object.entries(species)) {
+    select.add(new Option(value.name, key));
+  }
+  const grid = document.getElementById("grid");
+  const cards = Object.keys(READINGS).map((key) => {
+    const wrap = document.createElement("div");
+    const title = document.createElement("div");
+    title.textContent = TITLES[key];
+    title.style.cssText = "font-size:12px;color:#666;margin:0 0 6px";
+    const card = document.createElement("ha-plant-care-card");
+    wrap.append(title, card);
+    grid.append(wrap);
+    return { key, card };
+  });
+  function draw() {
+    for (const { key, card } of cards) {
+      card.setConfig({
+        name: key === "live" ? "Window sill" : "My plant",
+        species: select.value,
+        ...Object.fromEntries(Object.keys(READINGS[key]).map((p) => [p, "sensor.mock_" + p])),
+      });
+      card.hass = makeHass(READINGS[key]);
+    }
+  }
+  select.addEventListener("change", draw);
+  draw();
+});
+</script>
+</body>
+</html>
