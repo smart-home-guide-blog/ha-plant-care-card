@@ -2,12 +2,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { BUNDLE, loadCard, sensor } from "./helpers/load-card.mjs";
+import { PLANTBOOK_STATES } from "./helpers/plantbook.mjs";
 
 function render(config, states, hassExtra = {}) {
   const { Card } = loadCard();
   const card = new Card();
   card.setConfig(config);
-  card.hass = { states, ...hassExtra };
+  card.hass = { states: { ...PLANTBOOK_STATES, ...states }, ...hassExtra };
   return card.shadowRoot.innerHTML;
 }
 
@@ -26,14 +27,9 @@ test("the bundle registers both elements and the card picker entry", () => {
   assert.equal(window.customCards[0].type, "ha-plant-care-card");
 });
 
-test("the species table is bundled, so the card makes no network request", () => {
-  const species = JSON.parse(readFileSync(new URL("../data/species.json", import.meta.url), "utf8"));
-  for (const [key, entry] of Object.entries(species)) {
-    if (!key.startsWith("_")) {
-      assert.ok(BUNDLE.includes(entry.name), `bundle must contain ${key}`);
-    }
-  }
+test("the card bundles no plant data and makes no network request of its own", () => {
   assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(BUNDLE), "bundle must not fetch anything");
+  assert.ok(!/Epipremnum aureum \(/.test(BUNDLE), "no species table may ship in the bundle");
 });
 
 test("setConfig rejects a card with no sensors", () => {
@@ -62,11 +58,9 @@ test("an unavailable sensor is treated as no reading, not as a problem", () => {
   assert.match(html, /1 of 2 checked, all fine\./);
 });
 
-test("an unknown species asks the user to pick one instead of guessing", () => {
-  const html = render(
-    { ...BASE, species: "no_such_plant" },
-    { "sensor.m": sensor(40, "%"), "sensor.t": sensor(21, "°C") },
-  );
+test("a card with no species asks the user to pick one", () => {
+  const { species: _omitted, ...withoutSpecies } = BASE;
+  const html = render(withoutSpecies, { "sensor.m": sensor(40, "%"), "sensor.t": sensor(21, "°C") });
   assert.match(html, /Pick a species/);
 });
 

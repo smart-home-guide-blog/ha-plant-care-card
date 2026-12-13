@@ -6,7 +6,6 @@
       "src/**",
       "scripts/**",
       "tests/**",
-      "data/**",
       "*.json",
       "preview.html",
       "!dist",

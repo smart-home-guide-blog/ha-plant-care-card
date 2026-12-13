@@ -22,9 +22,12 @@ export const pl: Strings = {
   issues: { one: "1 rzecz wymaga uwagi.", few: "{n} rzeczy wymagają uwagi.", other: "{n} rzeczy wymaga uwagi." },
   sensorBattery: "Bateria czujnika",
   source: "Źródło",
-  exampleValues: "Zakresy gatunku to wartości przykładowe, niezweryfikowane.",
   noSpecies: "Nie wybrano gatunku",
   defaultName: "Roślina",
+  loadingSpecies: "Wczytuję dane gatunku z Open Plantbook...",
+  noIntegration: "Zainstaluj integrację Open Plantbook, aby uzyskać zakresy dla gatunku.",
+  lookupFailed: "Nie udało się wczytać tego gatunku z Open Plantbook.",
+  noResults: "Nie znaleziono pasującego gatunku w Open Plantbook.",
   advice: {
     moisture: {
       low: { title: "Podlej roślinę", detail: "Gleba jest suchsza, niż lubi ten gatunek." },
@@ -52,5 +55,6 @@ export const pl: Strings = {
     illuminance: "Czujnik światła",
     conductivity: "Czujnik składników odżywczych (przewodność)",
     battery: "Bateria czujnika",
+    search: "Szukaj w Open Plantbook",
   },
 };

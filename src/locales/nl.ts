@@ -22,9 +22,12 @@ export const nl: Strings = {
   issues: { one: "1 ding heeft aandacht nodig.", other: "{n} dingen hebben aandacht nodig." },
   sensorBattery: "Sensorbatterij",
   source: "Bron",
-  exampleValues: "De bereiken van de soort zijn voorbeeldwaarden, niet geverifieerd.",
   noSpecies: "Geen soort gekozen",
   defaultName: "Plant",
+  loadingSpecies: "Soortgegevens laden uit Open Plantbook...",
+  noIntegration: "Installeer de Open Plantbook-integratie om de bereiken van de soort te krijgen.",
+  lookupFailed: "Deze soort kon niet uit Open Plantbook worden geladen.",
+  noResults: "Geen overeenkomende soort in Open Plantbook.",
   advice: {
     moisture: {
       low: { title: "Geef de plant water", detail: "De grond is droger dan deze soort fijn vindt." },
@@ -52,5 +55,6 @@ export const nl: Strings = {
     illuminance: "Lichtsensor",
     conductivity: "Voedingssensor (geleidbaarheid)",
     battery: "Sensorbatterij",
+    search: "Zoeken in Open Plantbook",
   },
 };

@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.7.0 - 2026-12-14
+
+**Plant data now comes from Open Plantbook, through its Home Assistant integration.**
+
+- Any species in [Open Plantbook](https://open.plantbook.io/) works, not just three. The card reads
+  the species entity the [Open Plantbook integration](https://github.com/Olen/home-assistant-openplantbook)
+  already holds, and asks it with `openplantbook.get` when it does not. The card makes no network
+  request of its own and needs no key.
+- The editor has **Search Open Plantbook**: type a few letters, pick the species from the list. A name
+  typed by hand is accepted too.
+- Clear messages instead of silence: while the species loads, when the integration is not installed, and
+  when a lookup fails (with what Home Assistant answered). A failed lookup is retried after five minutes.
+- **Breaking:** the bundled species table (`data/species.json`) is gone, so ranges need the Open
+  Plantbook integration. Configs that name `pothos`, `christmas_cactus` or `flaming_katy` keep working:
+  they map to the Open Plantbook species they were taken from.
+- A range that contradicts itself (minimum above maximum) is ignored instead of judged against.
+- New: property-based tests for the mapping and for escaping species names. The species request issue
+  form and the species data label are removed, since plants are added on Open Plantbook now.
+- New logo in the README.
+
 ## 0.6.0 - 2026-12-13
 
 **UX and accessibility**

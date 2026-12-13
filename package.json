@@ -1,7 +1,7 @@
 {
   "name": "ha-plant-care-card",
-  "version": "0.6.0",
-  "description": "Home Assistant Lovelace card that compares plant sensor readings with species requirements and says what to do.",
+  "version": "0.7.0",
+  "description": "Home Assistant Lovelace card that compares plant sensor readings with the species ranges from Open Plantbook and says what to do.",
   "license": "MIT",
   "private": true,
   "type": "module",

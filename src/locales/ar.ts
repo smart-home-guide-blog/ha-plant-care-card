@@ -27,9 +27,12 @@ export const ar: Strings = {
   },
   sensorBattery: "بطارية المستشعر",
   source: "المصدر",
-  exampleValues: "نطاقات النوع قيم توضيحية غير موثّقة.",
   noSpecies: "لم يتم اختيار نوع",
   defaultName: "نبتة",
+  loadingSpecies: "جارٍ تحميل بيانات النوع من Open Plantbook...",
+  noIntegration: "ثبّت تكامل Open Plantbook للحصول على نطاقات النوع.",
+  lookupFailed: "تعذّر تحميل هذا النوع من Open Plantbook.",
+  noResults: "لا يوجد نوع مطابق في Open Plantbook.",
   advice: {
     moisture: {
       low: { title: "اسقِ النبتة", detail: "التربة أجفّ مما يفضّله هذا النوع." },
@@ -57,5 +60,6 @@ export const ar: Strings = {
     illuminance: "مستشعر الضوء",
     conductivity: "مستشعر العناصر الغذائية (الموصلية)",
     battery: "بطارية المستشعر",
+    search: "ابحث في Open Plantbook",
   },
 };

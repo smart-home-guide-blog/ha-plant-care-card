@@ -22,9 +22,12 @@ export const fr: Strings = {
   issues: { one: "1 point demande de l'attention.", other: "{n} points demandent de l'attention." },
   sensorBattery: "Batterie du capteur",
   source: "Source",
-  exampleValues: "Les plages de l'espèce sont des valeurs d'exemple, non vérifiées.",
   noSpecies: "Aucune espèce sélectionnée",
   defaultName: "Plante",
+  loadingSpecies: "Chargement des données de l'espèce depuis Open Plantbook...",
+  noIntegration: "Installez l'intégration Open Plantbook pour obtenir les plages de l'espèce.",
+  lookupFailed: "Impossible de charger cette espèce depuis Open Plantbook.",
+  noResults: "Aucune espèce correspondante dans Open Plantbook.",
   advice: {
     moisture: {
       low: { title: "Arrosez la plante", detail: "Le sol est plus sec que ce que cette espèce apprécie." },
@@ -58,5 +61,6 @@ export const fr: Strings = {
     illuminance: "Capteur de lumière",
     conductivity: "Capteur de nutriments (conductivité)",
     battery: "Batterie du capteur",
+    search: "Rechercher dans Open Plantbook",
   },
 };

@@ -22,9 +22,12 @@ export const hi: Strings = {
   issues: { one: "1 बात पर ध्यान देने की ज़रूरत है।", other: "{n} बातों पर ध्यान देने की ज़रूरत है।" },
   sensorBattery: "सेंसर की बैटरी",
   source: "स्रोत",
-  exampleValues: "प्रजाति की सीमाएँ उदाहरण मान हैं, सत्यापित नहीं।",
   noSpecies: "कोई प्रजाति चुनी नहीं गई",
   defaultName: "पौधा",
+  loadingSpecies: "Open Plantbook से प्रजाति का डेटा लोड हो रहा है...",
+  noIntegration: "प्रजाति की सीमाएँ पाने के लिए Open Plantbook इंटीग्रेशन इंस्टॉल करें।",
+  lookupFailed: "यह प्रजाति Open Plantbook से लोड नहीं हो सकी।",
+  noResults: "Open Plantbook में कोई मेल खाती प्रजाति नहीं मिली।",
   advice: {
     moisture: {
       low: { title: "पौधे को पानी दें", detail: "मिट्टी इस प्रजाति की पसंद से ज़्यादा सूखी है।" },
@@ -52,5 +55,6 @@ export const hi: Strings = {
     illuminance: "रोशनी का सेंसर",
     conductivity: "पोषक तत्व (चालकता) सेंसर",
     battery: "सेंसर की बैटरी",
+    search: "Open Plantbook में खोजें",
   },
 };

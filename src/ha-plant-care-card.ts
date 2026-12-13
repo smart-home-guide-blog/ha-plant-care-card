@@ -1,4 +1,3 @@
-import speciesData from "../data/species.json";
 import {
   formatIssues,
   formatPartial,
@@ -9,25 +8,35 @@ import {
   STRINGS,
   type Strings,
 } from "./i18n.ts";
+import {
+  describeFailure,
+  entityIdFor,
+  type LookupFailure,
+  normalizePid,
+  type Range,
+  type Species,
+  searchOptions,
+  speciesFromData,
+} from "./plantbook.ts";
 
 type Status = "ok" | "low" | "high" | "unknown";
 
-interface Range {
-  min?: number;
-  max?: number;
-  unit?: string;
-}
-
-type Species = Partial<Record<Param, Range>> & {
-  name: string;
-  source?: string;
-  placeholder?: boolean;
-};
-
 interface HassState {
   state: string;
-  attributes: { unit_of_measurement?: string; device_class?: string };
+  attributes: { unit_of_measurement?: string; device_class?: string; [key: string]: unknown };
 }
+
+// What the card knows about its species right now. "ready" is the only state with ranges to judge by.
+type SpeciesState =
+  | { status: "none" }
+  | { status: "loading" }
+  | { status: "ready"; species: Species }
+  | { status: "error"; kind: LookupFailure; message: string };
+
+type Lookup =
+  | { pid: string; status: "loading" }
+  | { pid: string; status: "ready"; species: Species }
+  | { pid: string; status: "error"; kind: LookupFailure; message: string; retryAt: number };
 
 interface Hass {
   language?: string;
@@ -50,6 +59,7 @@ interface HaForm extends HTMLElement {
   data?: CardConfig;
   schema?: unknown[];
   computeLabel?: (schema: { name: string }) => string;
+  computeHelper?: (schema: { name: string }) => string;
 }
 
 interface Row {
@@ -68,12 +78,12 @@ declare global {
 
 const CARD_TAG = "ha-plant-care-card";
 const EDITOR_TAG = "ha-plant-care-card-editor";
-const CARD_VERSION = "0.6.0";
+const CARD_VERSION = "0.7.0";
 
-// The species table is bundled at build time. Keys starting with "_" are notes, not plants.
-const SPECIES = Object.fromEntries(
-  Object.entries(speciesData).filter(([key]) => !key.startsWith("_")),
-) as unknown as Record<string, Species>;
+// A failed lookup is tried again after this long, so installing the integration needs no page reload.
+const LOOKUP_RETRY_MS = 5 * 60 * 1000;
+const SEARCH_DEBOUNCE_MS = 500;
+const SEARCH_MIN_LENGTH = 2;
 
 const PARAMS: readonly Param[] = ["moisture", "temperature", "illuminance", "conductivity"];
 const SENSOR_KEYS: readonly SensorKey[] = [...PARAMS, "battery"];
@@ -226,10 +236,6 @@ function markerPercent(rawState: string, range: Range | undefined, logScale = fa
   return Math.max(0, Math.min(100, BAR_ZONE_START_PERCENT + relative * BAR_ZONE_WIDTH_PERCENT));
 }
 
-function speciesOptions() {
-  return Object.entries(SPECIES).map(([key, value]) => ({ value: key, label: value.name }));
-}
-
 function statusLabel(row: Row, t: Strings): string {
   if (row.status !== STATUS_UNKNOWN) {
     return t.status[row.status];
@@ -324,6 +330,7 @@ class PlantCareCard extends HTMLElement {
   _imageCache?: { id: string; url: string; expiresAt: number };
   _imageResolving = false;
   _failedImage = "";
+  _lookup?: Lookup;
   _renderKey = "";
 
   static getConfigElement() {
@@ -337,7 +344,7 @@ class PlantCareCard extends HTMLElement {
       );
     return {
       name: "My plant",
-      species: speciesOptions()[0]?.value,
+      species: "epipremnum aureum",
       moisture: find("moisture") ?? "",
       temperature: find("temperature") ?? "",
       illuminance: find("illuminance") ?? "",
@@ -453,11 +460,84 @@ class PlantCareCard extends HTMLElement {
     };
   }
 
-  _summary(language: Language, species: Species | undefined, rows: Row[]): string {
+  /**
+   * Ranges come from the Open Plantbook integration in the user's Home Assistant. If it already
+   * holds the species, the entity it created is read synchronously. Otherwise it is asked once
+   * through the `openplantbook.get` action, which creates that entity for the next render.
+   */
+  _speciesState(): SpeciesState {
+    const pid = normalizePid(this._config.species);
+    if (!pid) {
+      return { status: "none" };
+    }
+    const entity = this._hass.states[entityIdFor(pid)];
+    const known = entity ? speciesFromData(entity.attributes, pid) : null;
+    if (known) {
+      return { status: "ready", species: known };
+    }
+    const lookup = this._lookup;
+    if (lookup && lookup.pid === pid) {
+      if (lookup.status === "ready") {
+        return { status: "ready", species: lookup.species };
+      }
+      if (lookup.status === "loading") {
+        return { status: "loading" };
+      }
+      if (Date.now() < lookup.retryAt) {
+        return { status: "error", kind: lookup.kind, message: lookup.message };
+      }
+    }
+    this._fetchSpecies(pid);
+    return { status: "loading" };
+  }
+
+  _fetchSpecies(pid: string): void {
+    const hass = this._hass;
+    this._lookup = { pid, status: "loading" };
+    Promise.resolve()
+      .then(() =>
+        hass.callWS<{ response?: unknown }>({
+          type: "call_service",
+          domain: "openplantbook",
+          service: "get",
+          service_data: { species: pid },
+          return_response: true,
+        }),
+      )
+      .then((result) => {
+        const species = speciesFromData(result?.response, pid);
+        this._settleLookup(
+          pid,
+          species
+            ? { pid, status: "ready", species }
+            : { pid, status: "error", kind: "other", message: "", retryAt: Date.now() + LOOKUP_RETRY_MS },
+        );
+      })
+      .catch((error: unknown) => {
+        const { kind, message } = describeFailure(error);
+        this._settleLookup(pid, { pid, status: "error", kind, message, retryAt: Date.now() + LOOKUP_RETRY_MS });
+      });
+  }
+
+  _settleLookup(pid: string, outcome: Lookup): void {
+    // The user may have picked another species while this one was loading: drop the late answer.
+    if (this._lookup?.pid === pid) {
+      this._lookup = outcome;
+    }
+    this._render();
+  }
+
+  _summary(language: Language, state: SpeciesState, rows: Row[]): string {
     const t = STRINGS[language];
     const problems = rows.filter((row) => row.status === STATUS_LOW || row.status === STATUS_HIGH);
-    if (!species) {
+    if (state.status === "none") {
       return `<div class="summary info">${ICONS.unknown}${t.pickSpecies}</div>`;
+    }
+    if (state.status === "loading") {
+      return `<div class="summary info">${ICONS.unknown}${t.loadingSpecies}</div>`;
+    }
+    if (state.status === "error") {
+      return `<div class="summary info">${ICONS.warn}${state.kind === "integration" ? t.noIntegration : t.lookupFailed}</div>`;
     }
     if (problems.length > 0) {
       return `<div class="summary warn">${ICONS.warn}${formatIssues(language, problems.length)}</div>`;
@@ -472,7 +552,7 @@ class PlantCareCard extends HTMLElement {
     return `<div class="summary ok">${ICONS.ok}${t.allGood}</div>`;
   }
 
-  _row(row: Row, t: Strings, language: Language): string {
+  _row(row: Row, t: Strings, language: Language, loading: boolean): string {
     const entityId = this._config[row.param];
     const label = t.labels[row.param];
     const advice = row.status === STATUS_LOW || row.status === STATUS_HIGH ? t.advice[row.param][row.status] : null;
@@ -489,9 +569,11 @@ class PlantCareCard extends HTMLElement {
     const bar = isBounded(row.range)
       ? `<div class="bar" aria-hidden="true"><div class="zone"></div><div class="tick" style="inset-inline-start:${markerPercent(row.value, row.range, row.param === "illuminance")}%"></div></div>`
       : "";
+    // While the species is still loading, "no species data" would be a claim the card cannot make yet.
+    const missing = loading ? "" : t.noSpeciesData;
     const ideal = row.range
       ? `${t.ideal} <bdi dir="ltr">${escapeHtml(formatRange(row.range, t, language))}</bdi>`
-      : t.noSpeciesData;
+      : missing;
     return `
         <div class="row ${row.status}">
           <div class="head" role="button" tabindex="0" data-entity="${escapeHtml(entityId)}" aria-label="${escapeHtml(name)}"><span class="lbl"><span class="ico">${ICONS[row.param]}</span>${label}</span><span class="val"><b><bdi dir="ltr">${escapeHtml(reading)}</bdi></b><span class="hist">${ICONS.history}</span></span></div>
@@ -508,10 +590,11 @@ class PlantCareCard extends HTMLElement {
     const config = this._config;
     const language = resolveLanguage(this._hass.language);
     const t = STRINGS[language];
-    const species = config.species ? SPECIES[config.species] : undefined;
+    const speciesState = this._speciesState();
+    const species = speciesState.status === "ready" ? speciesState.species : undefined;
     const rows: Row[] = PARAMS.filter((param) => config[param]).map((param) => {
       const { value, unit } = this._readSensor(param);
-      const range = species?.[param];
+      const range = species?.ranges[param];
       return { param, value, unit, range, status: evaluate(value, range) };
     });
     const battery = config.battery ? this._readSensor("battery") : null;
@@ -524,6 +607,7 @@ class PlantCareCard extends HTMLElement {
     // card only renders when something it shows has changed.
     const renderKey = JSON.stringify([
       config,
+      speciesState,
       rows.map((row) => [row.value, row.unit]),
       battery,
       areaName,
@@ -546,11 +630,12 @@ class PlantCareCard extends HTMLElement {
         ? `<span class="lbl"><span class="ico">${ICONS.battery}</span><span>${t.sensorBattery} <bdi dir="ltr">${escapeHtml(formatReading(battery.value, language))} ${escapeHtml(battery.unit)}</bdi></span></span>`
         : "";
     let notice = "";
-    if (species?.placeholder) {
-      notice = t.exampleValues;
-    } else if (species?.source) {
+    if (species) {
       notice = `${t.source}: ${escapeHtml(species.source)}`;
+    } else if (speciesState.status === "error" && speciesState.message) {
+      notice = escapeHtml(speciesState.message);
     }
+    const speciesLine = species ? species.name : normalizePid(config.species) || t.noSpecies;
     const areaHtml = areaName ? `<span class="area">${ICONS.pin}${escapeHtml(areaName)}</span>` : "";
     const noticeHtml = notice ? `<div class="notice">${notice}</div>` : "";
 
@@ -558,9 +643,9 @@ class PlantCareCard extends HTMLElement {
       <style>${STYLE}</style>
       <div class="card" dir="${t.rtl ? "rtl" : "ltr"}" role="group" aria-label="${escapeHtml(name)}">
         <div class="top">${photo}<div><div class="titleline"><span class="name">${escapeHtml(name)}</span>${areaHtml}</div>
-          <div class="species">${species ? escapeHtml(species.name) : t.noSpecies}</div></div></div>
-        ${this._summary(language, species, rows)}
-        ${rows.map((row) => this._row(row, t, language)).join("")}
+          <div class="species">${escapeHtml(speciesLine)}</div></div></div>
+        ${this._summary(language, speciesState, rows)}
+        ${rows.map((row) => this._row(row, t, language, speciesState.status === "loading")).join("")}
         <div class="foot">${batteryHtml}</div>
         ${noticeHtml}
       </div>`;
@@ -585,6 +670,11 @@ class PlantCareCardEditor extends HTMLElement {
   _config?: CardConfig;
   _hass?: Hass;
   _form?: HaForm;
+  _search = "";
+  _results: { value: string; label: string }[] = [];
+  _note = "";
+  _timer?: ReturnType<typeof setTimeout>;
+  _searchRun = 0;
 
   setConfig(config: CardConfig): void {
     this._config = config;
@@ -598,6 +688,20 @@ class PlantCareCardEditor extends HTMLElement {
     }
   }
 
+  _strings(): Strings {
+    return STRINGS[resolveLanguage(this._hass?.language)];
+  }
+
+  /** Search results, plus the species already chosen so the dropdown can always show it. */
+  _speciesOptions(): { value: string; label: string }[] {
+    const options = [...this._results];
+    const current = normalizePid(this._config?.species);
+    if (current && !options.some((option) => option.value === current)) {
+      options.unshift({ value: current, label: current });
+    }
+    return options;
+  }
+
   _schema(): unknown[] {
     const entity = (name: SensorKey, deviceClass?: string) => ({
       name,
@@ -605,7 +709,11 @@ class PlantCareCardEditor extends HTMLElement {
     });
     return [
       { name: "name", selector: { text: {} } },
-      { name: "species", selector: { select: { mode: "dropdown", options: speciesOptions() } } },
+      { name: "search", selector: { text: {} } },
+      {
+        name: "species",
+        selector: { select: { mode: "dropdown", custom_value: true, options: this._speciesOptions() } },
+      },
       { name: "image", selector: { media: { accept: ["image/*"] } } },
       entity("moisture", "moisture"),
       entity("temperature", "temperature"),
@@ -615,18 +723,70 @@ class PlantCareCardEditor extends HTMLElement {
     ];
   }
 
+  /** Typing in the search box looks species up in Open Plantbook, once the typing pauses. */
+  _onSearch(text: string): void {
+    this._search = text;
+    clearTimeout(this._timer);
+    this._searchRun += 1;
+    if (text.trim().length < SEARCH_MIN_LENGTH) {
+      this._results = [];
+      this._note = "";
+      this._render();
+      return;
+    }
+    this._timer = setTimeout(() => {
+      void this._runSearch(text.trim());
+    }, SEARCH_DEBOUNCE_MS);
+  }
+
+  async _runSearch(text: string): Promise<void> {
+    const run = ++this._searchRun;
+    const t = this._strings();
+    try {
+      const hass = this._hass;
+      if (!hass) {
+        return;
+      }
+      const result = await hass.callWS<{ response?: unknown }>({
+        type: "call_service",
+        domain: "openplantbook",
+        service: "search",
+        service_data: { alias: text },
+        return_response: true,
+      });
+      if (run !== this._searchRun) {
+        return;
+      }
+      this._results = searchOptions(result?.response);
+      this._note = this._results.length === 0 ? t.noResults : "";
+    } catch (error) {
+      if (run !== this._searchRun) {
+        return;
+      }
+      this._results = [];
+      this._note = describeFailure(error).kind === "integration" ? t.noIntegration : t.lookupFailed;
+    }
+    this._render();
+  }
+
   _render(): void {
     if (!this._form) {
       const form: HaForm = document.createElement("ha-form");
       this._form = form;
       form.computeLabel = (schema) => {
-        const labels: Record<string, string> = STRINGS[resolveLanguage(this._hass?.language)].editor;
+        const labels: Record<string, string> = this._strings().editor;
         return labels[schema.name] ?? schema.name;
       };
+      form.computeHelper = (schema) => (schema.name === "search" ? this._note : "");
       form.addEventListener("value-changed", (event) => {
+        // `search` only drives the lookup. It is not part of the card's config.
+        const { search, ...config } = (event as CustomEvent<{ value: CardConfig & { search?: string } }>).detail.value;
+        if ((search ?? "") !== this._search) {
+          this._onSearch(search ?? "");
+        }
         this.dispatchEvent(
           new CustomEvent("config-changed", {
-            detail: { config: (event as CustomEvent<{ value: CardConfig }>).detail.value },
+            detail: { config },
             bubbles: true,
             composed: true,
           }),
@@ -635,7 +795,7 @@ class PlantCareCardEditor extends HTMLElement {
       this.appendChild(form);
     }
     this._form.hass = this._hass;
-    this._form.data = this._config;
+    this._form.data = { ...this._config, search: this._search } as CardConfig;
     this._form.schema = this._schema();
   }
 }
@@ -647,7 +807,7 @@ window.customCards = window.customCards ?? [];
 window.customCards.push({
   type: CARD_TAG,
   name: "Plant Care Card",
-  description: "Compares plant sensor readings with the requirements of the chosen species.",
+  description: "Compares plant sensor readings with the requirements of the chosen species, from Open Plantbook.",
   preview: false,
 });
 

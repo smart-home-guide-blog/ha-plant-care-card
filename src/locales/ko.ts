@@ -22,9 +22,12 @@ export const ko: Strings = {
   issues: { other: "{n}가지 항목에 주의가 필요합니다." },
   sensorBattery: "센서 배터리",
   source: "출처",
-  exampleValues: "품종 범위는 예시 값이며 검증되지 않았습니다.",
   noSpecies: "선택된 품종 없음",
   defaultName: "식물",
+  loadingSpecies: "Open Plantbook에서 품종 데이터를 불러오는 중...",
+  noIntegration: "품종 범위를 가져오려면 Open Plantbook 통합 구성요소를 설치하세요.",
+  lookupFailed: "Open Plantbook에서 이 품종을 불러오지 못했습니다.",
+  noResults: "Open Plantbook에 일치하는 품종이 없습니다.",
   advice: {
     moisture: {
       low: { title: "물을 주세요", detail: "흙이 이 품종이 좋아하는 것보다 건조합니다." },
@@ -52,5 +55,6 @@ export const ko: Strings = {
     illuminance: "빛 센서",
     conductivity: "영양분(전도도) 센서",
     battery: "센서 배터리",
+    search: "Open Plantbook 검색",
   },
 };

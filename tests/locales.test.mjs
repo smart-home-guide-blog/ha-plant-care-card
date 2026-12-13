@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { formatIssues, formatPartial, resolveLanguage, STRINGS } from "../src/i18n.ts";
 import { loadCard, sensor } from "./helpers/load-card.mjs";
+import { PLANTBOOK_STATES } from "./helpers/plantbook.mjs";
 
 // TypeScript already guarantees every locale has every key. These tests check what types cannot:
 // that the strings are real, usable translations and the plumbing around them behaves.
@@ -83,6 +84,7 @@ for (const language of LANGUAGES) {
     card.hass = {
       language,
       states: {
+        ...PLANTBOOK_STATES,
         "sensor.m": sensor(3, "%"),
         "sensor.t": sensor(21.5, "°C"),
         "sensor.l": sensor(12000, "lx"),
@@ -109,7 +111,7 @@ test("right-to-left cards place the marker from the inline start", () => {
   const { Card } = loadCard();
   const card = new Card();
   card.setConfig({ name: "x", species: "pothos", moisture: "sensor.m" });
-  card.hass = { language: "ar", states: { "sensor.m": sensor(30, "%") } };
+  card.hass = { language: "ar", states: { ...PLANTBOOK_STATES, "sensor.m": sensor(30, "%") } };
   assert.match(card.shadowRoot.innerHTML, /\.card\[dir=rtl\] \.tick/);
   assert.match(card.shadowRoot.innerHTML, /inset-inline-start:[\d.]+%/);
 });

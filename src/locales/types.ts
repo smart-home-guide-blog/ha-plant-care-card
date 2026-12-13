@@ -42,9 +42,15 @@ export interface Strings {
   issues: PluralForms;
   sensorBattery: string;
   source: string;
-  exampleValues: string;
   noSpecies: string;
   defaultName: string;
+  /** Shown while the Open Plantbook integration is being asked for a species. */
+  loadingSpecies: string;
+  /** The Open Plantbook integration is not installed in Home Assistant. */
+  noIntegration: string;
+  lookupFailed: string;
+  /** The Open Plantbook search in the editor found nothing. */
+  noResults: string;
   advice: Record<Param, Record<Side, AdviceText>>;
   editor: {
     name: string;
@@ -55,5 +61,6 @@ export interface Strings {
     illuminance: string;
     conductivity: string;
     battery: string;
+    search: string;
   };
 }

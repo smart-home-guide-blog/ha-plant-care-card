@@ -1,33 +1,14 @@
 # Contributing
 
-Thanks for helping. The most useful contribution is a new plant. 🪴
+Thanks for helping. 🪴
 
-## Add a species
+## Plants live in Open Plantbook
 
-1. Find the plant's care ranges in a source you can name, for example
-   [Open Plantbook](https://open.plantbook.io/).
-2. Add an entry to [`data/species.json`](data/species.json):
-
-   ```json
-"your_plant_key": {
-  "name": "Common name (Latin name)",
-  "source": "Open Plantbook (latin name)",
-  "moisture": { "min": <from source>, "max": <from source>, "unit": "%" },
-  "temperature": { "min": <from source>, "max": <from source>, "unit": "°C" },
-  "illuminance": { "min": <from source>, "max": <from source>, "unit": "lx" },
-  "conductivity": { "min": <from source>, "max": <from source>, "unit": "µS/cm" }
-}
-```
-
-   Replace every `<from source>` with a number from your source. The block shows the shape only.
-
-3. Leave out a parameter the source does not give. Do not estimate it.
-4. Run `npm ci` once, then `npm run verify` (lint, typecheck, build, tests, version check), and commit the rebuilt
-   `dist/ha-plant-care-card.js` together with your change.
-5. Open `preview.html?view=species` through a static server to see every species at once.
-
-Entries without a `source` are not accepted, and neither are entries marked `placeholder`.
-That rule is the whole point of this card.
+The card carries no plant data. Species ranges come from the
+[Open Plantbook](https://open.plantbook.io/) integration in the user's Home Assistant, so a missing or
+wrong plant is fixed there, not here: add or correct it on Open Plantbook and every card using it
+benefits. What does belong here is how the card reads and shows that data
+(`src/plantbook.ts` maps Open Plantbook's fields to ranges, with tests in `tests/plantbook.test.mjs`).
 
 ## Change the card
 

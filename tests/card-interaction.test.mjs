@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { loadCard, sensor } from "./helpers/load-card.mjs";
+import { PLANTBOOK_STATES } from "./helpers/plantbook.mjs";
 
 const flush = () => new Promise((resolve) => setImmediate(resolve));
 
@@ -12,7 +13,7 @@ function makeCard(config, hass) {
   return card;
 }
 
-const STATES = { "sensor.m": sensor(40, "%"), "sensor.t": sensor(21, "°C") };
+const STATES = { ...PLANTBOOK_STATES, "sensor.m": sensor(40, "%"), "sensor.t": sensor(21, "°C") };
 const CONFIG = { name: "Fern", species: "pothos", moisture: "sensor.m", temperature: "sensor.t" };
 
 test("clicking a reading row opens the entity's history dialog", () => {
@@ -102,7 +103,9 @@ test("battery is shown when available and hidden when not", () => {
 });
 
 test("with every sensor unavailable the card says there is nothing to compare", () => {
-  const card = makeCard(CONFIG, { states: { "sensor.m": sensor("unavailable"), "sensor.t": sensor("unknown") } });
+  const card = makeCard(CONFIG, {
+    states: { ...PLANTBOOK_STATES, "sensor.m": sensor("unavailable"), "sensor.t": sensor("unknown") },
+  });
   assert.match(card.shadowRoot.innerHTML, /No readings to compare yet\./);
 });
 
@@ -131,7 +134,7 @@ test("getCardSize and getConfigElement describe the card to the dashboard", () =
   assert.ok(Card.getConfigElement() instanceof Editor);
 });
 
-test("getStubConfig picks sensors by device class and the first species", () => {
+test("getStubConfig picks sensors by device class and a starter species", () => {
   const { Card } = loadCard();
   const stub = Card.getStubConfig({
     states: {
@@ -144,7 +147,7 @@ test("getStubConfig picks sensors by device class and the first species", () => 
   assert.equal(stub.moisture, "sensor.soil");
   assert.equal(stub.temperature, "sensor.temp");
   assert.equal(stub.illuminance, "sensor.lux");
-  assert.equal(stub.species, "pothos");
+  assert.equal(stub.species, "epipremnum aureum");
 
   const empty = Card.getStubConfig({ states: {} });
   assert.equal(empty.moisture, "");
@@ -160,16 +163,17 @@ test("the editor builds one form, feeds it the config and reports changes", () =
   assert.equal(editor.children.length, 1);
   const form = editor.children[0];
   assert.equal(form.tag, "ha-form");
-  assert.equal(form.data, CONFIG);
+  assert.deepEqual({ ...form.data }, { ...CONFIG, search: "" });
   assert.equal(form.hass, hass);
   assert.deepEqual(
     // Array.from: arrays made inside the vm context have another prototype than the test's own.
     Array.from(form.schema, (field) => field.name),
-    ["name", "species", "image", "moisture", "temperature", "illuminance", "conductivity", "battery"],
+    ["name", "search", "species", "image", "moisture", "temperature", "illuminance", "conductivity", "battery"],
   );
 
   const speciesField = form.schema.find((field) => field.name === "species");
-  assert.ok(speciesField.selector.select.options.some((option) => option.value === "pothos"));
+  assert.ok(speciesField.selector.select.options.some((option) => option.value === "epipremnum aureum"));
+  assert.equal(speciesField.selector.select.custom_value, true, "a species typed by hand must be accepted");
   assert.equal(form.schema.find((field) => field.name === "moisture").selector.entity.device_class, "moisture");
   assert.equal(form.schema.find((field) => field.name === "conductivity").selector.entity.device_class, undefined);
 
@@ -177,13 +181,13 @@ test("the editor builds one form, feeds it the config and reports changes", () =
   assert.equal(form.computeLabel({ name: "something_new" }), "something_new");
 
   const next = { ...CONFIG, name: "Renamed" };
-  form.listeners["value-changed"]({ detail: { value: next } });
+  form.listeners["value-changed"]({ detail: { value: { ...next, search: "" } } });
   assert.equal(editor.events[0].type, "config-changed");
-  assert.equal(editor.events[0].detail.config, next);
+  assert.deepEqual({ ...editor.events[0].detail.config }, next, "the search box is not part of the config");
 
   editor.setConfig(next);
   assert.equal(editor.children.length, 1, "re-rendering must reuse the same form");
-  assert.equal(form.data, next);
+  assert.deepEqual({ ...form.data }, { ...next, search: "" });
 });
 
 test("the editor passes hass to an existing form when it changes", () => {

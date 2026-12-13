@@ -20,7 +20,7 @@
 </head>
 <body>
 <h1>Plant Care Card</h1>
-<p class="note">Mock data. Species ranges come from Open Plantbook.
+<p class="note">Mock data. In Home Assistant the species ranges come from your Open Plantbook integration.
   Try <code>?theme=dark</code>, <code>?view=species</code> or <code>?lang=pl</code>.</p>
 <p class="note">Run <code>npm run build</code> first: this page loads <code>dist/</code>.</p>
 <p id="picker"><label>Species <select id="species"></select></label></p>
@@ -40,6 +40,46 @@ if (params.get("bare")) {
   }
 }
 
+// Mock of what the Open Plantbook integration holds in Home Assistant, one record per species.
+const MOCK_PLANTBOOK = {
+  "epipremnum aureum": {
+    "pid": "epipremnum aureum",
+    "display_pid": "Epipremnum aureum",
+    "min_soil_moist": 15,
+    "max_soil_moist": 60,
+    "min_temp": 10,
+    "max_temp": 32,
+    "min_light_lux": 500,
+    "max_light_lux": 12000,
+    "min_soil_ec": 350,
+    "max_soil_ec": 2000
+  },
+  "schlumbergera bridgesii": {
+    "pid": "schlumbergera bridgesii",
+    "display_pid": "Schlumbergera bridgesii",
+    "min_soil_moist": 20,
+    "max_soil_moist": 60,
+    "min_temp": 10,
+    "max_temp": 32,
+    "min_light_lux": 1200,
+    "max_light_lux": 30000,
+    "min_soil_ec": 200,
+    "max_soil_ec": 2000
+  },
+  "kalanchoe blossfeldiana": {
+    "pid": "kalanchoe blossfeldiana",
+    "display_pid": "Kalanchoe blossfeldiana",
+    "min_soil_moist": 7,
+    "max_soil_moist": 60,
+    "min_temp": 10,
+    "max_temp": 32,
+    "min_light_lux": 3000,
+    "max_light_lux": 60000,
+    "min_soil_ec": 350,
+    "max_soil_ec": 2000
+  }
+};
+
 const READINGS = {
   healthy: { moisture: 42, temperature: 21.5, illuminance: 6000, conductivity: 900, battery: 100 },
   mixed:   { moisture: 33, temperature: 19.9, illuminance: 33,   conductivity: 1939, battery: 100 },
@@ -52,6 +92,9 @@ function makeHass(reading) {
   const states = {};
   for (const key of Object.keys(reading)) {
     states[`sensor.mock_${key}`] = { state: String(reading[key]), attributes: { unit_of_measurement: UNITS[key] } };
+  }
+  for (const [pid, record] of Object.entries(MOCK_PLANTBOOK)) {
+    states[`openplantbook.${pid.replace(/[^a-z0-9]+/g, "_")}`] = { state: record.display_pid, attributes: record };
   }
   return { states, language: LANGUAGE };
 }
@@ -77,27 +120,25 @@ function configure(card, name, speciesKey, readingKey) {
   card.hass = makeHass(READINGS[readingKey]);
 }
 
-fetch("data/species.json").then((r) => r.json()).then((all) => {
-  const species = Object.fromEntries(Object.entries(all).filter(([k]) => !k.startsWith("_")));
-  const script = document.createElement("script");
-  script.src = `dist/ha-plant-care-card.js?t=${Date.now()}`;
-  document.head.append(script);
-  return new Promise((resolve) => { script.onload = () => resolve(species); });
-}).then((species) => {
+const script = document.createElement("script");
+script.src = `dist/ha-plant-care-card.js?t=${Date.now()}`;
+document.head.append(script);
+new Promise((resolve) => { script.onload = resolve; }).then(() => {
   const grid = document.getElementById("grid");
   const select = document.getElementById("species");
+  const species = MOCK_PLANTBOOK;
   if (VIEW === "species") {
-    // One card per species, so a contributor can check a new entry at a glance.
+    // One card per species, to see how each record renders.
     document.getElementById("picker").hidden = true;
     const readingKeys = Object.keys(READINGS);
-    Object.entries(species).forEach(([key, value], index) => {
+    Object.entries(species).forEach(([pid, value], index) => {
       const readingKey = readingKeys[index % readingKeys.length];
-      configure(addCard(grid, value.name), value.name.replace(/ \(.*/, ""), key, readingKey);
+      configure(addCard(grid, value.display_pid), value.display_pid, pid, readingKey);
     });
     return;
   }
-  for (const [key, value] of Object.entries(species)) {
-    select.add(new Option(value.name, key));
+  for (const [pid, value] of Object.entries(species)) {
+    select.add(new Option(value.display_pid, pid));
   }
   const cards = Object.keys(READINGS)
     .filter((key) => ONLY.length === 0 || ONLY.includes(key))

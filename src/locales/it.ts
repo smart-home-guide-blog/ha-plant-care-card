@@ -22,9 +22,12 @@ export const it: Strings = {
   issues: { one: "1 cosa richiede attenzione.", other: "{n} cose richiedono attenzione." },
   sensorBattery: "Batteria del sensore",
   source: "Fonte",
-  exampleValues: "Gli intervalli della specie sono valori di esempio, non verificati.",
   noSpecies: "Nessuna specie selezionata",
   defaultName: "Pianta",
+  loadingSpecies: "Caricamento dei dati della specie da Open Plantbook...",
+  noIntegration: "Installa l'integrazione Open Plantbook per ottenere gli intervalli della specie.",
+  lookupFailed: "Impossibile caricare questa specie da Open Plantbook.",
+  noResults: "Nessuna specie corrispondente in Open Plantbook.",
   advice: {
     moisture: {
       low: { title: "Innaffia la pianta", detail: "Il terreno è più asciutto di quanto piaccia a questa specie." },
@@ -52,5 +55,6 @@ export const it: Strings = {
     illuminance: "Sensore di luce",
     conductivity: "Sensore di nutrienti (conducibilità)",
     battery: "Batteria del sensore",
+    search: "Cerca in Open Plantbook",
   },
 };

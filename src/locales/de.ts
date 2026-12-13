@@ -22,9 +22,12 @@ export const de: Strings = {
   issues: { one: "1 Punkt braucht Aufmerksamkeit.", other: "{n} Punkte brauchen Aufmerksamkeit." },
   sensorBattery: "Sensorbatterie",
   source: "Quelle",
-  exampleValues: "Die Bereiche der Art sind Beispielwerte und nicht geprüft.",
   noSpecies: "Keine Art ausgewählt",
   defaultName: "Pflanze",
+  loadingSpecies: "Artdaten werden von Open Plantbook geladen ...",
+  noIntegration: "Installiere die Open-Plantbook-Integration, um Artbereiche zu erhalten.",
+  lookupFailed: "Diese Art konnte nicht von Open Plantbook geladen werden.",
+  noResults: "Keine passende Art in Open Plantbook gefunden.",
   advice: {
     moisture: {
       low: { title: "Pflanze gießen", detail: "Die Erde ist trockener, als diese Art es mag." },
@@ -52,5 +55,6 @@ export const de: Strings = {
     illuminance: "Lichtsensor",
     conductivity: "Nährstoff-Sensor (Leitfähigkeit)",
     battery: "Sensorbatterie",
+    search: "Open Plantbook durchsuchen",
   },
 };
