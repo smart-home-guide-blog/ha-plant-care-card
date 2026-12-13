@@ -22,9 +22,12 @@ export const zhHant: Strings = {
   issues: { other: "有 {n} 項需要注意。" },
   sensorBattery: "感測器電池",
   source: "來源",
-  exampleValues: "品種範圍為範例值，未經驗證。",
   noSpecies: "未選擇品種",
   defaultName: "植物",
+  loadingSpecies: "正在從 Open Plantbook 載入品種資料...",
+  noIntegration: "請安裝 Open Plantbook 整合以取得品種範圍。",
+  lookupFailed: "無法從 Open Plantbook 載入此品種。",
+  noResults: "Open Plantbook 中沒有符合的品種。",
   advice: {
     moisture: {
       low: { title: "幫植物澆水", detail: "土壤比該品種喜歡的更乾。" },
@@ -52,5 +55,6 @@ export const zhHant: Strings = {
     illuminance: "光照感測器",
     conductivity: "養分（導電度）感測器",
     battery: "感測器電池",
+    search: "搜尋 Open Plantbook",
   },
 };

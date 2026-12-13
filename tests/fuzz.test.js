@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import fc from "fast-check";
 import { formatIssues, resolveLanguage, STRINGS } from "../src/i18n.ts";
+import { entityIdFor, normalizePid, speciesFromData } from "../src/plantbook.ts";
 import { loadCard } from "./helpers/load-card.mjs";
+import { PLANTBOOK_STATES, POTHOS } from "./helpers/plantbook.mjs";
 
 // Property-based tests: instead of a handful of hand-picked inputs, fast-check throws hundreds of
 // generated ones (hostile markup, odd numbers, unknown languages) at the card and checks invariants
@@ -40,7 +42,7 @@ const reading = fc.oneof(
   hostileText,
 );
 
-const speciesKey = fc.constantFrom("pothos", "christmas_cactus", "flaming_katy", "", "no_such_plant");
+const speciesKey = fc.constantFrom("pothos", "epipremnum aureum", "", "no_such_plant", "Monstera  Deliciosa");
 const languageTag = fc.oneof(fc.constantFrom(...LANGUAGES), fc.string({ maxLength: 12 }), fc.constant(undefined));
 
 const scenario = fc.record({
@@ -69,6 +71,7 @@ function render(s) {
   card.hass = {
     language: s.language,
     states: {
+      ...PLANTBOOK_STATES,
       "sensor.m": state("m"),
       "sensor.t": state("t"),
       "sensor.l": state("l"),
@@ -155,6 +158,73 @@ test("the issue count reads as a sentence in every language for any count", () =
     fc.property(fc.constantFrom(...LANGUAGES), fc.integer({ min: 0, max: 10_000 }), (language, count) => {
       const sentence = formatIssues(language, count);
       assert.ok(sentence.length > 0 && !/[{}]/.test(sentence));
+    }),
+    { numRuns: NUM_RUNS },
+  );
+});
+
+const FIELD_NAMES = [
+  "min_soil_moist",
+  "max_soil_moist",
+  "min_temp",
+  "max_temp",
+  "min_light_lux",
+  "max_light_lux",
+  "min_soil_ec",
+  "max_soil_ec",
+  "display_pid",
+  "pid",
+  "junk",
+];
+const fieldValue = fc.oneof(
+  fc.double(),
+  fc.integer(),
+  fc.string({ maxLength: 12 }),
+  fc.constantFrom(null, undefined, true, false, "", "NaN", "Infinity", "1e999"),
+  hostileText,
+);
+
+test("any Open Plantbook record maps to finite, ordered ranges or to nothing, and never throws", () => {
+  fc.assert(
+    fc.property(fc.dictionary(fc.constantFrom(...FIELD_NAMES), fieldValue), (record) => {
+      const species = speciesFromData(record, "x");
+      if (species === null) {
+        return;
+      }
+      assert.ok(Object.keys(species.ranges).length > 0);
+      for (const range of Object.values(species.ranges)) {
+        for (const bound of [range.min, range.max]) {
+          assert.ok(bound === undefined || Number.isFinite(bound), `bound ${bound}`);
+        }
+        assert.ok(range.min === undefined || range.max === undefined || range.min <= range.max);
+      }
+    }),
+    { numRuns: NUM_RUNS },
+  );
+});
+
+test("a hostile species name or Open Plantbook display name is never written unescaped", () => {
+  const wrap = (value) => `QX${value}QY`;
+  fc.assert(
+    fc.property(hostileText, hostileText, (display, pid) => {
+      const wrappedPid = normalizePid(wrap(pid));
+      const card = new Card();
+      card.setConfig({ name: "x", species: wrap(pid), moisture: "sensor.m" });
+      card.hass = {
+        states: {
+          "sensor.m": { state: "30", attributes: { unit_of_measurement: "%" } },
+          [entityIdFor(wrappedPid)]: { state: "x", attributes: { ...POTHOS, display_pid: wrap(display) } },
+        },
+      };
+      const html = card.shadowRoot.innerHTML;
+      for (const [text, wrapped] of [
+        [display, wrap(display)],
+        [pid, wrappedPid],
+      ]) {
+        if (MARKUP_CHARS.test(text)) {
+          assert.ok(!html.includes(wrapped), `raw text leaked into the page: ${JSON.stringify(text)}`);
+        }
+      }
     }),
     { numRuns: NUM_RUNS },
   );

@@ -22,9 +22,12 @@ export const tr: Strings = {
   issues: { one: "1 şey ilgi bekliyor.", other: "{n} şey ilgi bekliyor." },
   sensorBattery: "Sensör pili",
   source: "Kaynak",
-  exampleValues: "Tür aralıkları örnek değerlerdir, doğrulanmamıştır.",
   noSpecies: "Tür seçilmedi",
   defaultName: "Bitki",
+  loadingSpecies: "Tür verileri Open Plantbook'tan yükleniyor...",
+  noIntegration: "Tür aralıklarını almak için Open Plantbook entegrasyonunu kurun.",
+  lookupFailed: "Bu tür Open Plantbook'tan yüklenemedi.",
+  noResults: "Open Plantbook'ta eşleşen tür yok.",
   advice: {
     moisture: {
       low: { title: "Bitkiyi sulayın", detail: "Toprak, bu türün sevdiğinden daha kuru." },
@@ -52,5 +55,6 @@ export const tr: Strings = {
     illuminance: "Işık sensörü",
     conductivity: "Besin (iletkenlik) sensörü",
     battery: "Sensör pili",
+    search: "Open Plantbook'ta ara",
   },
 };

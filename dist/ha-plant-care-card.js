@@ -1,82 +1,5 @@
 "use strict";
 (() => {
-  // data/species.json
-  var species_default = {
-    _note: "Ranges come from Open Plantbook (https://open.plantbook.io/); the source field names the entry used. A parameter with no range is left out on purpose. Every entry needs a source.",
-    pothos: {
-      name: "Pothos (Epipremnum aureum)",
-      source: "Open Plantbook (epipremnum aureum)",
-      moisture: {
-        min: 15,
-        max: 60,
-        unit: "%"
-      },
-      temperature: {
-        min: 10,
-        max: 32,
-        unit: "°C"
-      },
-      illuminance: {
-        min: 500,
-        max: 12e3,
-        unit: "lx"
-      },
-      conductivity: {
-        min: 350,
-        max: 2e3,
-        unit: "µS/cm"
-      }
-    },
-    christmas_cactus: {
-      name: "Christmas cactus (Schlumbergera bridgesii)",
-      source: "Open Plantbook (schlumbergera bridgesii)",
-      moisture: {
-        min: 20,
-        max: 60,
-        unit: "%"
-      },
-      temperature: {
-        min: 10,
-        max: 32,
-        unit: "°C"
-      },
-      illuminance: {
-        min: 1200,
-        max: 3e4,
-        unit: "lx"
-      },
-      conductivity: {
-        min: 200,
-        max: 2e3,
-        unit: "µS/cm"
-      }
-    },
-    flaming_katy: {
-      name: "Flaming Katy (Kalanchoe blossfeldiana)",
-      source: "Open Plantbook (kalanchoe blossfeldiana)",
-      moisture: {
-        min: 7,
-        max: 60,
-        unit: "%"
-      },
-      temperature: {
-        min: 10,
-        max: 32,
-        unit: "°C"
-      },
-      illuminance: {
-        min: 3e3,
-        max: 6e4,
-        unit: "lx"
-      },
-      conductivity: {
-        min: 350,
-        max: 2e3,
-        unit: "µS/cm"
-      }
-    }
-  };
-
   // src/locales/ar.ts
   var ar = {
     rtl: true,
@@ -105,9 +28,12 @@
     },
     sensorBattery: "بطارية المستشعر",
     source: "المصدر",
-    exampleValues: "نطاقات النوع قيم توضيحية غير موثّقة.",
     noSpecies: "لم يتم اختيار نوع",
     defaultName: "نبتة",
+    loadingSpecies: "جارٍ تحميل بيانات النوع من Open Plantbook...",
+    noIntegration: "ثبّت تكامل Open Plantbook للحصول على نطاقات النوع.",
+    lookupFailed: "تعذّر تحميل هذا النوع من Open Plantbook.",
+    noResults: "لا يوجد نوع مطابق في Open Plantbook.",
     advice: {
       moisture: {
         low: { title: "اسقِ النبتة", detail: "التربة أجفّ مما يفضّله هذا النوع." },
@@ -134,7 +60,8 @@
       temperature: "مستشعر درجة الحرارة",
       illuminance: "مستشعر الضوء",
       conductivity: "مستشعر العناصر الغذائية (الموصلية)",
-      battery: "بطارية المستشعر"
+      battery: "بطارية المستشعر",
+      search: "ابحث في Open Plantbook"
     }
   };
 
@@ -161,9 +88,12 @@
     issues: { one: "১টি বিষয়ে মনোযোগ দরকার।", other: "{n}টি বিষয়ে মনোযোগ দরকার।" },
     sensorBattery: "সেন্সরের ব্যাটারি",
     source: "উৎস",
-    exampleValues: "প্রজাতির সীমা উদাহরণ মাত্র, যাচাই করা নয়।",
     noSpecies: "কোনো প্রজাতি বাছা হয়নি",
     defaultName: "গাছ",
+    loadingSpecies: "Open Plantbook থেকে প্রজাতির তথ্য লোড হচ্ছে...",
+    noIntegration: "প্রজাতির সীমা পেতে Open Plantbook ইন্টিগ্রেশন ইনস্টল করুন।",
+    lookupFailed: "Open Plantbook থেকে এই প্রজাতি লোড করা যায়নি।",
+    noResults: "Open Plantbook-এ মিল থাকা কোনো প্রজাতি নেই।",
     advice: {
       moisture: {
         low: { title: "গাছে পানি দিন", detail: "এই প্রজাতির পছন্দের চেয়ে মাটি বেশি শুকনো।" },
@@ -190,7 +120,8 @@
       temperature: "তাপমাত্রা সেন্সর",
       illuminance: "আলোর সেন্সর",
       conductivity: "পুষ্টি (পরিবাহিতা) সেন্সর",
-      battery: "সেন্সরের ব্যাটারি"
+      battery: "সেন্সরের ব্যাটারি",
+      search: "Open Plantbook-এ খুঁজুন"
     }
   };
 
@@ -217,9 +148,12 @@
     issues: { one: "1 Punkt braucht Aufmerksamkeit.", other: "{n} Punkte brauchen Aufmerksamkeit." },
     sensorBattery: "Sensorbatterie",
     source: "Quelle",
-    exampleValues: "Die Bereiche der Art sind Beispielwerte und nicht geprüft.",
     noSpecies: "Keine Art ausgewählt",
     defaultName: "Pflanze",
+    loadingSpecies: "Artdaten werden von Open Plantbook geladen ...",
+    noIntegration: "Installiere die Open-Plantbook-Integration, um Artbereiche zu erhalten.",
+    lookupFailed: "Diese Art konnte nicht von Open Plantbook geladen werden.",
+    noResults: "Keine passende Art in Open Plantbook gefunden.",
     advice: {
       moisture: {
         low: { title: "Pflanze gießen", detail: "Die Erde ist trockener, als diese Art es mag." },
@@ -246,7 +180,8 @@
       temperature: "Temperatursensor",
       illuminance: "Lichtsensor",
       conductivity: "Nährstoff-Sensor (Leitfähigkeit)",
-      battery: "Sensorbatterie"
+      battery: "Sensorbatterie",
+      search: "Open Plantbook durchsuchen"
     }
   };
 
@@ -273,9 +208,12 @@
     issues: { one: "1 thing needs attention.", other: "{n} things need attention." },
     sensorBattery: "Sensor battery",
     source: "Source",
-    exampleValues: "Species ranges are example values, not verified.",
     noSpecies: "No species selected",
     defaultName: "Plant",
+    loadingSpecies: "Loading species data from Open Plantbook...",
+    noIntegration: "Install the Open Plantbook integration to get species ranges.",
+    lookupFailed: "Could not load this species from Open Plantbook.",
+    noResults: "No matching species in Open Plantbook.",
     advice: {
       moisture: {
         low: { title: "Water the plant", detail: "The soil is drier than this species likes." },
@@ -302,7 +240,8 @@
       temperature: "Temperature sensor",
       illuminance: "Light sensor",
       conductivity: "Nutrients (conductivity) sensor",
-      battery: "Sensor battery"
+      battery: "Sensor battery",
+      search: "Search Open Plantbook"
     }
   };
 
@@ -329,9 +268,12 @@
     issues: { one: "1 cosa necesita atención.", other: "{n} cosas necesitan atención." },
     sensorBattery: "Batería del sensor",
     source: "Fuente",
-    exampleValues: "Los rangos de la especie son valores de ejemplo, sin verificar.",
     noSpecies: "Ninguna especie seleccionada",
     defaultName: "Planta",
+    loadingSpecies: "Cargando datos de la especie desde Open Plantbook...",
+    noIntegration: "Instala la integración Open Plantbook para obtener los rangos de la especie.",
+    lookupFailed: "No se pudo cargar esta especie desde Open Plantbook.",
+    noResults: "No hay ninguna especie que coincida en Open Plantbook.",
     advice: {
       moisture: {
         low: { title: "Riega la planta", detail: "El suelo está más seco de lo que le gusta a esta especie." },
@@ -361,7 +303,8 @@
       temperature: "Sensor de temperatura",
       illuminance: "Sensor de luz",
       conductivity: "Sensor de nutrientes (conductividad)",
-      battery: "Batería del sensor"
+      battery: "Batería del sensor",
+      search: "Buscar en Open Plantbook"
     }
   };
 
@@ -388,9 +331,12 @@
     issues: { one: "1 point demande de l'attention.", other: "{n} points demandent de l'attention." },
     sensorBattery: "Batterie du capteur",
     source: "Source",
-    exampleValues: "Les plages de l'espèce sont des valeurs d'exemple, non vérifiées.",
     noSpecies: "Aucune espèce sélectionnée",
     defaultName: "Plante",
+    loadingSpecies: "Chargement des données de l'espèce depuis Open Plantbook...",
+    noIntegration: "Installez l'intégration Open Plantbook pour obtenir les plages de l'espèce.",
+    lookupFailed: "Impossible de charger cette espèce depuis Open Plantbook.",
+    noResults: "Aucune espèce correspondante dans Open Plantbook.",
     advice: {
       moisture: {
         low: { title: "Arrosez la plante", detail: "Le sol est plus sec que ce que cette espèce apprécie." },
@@ -423,7 +369,8 @@
       temperature: "Capteur de température",
       illuminance: "Capteur de lumière",
       conductivity: "Capteur de nutriments (conductivité)",
-      battery: "Batterie du capteur"
+      battery: "Batterie du capteur",
+      search: "Rechercher dans Open Plantbook"
     }
   };
 
@@ -450,9 +397,12 @@
     issues: { one: "1 बात पर ध्यान देने की ज़रूरत है।", other: "{n} बातों पर ध्यान देने की ज़रूरत है।" },
     sensorBattery: "सेंसर की बैटरी",
     source: "स्रोत",
-    exampleValues: "प्रजाति की सीमाएँ उदाहरण मान हैं, सत्यापित नहीं।",
     noSpecies: "कोई प्रजाति चुनी नहीं गई",
     defaultName: "पौधा",
+    loadingSpecies: "Open Plantbook से प्रजाति का डेटा लोड हो रहा है...",
+    noIntegration: "प्रजाति की सीमाएँ पाने के लिए Open Plantbook इंटीग्रेशन इंस्टॉल करें।",
+    lookupFailed: "यह प्रजाति Open Plantbook से लोड नहीं हो सकी।",
+    noResults: "Open Plantbook में कोई मेल खाती प्रजाति नहीं मिली।",
     advice: {
       moisture: {
         low: { title: "पौधे को पानी दें", detail: "मिट्टी इस प्रजाति की पसंद से ज़्यादा सूखी है।" },
@@ -479,7 +429,8 @@
       temperature: "तापमान सेंसर",
       illuminance: "रोशनी का सेंसर",
       conductivity: "पोषक तत्व (चालकता) सेंसर",
-      battery: "सेंसर की बैटरी"
+      battery: "सेंसर की बैटरी",
+      search: "Open Plantbook में खोजें"
     }
   };
 
@@ -506,9 +457,12 @@
     issues: { other: "{n} hal perlu diperhatikan." },
     sensorBattery: "Baterai sensor",
     source: "Sumber",
-    exampleValues: "Rentang spesies hanyalah nilai contoh dan belum diverifikasi.",
     noSpecies: "Belum ada spesies dipilih",
     defaultName: "Tanaman",
+    loadingSpecies: "Memuat data spesies dari Open Plantbook...",
+    noIntegration: "Pasang integrasi Open Plantbook untuk mendapatkan rentang spesies.",
+    lookupFailed: "Spesies ini tidak dapat dimuat dari Open Plantbook.",
+    noResults: "Tidak ada spesies yang cocok di Open Plantbook.",
     advice: {
       moisture: {
         low: { title: "Siram tanamannya", detail: "Tanah lebih kering daripada yang disukai spesies ini." },
@@ -535,7 +489,8 @@
       temperature: "Sensor suhu",
       illuminance: "Sensor cahaya",
       conductivity: "Sensor nutrisi (konduktivitas)",
-      battery: "Baterai sensor"
+      battery: "Baterai sensor",
+      search: "Cari di Open Plantbook"
     }
   };
 
@@ -562,9 +517,12 @@
     issues: { one: "1 cosa richiede attenzione.", other: "{n} cose richiedono attenzione." },
     sensorBattery: "Batteria del sensore",
     source: "Fonte",
-    exampleValues: "Gli intervalli della specie sono valori di esempio, non verificati.",
     noSpecies: "Nessuna specie selezionata",
     defaultName: "Pianta",
+    loadingSpecies: "Caricamento dei dati della specie da Open Plantbook...",
+    noIntegration: "Installa l'integrazione Open Plantbook per ottenere gli intervalli della specie.",
+    lookupFailed: "Impossibile caricare questa specie da Open Plantbook.",
+    noResults: "Nessuna specie corrispondente in Open Plantbook.",
     advice: {
       moisture: {
         low: { title: "Innaffia la pianta", detail: "Il terreno è più asciutto di quanto piaccia a questa specie." },
@@ -591,7 +549,8 @@
       temperature: "Sensore di temperatura",
       illuminance: "Sensore di luce",
       conductivity: "Sensore di nutrienti (conducibilità)",
-      battery: "Batteria del sensore"
+      battery: "Batteria del sensore",
+      search: "Cerca in Open Plantbook"
     }
   };
 
@@ -618,9 +577,12 @@
     issues: { other: "{n}件に注意が必要です。" },
     sensorBattery: "センサーのバッテリー",
     source: "出典",
-    exampleValues: "品種の範囲は例示の値で、検証されていません。",
     noSpecies: "品種が選択されていません",
     defaultName: "植物",
+    loadingSpecies: "Open Plantbook から品種データを読み込み中...",
+    noIntegration: "品種の範囲を取得するには Open Plantbook 連携をインストールしてください。",
+    lookupFailed: "この品種を Open Plantbook から読み込めませんでした。",
+    noResults: "Open Plantbook に該当する品種がありません。",
     advice: {
       moisture: {
         low: { title: "水をあげましょう", detail: "土がこの品種の好みより乾いています。" },
@@ -647,7 +609,8 @@
       temperature: "温度センサー",
       illuminance: "光センサー",
       conductivity: "栄養分(電気伝導度)センサー",
-      battery: "センサーのバッテリー"
+      battery: "センサーのバッテリー",
+      search: "Open Plantbook を検索"
     }
   };
 
@@ -674,9 +637,12 @@
     issues: { other: "{n}가지 항목에 주의가 필요합니다." },
     sensorBattery: "센서 배터리",
     source: "출처",
-    exampleValues: "품종 범위는 예시 값이며 검증되지 않았습니다.",
     noSpecies: "선택된 품종 없음",
     defaultName: "식물",
+    loadingSpecies: "Open Plantbook에서 품종 데이터를 불러오는 중...",
+    noIntegration: "품종 범위를 가져오려면 Open Plantbook 통합 구성요소를 설치하세요.",
+    lookupFailed: "Open Plantbook에서 이 품종을 불러오지 못했습니다.",
+    noResults: "Open Plantbook에 일치하는 품종이 없습니다.",
     advice: {
       moisture: {
         low: { title: "물을 주세요", detail: "흙이 이 품종이 좋아하는 것보다 건조합니다." },
@@ -703,7 +669,8 @@
       temperature: "온도 센서",
       illuminance: "빛 센서",
       conductivity: "영양분(전도도) 센서",
-      battery: "센서 배터리"
+      battery: "센서 배터리",
+      search: "Open Plantbook 검색"
     }
   };
 
@@ -730,9 +697,12 @@
     issues: { one: "1 ding heeft aandacht nodig.", other: "{n} dingen hebben aandacht nodig." },
     sensorBattery: "Sensorbatterij",
     source: "Bron",
-    exampleValues: "De bereiken van de soort zijn voorbeeldwaarden, niet geverifieerd.",
     noSpecies: "Geen soort gekozen",
     defaultName: "Plant",
+    loadingSpecies: "Soortgegevens laden uit Open Plantbook...",
+    noIntegration: "Installeer de Open Plantbook-integratie om de bereiken van de soort te krijgen.",
+    lookupFailed: "Deze soort kon niet uit Open Plantbook worden geladen.",
+    noResults: "Geen overeenkomende soort in Open Plantbook.",
     advice: {
       moisture: {
         low: { title: "Geef de plant water", detail: "De grond is droger dan deze soort fijn vindt." },
@@ -759,7 +729,8 @@
       temperature: "Temperatuursensor",
       illuminance: "Lichtsensor",
       conductivity: "Voedingssensor (geleidbaarheid)",
-      battery: "Sensorbatterij"
+      battery: "Sensorbatterij",
+      search: "Zoeken in Open Plantbook"
     }
   };
 
@@ -786,9 +757,12 @@
     issues: { one: "1 rzecz wymaga uwagi.", few: "{n} rzeczy wymagają uwagi.", other: "{n} rzeczy wymaga uwagi." },
     sensorBattery: "Bateria czujnika",
     source: "Źródło",
-    exampleValues: "Zakresy gatunku to wartości przykładowe, niezweryfikowane.",
     noSpecies: "Nie wybrano gatunku",
     defaultName: "Roślina",
+    loadingSpecies: "Wczytuję dane gatunku z Open Plantbook...",
+    noIntegration: "Zainstaluj integrację Open Plantbook, aby uzyskać zakresy dla gatunku.",
+    lookupFailed: "Nie udało się wczytać tego gatunku z Open Plantbook.",
+    noResults: "Nie znaleziono pasującego gatunku w Open Plantbook.",
     advice: {
       moisture: {
         low: { title: "Podlej roślinę", detail: "Gleba jest suchsza, niż lubi ten gatunek." },
@@ -815,7 +789,8 @@
       temperature: "Czujnik temperatury",
       illuminance: "Czujnik światła",
       conductivity: "Czujnik składników odżywczych (przewodność)",
-      battery: "Bateria czujnika"
+      battery: "Bateria czujnika",
+      search: "Szukaj w Open Plantbook"
     }
   };
 
@@ -842,9 +817,12 @@
     issues: { one: "1 item precisa de atenção.", other: "{n} itens precisam de atenção." },
     sensorBattery: "Bateria do sensor",
     source: "Fonte",
-    exampleValues: "As faixas da espécie são valores de exemplo, não verificados.",
     noSpecies: "Nenhuma espécie selecionada",
     defaultName: "Planta",
+    loadingSpecies: "A carregar os dados da espécie do Open Plantbook...",
+    noIntegration: "Instale a integração Open Plantbook para obter os intervalos da espécie.",
+    lookupFailed: "Não foi possível carregar esta espécie do Open Plantbook.",
+    noResults: "Nenhuma espécie correspondente no Open Plantbook.",
     advice: {
       moisture: {
         low: { title: "Regue a planta", detail: "O solo está mais seco do que esta espécie gosta." },
@@ -871,7 +849,8 @@
       temperature: "Sensor de temperatura",
       illuminance: "Sensor de luz",
       conductivity: "Sensor de nutrientes (condutividade)",
-      battery: "Bateria do sensor"
+      battery: "Bateria do sensor",
+      search: "Pesquisar no Open Plantbook"
     }
   };
 
@@ -902,9 +881,12 @@
     },
     sensorBattery: "Батарея датчика",
     source: "Источник",
-    exampleValues: "Диапазоны для вида — примерные значения, не проверенные.",
     noSpecies: "Вид не выбран",
     defaultName: "Растение",
+    loadingSpecies: "Загрузка данных о виде из Open Plantbook...",
+    noIntegration: "Установите интеграцию Open Plantbook, чтобы получить диапазоны для вида.",
+    lookupFailed: "Не удалось загрузить этот вид из Open Plantbook.",
+    noResults: "В Open Plantbook нет подходящего вида.",
     advice: {
       moisture: {
         low: { title: "Полейте растение", detail: "Почва суше, чем нравится этому виду." },
@@ -931,7 +913,8 @@
       temperature: "Датчик температуры",
       illuminance: "Датчик освещённости",
       conductivity: "Датчик питательных веществ (электропроводность)",
-      battery: "Батарея датчика"
+      battery: "Батарея датчика",
+      search: "Поиск в Open Plantbook"
     }
   };
 
@@ -958,9 +941,12 @@
     issues: { one: "1 şey ilgi bekliyor.", other: "{n} şey ilgi bekliyor." },
     sensorBattery: "Sensör pili",
     source: "Kaynak",
-    exampleValues: "Tür aralıkları örnek değerlerdir, doğrulanmamıştır.",
     noSpecies: "Tür seçilmedi",
     defaultName: "Bitki",
+    loadingSpecies: "Tür verileri Open Plantbook'tan yükleniyor...",
+    noIntegration: "Tür aralıklarını almak için Open Plantbook entegrasyonunu kurun.",
+    lookupFailed: "Bu tür Open Plantbook'tan yüklenemedi.",
+    noResults: "Open Plantbook'ta eşleşen tür yok.",
     advice: {
       moisture: {
         low: { title: "Bitkiyi sulayın", detail: "Toprak, bu türün sevdiğinden daha kuru." },
@@ -987,7 +973,8 @@
       temperature: "Sıcaklık sensörü",
       illuminance: "Işık sensörü",
       conductivity: "Besin (iletkenlik) sensörü",
-      battery: "Sensör pili"
+      battery: "Sensör pili",
+      search: "Open Plantbook'ta ara"
     }
   };
 
@@ -1018,9 +1005,12 @@
     },
     sensorBattery: "Батарея датчика",
     source: "Джерело",
-    exampleValues: "Діапазони для виду — прикладові значення, не перевірені.",
     noSpecies: "Вид не вибрано",
     defaultName: "Рослина",
+    loadingSpecies: "Завантаження даних про вид з Open Plantbook...",
+    noIntegration: "Встановіть інтеграцію Open Plantbook, щоб отримати діапазони для виду.",
+    lookupFailed: "Не вдалося завантажити цей вид з Open Plantbook.",
+    noResults: "В Open Plantbook немає відповідного виду.",
     advice: {
       moisture: {
         low: { title: "Полийте рослину", detail: "Ґрунт сухіший, ніж подобається цьому виду." },
@@ -1047,7 +1037,8 @@
       temperature: "Датчик температури",
       illuminance: "Датчик освітленості",
       conductivity: "Датчик поживних речовин (електропровідність)",
-      battery: "Батарея датчика"
+      battery: "Батарея датчика",
+      search: "Пошук в Open Plantbook"
     }
   };
 
@@ -1074,9 +1065,12 @@
     issues: { other: "{n} mục cần chú ý." },
     sensorBattery: "Pin cảm biến",
     source: "Nguồn",
-    exampleValues: "Khoảng giá trị của loài chỉ là giá trị ví dụ, chưa được xác minh.",
     noSpecies: "Chưa chọn loài",
     defaultName: "Cây",
+    loadingSpecies: "Đang tải dữ liệu loài từ Open Plantbook...",
+    noIntegration: "Hãy cài tích hợp Open Plantbook để lấy khoảng giá trị của loài.",
+    lookupFailed: "Không thể tải loài này từ Open Plantbook.",
+    noResults: "Không có loài phù hợp trong Open Plantbook.",
     advice: {
       moisture: {
         low: { title: "Hãy tưới cây", detail: "Đất khô hơn mức loài này ưa thích." },
@@ -1103,7 +1097,8 @@
       temperature: "Cảm biến nhiệt độ",
       illuminance: "Cảm biến ánh sáng",
       conductivity: "Cảm biến dinh dưỡng (độ dẫn điện)",
-      battery: "Pin cảm biến"
+      battery: "Pin cảm biến",
+      search: "Tìm trong Open Plantbook"
     }
   };
 
@@ -1130,9 +1125,12 @@
     issues: { other: "有 {n} 项需要注意。" },
     sensorBattery: "传感器电池",
     source: "来源",
-    exampleValues: "品种范围为示例值，未经验证。",
     noSpecies: "未选择品种",
     defaultName: "植物",
+    loadingSpecies: "正在从 Open Plantbook 加载品种数据...",
+    noIntegration: "请安装 Open Plantbook 集成以获取品种范围。",
+    lookupFailed: "无法从 Open Plantbook 加载此品种。",
+    noResults: "Open Plantbook 中没有匹配的品种。",
     advice: {
       moisture: {
         low: { title: "给植物浇水", detail: "土壤比该品种喜欢的更干。" },
@@ -1159,7 +1157,8 @@
       temperature: "温度传感器",
       illuminance: "光照传感器",
       conductivity: "养分（电导率）传感器",
-      battery: "传感器电池"
+      battery: "传感器电池",
+      search: "搜索 Open Plantbook"
     }
   };
 
@@ -1186,9 +1185,12 @@
     issues: { other: "有 {n} 項需要注意。" },
     sensorBattery: "感測器電池",
     source: "來源",
-    exampleValues: "品種範圍為範例值，未經驗證。",
     noSpecies: "未選擇品種",
     defaultName: "植物",
+    loadingSpecies: "正在從 Open Plantbook 載入品種資料...",
+    noIntegration: "請安裝 Open Plantbook 整合以取得品種範圍。",
+    lookupFailed: "無法從 Open Plantbook 載入此品種。",
+    noResults: "Open Plantbook 中沒有符合的品種。",
     advice: {
       moisture: {
         low: { title: "幫植物澆水", detail: "土壤比該品種喜歡的更乾。" },
@@ -1215,7 +1217,8 @@
       temperature: "溫度感測器",
       illuminance: "光照感測器",
       conductivity: "養分（導電度）感測器",
-      battery: "感測器電池"
+      battery: "感測器電池",
+      search: "搜尋 Open Plantbook"
     }
   };
 
@@ -1262,15 +1265,89 @@
     return STRINGS[language].partial.replace("{checked}", numerals(language, checked)).replace("{total}", numerals(language, total));
   }
 
+  // src/plantbook.ts
+  var FIELDS = {
+    moisture: { min: "min_soil_moist", max: "max_soil_moist", unit: "%" },
+    temperature: { min: "min_temp", max: "max_temp", unit: "°C" },
+    illuminance: { min: "min_light_lux", max: "max_light_lux", unit: "lx" },
+    conductivity: { min: "min_soil_ec", max: "max_soil_ec", unit: "µS/cm" }
+  };
+  var PARAMS = Object.keys(FIELDS);
+  var LEGACY_SPECIES = {
+    pothos: "epipremnum aureum",
+    christmas_cactus: "schlumbergera bridgesii",
+    flaming_katy: "kalanchoe blossfeldiana"
+  };
+  function normalizePid(raw) {
+    if (typeof raw !== "string") {
+      return "";
+    }
+    const pid = raw.trim().replace(/\s+/g, " ").toLowerCase();
+    return Object.hasOwn(LEGACY_SPECIES, pid) ? LEGACY_SPECIES[pid] ?? "" : pid;
+  }
+  function entityIdFor(pid) {
+    return `openplantbook.${pid.replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "")}`;
+  }
+  function toNumber(value) {
+    if (typeof value === "number") {
+      return Number.isFinite(value) ? value : void 0;
+    }
+    if (typeof value === "string" && value.trim() !== "") {
+      const parsed = Number(value);
+      return Number.isFinite(parsed) ? parsed : void 0;
+    }
+    return void 0;
+  }
+  function speciesFromData(data, pid) {
+    if (typeof data !== "object" || data === null) {
+      return null;
+    }
+    const record = data;
+    const ranges = {};
+    for (const param of PARAMS) {
+      const field = FIELDS[param];
+      const min = toNumber(record[field.min]);
+      const max = toNumber(record[field.max]);
+      if (min === void 0 && max === void 0) {
+        continue;
+      }
+      if (min !== void 0 && max !== void 0 && min > max) {
+        continue;
+      }
+      ranges[param] = {
+        ...min === void 0 ? {} : { min },
+        ...max === void 0 ? {} : { max },
+        unit: field.unit
+      };
+    }
+    if (Object.keys(ranges).length === 0) {
+      return null;
+    }
+    const display = typeof record.display_pid === "string" && record.display_pid.trim() ? record.display_pid.trim() : pid;
+    return { name: display, source: `Open Plantbook (${pid})`, ranges };
+  }
+  function describeFailure(error) {
+    const record = typeof error === "object" && error !== null ? error : {};
+    const message = typeof record.message === "string" ? record.message : typeof error === "string" ? error : "";
+    const missing = record.code === "not_found" || /service .*not found|not found.*service/i.test(message);
+    return { kind: missing ? "integration" : "other", message: message.slice(0, 160) };
+  }
+  function searchOptions(response) {
+    if (typeof response !== "object" || response === null) {
+      return [];
+    }
+    return Object.entries(response).filter(([, name]) => typeof name === "string").map(([pid, name]) => ({ value: pid, label: String(name) }));
+  }
+
   // src/ha-plant-care-card.ts
   var CARD_TAG = "ha-plant-care-card";
   var EDITOR_TAG = "ha-plant-care-card-editor";
-  var CARD_VERSION = "0.6.0";
-  var SPECIES = Object.fromEntries(
-    Object.entries(species_default).filter(([key]) => !key.startsWith("_"))
-  );
-  var PARAMS = ["moisture", "temperature", "illuminance", "conductivity"];
-  var SENSOR_KEYS = [...PARAMS, "battery"];
+  var CARD_VERSION = "0.7.0";
+  var LOOKUP_RETRY_MS = 5 * 60 * 1e3;
+  var SEARCH_DEBOUNCE_MS = 500;
+  var SEARCH_MIN_LENGTH = 2;
+  var PARAMS2 = ["moisture", "temperature", "illuminance", "conductivity"];
+  var SENSOR_KEYS = [...PARAMS2, "battery"];
   var UNAVAILABLE_STATES = ["unavailable", "unknown", "none", ""];
   var STATUS_OK = "ok";
   var STATUS_LOW = "low";
@@ -1388,9 +1465,6 @@
     }
     return Math.max(0, Math.min(100, BAR_ZONE_START_PERCENT + relative * BAR_ZONE_WIDTH_PERCENT));
   }
-  function speciesOptions() {
-    return Object.entries(SPECIES).map(([key, value]) => ({ value: key, label: value.name }));
-  }
   function statusLabel(row, t) {
     if (row.status !== STATUS_UNKNOWN) {
       return t.status[row.status];
@@ -1483,6 +1557,7 @@
     _imageCache;
     _imageResolving = false;
     _failedImage = "";
+    _lookup;
     _renderKey = "";
     static getConfigElement() {
       return document.createElement(EDITOR_TAG);
@@ -1493,7 +1568,7 @@
       );
       return {
         name: "My plant",
-        species: speciesOptions()[0]?.value,
+        species: "epipremnum aureum",
         moisture: find("moisture") ?? "",
         temperature: find("temperature") ?? "",
         illuminance: find("illuminance") ?? ""
@@ -1596,11 +1671,75 @@
         unit: state?.attributes?.unit_of_measurement ?? ""
       };
     }
-    _summary(language, species, rows) {
+    /**
+     * Ranges come from the Open Plantbook integration in the user's Home Assistant. If it already
+     * holds the species, the entity it created is read synchronously. Otherwise it is asked once
+     * through the `openplantbook.get` action, which creates that entity for the next render.
+     */
+    _speciesState() {
+      const pid = normalizePid(this._config.species);
+      if (!pid) {
+        return { status: "none" };
+      }
+      const entity = this._hass.states[entityIdFor(pid)];
+      const known = entity ? speciesFromData(entity.attributes, pid) : null;
+      if (known) {
+        return { status: "ready", species: known };
+      }
+      const lookup = this._lookup;
+      if (lookup && lookup.pid === pid) {
+        if (lookup.status === "ready") {
+          return { status: "ready", species: lookup.species };
+        }
+        if (lookup.status === "loading") {
+          return { status: "loading" };
+        }
+        if (Date.now() < lookup.retryAt) {
+          return { status: "error", kind: lookup.kind, message: lookup.message };
+        }
+      }
+      this._fetchSpecies(pid);
+      return { status: "loading" };
+    }
+    _fetchSpecies(pid) {
+      const hass = this._hass;
+      this._lookup = { pid, status: "loading" };
+      Promise.resolve().then(
+        () => hass.callWS({
+          type: "call_service",
+          domain: "openplantbook",
+          service: "get",
+          service_data: { species: pid },
+          return_response: true
+        })
+      ).then((result) => {
+        const species = speciesFromData(result?.response, pid);
+        this._settleLookup(
+          pid,
+          species ? { pid, status: "ready", species } : { pid, status: "error", kind: "other", message: "", retryAt: Date.now() + LOOKUP_RETRY_MS }
+        );
+      }).catch((error) => {
+        const { kind, message } = describeFailure(error);
+        this._settleLookup(pid, { pid, status: "error", kind, message, retryAt: Date.now() + LOOKUP_RETRY_MS });
+      });
+    }
+    _settleLookup(pid, outcome) {
+      if (this._lookup?.pid === pid) {
+        this._lookup = outcome;
+      }
+      this._render();
+    }
+    _summary(language, state, rows) {
       const t = STRINGS[language];
       const problems = rows.filter((row) => row.status === STATUS_LOW || row.status === STATUS_HIGH);
-      if (!species) {
+      if (state.status === "none") {
         return `<div class="summary info">${ICONS.unknown}${t.pickSpecies}</div>`;
+      }
+      if (state.status === "loading") {
+        return `<div class="summary info">${ICONS.unknown}${t.loadingSpecies}</div>`;
+      }
+      if (state.status === "error") {
+        return `<div class="summary info">${ICONS.warn}${state.kind === "integration" ? t.noIntegration : t.lookupFailed}</div>`;
       }
       if (problems.length > 0) {
         return `<div class="summary warn">${ICONS.warn}${formatIssues(language, problems.length)}</div>`;
@@ -1614,7 +1753,7 @@
       }
       return `<div class="summary ok">${ICONS.ok}${t.allGood}</div>`;
     }
-    _row(row, t, language) {
+    _row(row, t, language, loading) {
       const entityId = this._config[row.param];
       const label = t.labels[row.param];
       const advice = row.status === STATUS_LOW || row.status === STATUS_HIGH ? t.advice[row.param][row.status] : null;
@@ -1623,7 +1762,8 @@
       const status = statusLabel(row, t);
       const name = `${label}: ${reading}, ${status}, ${t.showHistory}`;
       const bar = isBounded(row.range) ? `<div class="bar" aria-hidden="true"><div class="zone"></div><div class="tick" style="inset-inline-start:${markerPercent(row.value, row.range, row.param === "illuminance")}%"></div></div>` : "";
-      const ideal = row.range ? `${t.ideal} <bdi dir="ltr">${escapeHtml(formatRange(row.range, t, language))}</bdi>` : t.noSpeciesData;
+      const missing = loading ? "" : t.noSpeciesData;
+      const ideal = row.range ? `${t.ideal} <bdi dir="ltr">${escapeHtml(formatRange(row.range, t, language))}</bdi>` : missing;
       return `
         <div class="row ${row.status}">
           <div class="head" role="button" tabindex="0" data-entity="${escapeHtml(entityId)}" aria-label="${escapeHtml(name)}"><span class="lbl"><span class="ico">${ICONS[row.param]}</span>${label}</span><span class="val"><b><bdi dir="ltr">${escapeHtml(reading)}</bdi></b><span class="hist">${ICONS.history}</span></span></div>
@@ -1639,10 +1779,11 @@
       const config = this._config;
       const language = resolveLanguage(this._hass.language);
       const t = STRINGS[language];
-      const species = config.species ? SPECIES[config.species] : void 0;
-      const rows = PARAMS.filter((param) => config[param]).map((param) => {
+      const speciesState = this._speciesState();
+      const species = speciesState.status === "ready" ? speciesState.species : void 0;
+      const rows = PARAMS2.filter((param) => config[param]).map((param) => {
         const { value, unit } = this._readSensor(param);
-        const range = species?.[param];
+        const range = species?.ranges[param];
         return { param, value, unit, range, status: evaluate(value, range) };
       });
       const battery = config.battery ? this._readSensor("battery") : null;
@@ -1651,6 +1792,7 @@
       const imageSource = resolvedImage && resolvedImage !== this._failedImage ? resolvedImage : "";
       const renderKey = JSON.stringify([
         config,
+        speciesState,
         rows.map((row) => [row.value, row.unit]),
         battery,
         areaName,
@@ -1667,20 +1809,21 @@
       const photo = imageSource ? `<img src="${escapeHtml(imageSource)}" alt="${escapeHtml(name)}">` : `<div class="ph" aria-hidden="true">🌱</div>`;
       const batteryHtml = battery && !isUnavailable(battery.value) ? `<span class="lbl"><span class="ico">${ICONS.battery}</span><span>${t.sensorBattery} <bdi dir="ltr">${escapeHtml(formatReading(battery.value, language))} ${escapeHtml(battery.unit)}</bdi></span></span>` : "";
       let notice = "";
-      if (species?.placeholder) {
-        notice = t.exampleValues;
-      } else if (species?.source) {
+      if (species) {
         notice = `${t.source}: ${escapeHtml(species.source)}`;
+      } else if (speciesState.status === "error" && speciesState.message) {
+        notice = escapeHtml(speciesState.message);
       }
+      const speciesLine = species ? species.name : normalizePid(config.species) || t.noSpecies;
       const areaHtml = areaName ? `<span class="area">${ICONS.pin}${escapeHtml(areaName)}</span>` : "";
       const noticeHtml = notice ? `<div class="notice">${notice}</div>` : "";
       root.innerHTML = `
       <style>${STYLE}</style>
       <div class="card" dir="${t.rtl ? "rtl" : "ltr"}" role="group" aria-label="${escapeHtml(name)}">
         <div class="top">${photo}<div><div class="titleline"><span class="name">${escapeHtml(name)}</span>${areaHtml}</div>
-          <div class="species">${species ? escapeHtml(species.name) : t.noSpecies}</div></div></div>
-        ${this._summary(language, species, rows)}
-        ${rows.map((row) => this._row(row, t, language)).join("")}
+          <div class="species">${escapeHtml(speciesLine)}</div></div></div>
+        ${this._summary(language, speciesState, rows)}
+        ${rows.map((row) => this._row(row, t, language, speciesState.status === "loading")).join("")}
         <div class="foot">${batteryHtml}</div>
         ${noticeHtml}
       </div>`;
@@ -1702,6 +1845,11 @@
     _config;
     _hass;
     _form;
+    _search = "";
+    _results = [];
+    _note = "";
+    _timer;
+    _searchRun = 0;
     setConfig(config) {
       this._config = config;
       this._render();
@@ -1712,6 +1860,18 @@
         this._form.hass = hass;
       }
     }
+    _strings() {
+      return STRINGS[resolveLanguage(this._hass?.language)];
+    }
+    /** Search results, plus the species already chosen so the dropdown can always show it. */
+    _speciesOptions() {
+      const options = [...this._results];
+      const current = normalizePid(this._config?.species);
+      if (current && !options.some((option) => option.value === current)) {
+        options.unshift({ value: current, label: current });
+      }
+      return options;
+    }
     _schema() {
       const entity = (name, deviceClass) => ({
         name,
@@ -1719,7 +1879,11 @@
       });
       return [
         { name: "name", selector: { text: {} } },
-        { name: "species", selector: { select: { mode: "dropdown", options: speciesOptions() } } },
+        { name: "search", selector: { text: {} } },
+        {
+          name: "species",
+          selector: { select: { mode: "dropdown", custom_value: true, options: this._speciesOptions() } }
+        },
         { name: "image", selector: { media: { accept: ["image/*"] } } },
         entity("moisture", "moisture"),
         entity("temperature", "temperature"),
@@ -1728,18 +1892,67 @@
         entity("battery", "battery")
       ];
     }
+    /** Typing in the search box looks species up in Open Plantbook, once the typing pauses. */
+    _onSearch(text) {
+      this._search = text;
+      clearTimeout(this._timer);
+      this._searchRun += 1;
+      if (text.trim().length < SEARCH_MIN_LENGTH) {
+        this._results = [];
+        this._note = "";
+        this._render();
+        return;
+      }
+      this._timer = setTimeout(() => {
+        void this._runSearch(text.trim());
+      }, SEARCH_DEBOUNCE_MS);
+    }
+    async _runSearch(text) {
+      const run = ++this._searchRun;
+      const t = this._strings();
+      try {
+        const hass = this._hass;
+        if (!hass) {
+          return;
+        }
+        const result = await hass.callWS({
+          type: "call_service",
+          domain: "openplantbook",
+          service: "search",
+          service_data: { alias: text },
+          return_response: true
+        });
+        if (run !== this._searchRun) {
+          return;
+        }
+        this._results = searchOptions(result?.response);
+        this._note = this._results.length === 0 ? t.noResults : "";
+      } catch (error) {
+        if (run !== this._searchRun) {
+          return;
+        }
+        this._results = [];
+        this._note = describeFailure(error).kind === "integration" ? t.noIntegration : t.lookupFailed;
+      }
+      this._render();
+    }
     _render() {
       if (!this._form) {
         const form = document.createElement("ha-form");
         this._form = form;
         form.computeLabel = (schema) => {
-          const labels = STRINGS[resolveLanguage(this._hass?.language)].editor;
+          const labels = this._strings().editor;
           return labels[schema.name] ?? schema.name;
         };
+        form.computeHelper = (schema) => schema.name === "search" ? this._note : "";
         form.addEventListener("value-changed", (event) => {
+          const { search, ...config } = event.detail.value;
+          if ((search ?? "") !== this._search) {
+            this._onSearch(search ?? "");
+          }
           this.dispatchEvent(
             new CustomEvent("config-changed", {
-              detail: { config: event.detail.value },
+              detail: { config },
               bubbles: true,
               composed: true
             })
@@ -1748,7 +1961,7 @@
         this.appendChild(form);
       }
       this._form.hass = this._hass;
-      this._form.data = this._config;
+      this._form.data = { ...this._config, search: this._search };
       this._form.schema = this._schema();
     }
   };
@@ -1758,7 +1971,7 @@
   window.customCards.push({
     type: CARD_TAG,
     name: "Plant Care Card",
-    description: "Compares plant sensor readings with the requirements of the chosen species.",
+    description: "Compares plant sensor readings with the requirements of the chosen species, from Open Plantbook.",
     preview: false
   });
   console.info(

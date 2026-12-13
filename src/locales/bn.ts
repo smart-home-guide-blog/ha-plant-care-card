@@ -22,9 +22,12 @@ export const bn: Strings = {
   issues: { one: "১টি বিষয়ে মনোযোগ দরকার।", other: "{n}টি বিষয়ে মনোযোগ দরকার।" },
   sensorBattery: "সেন্সরের ব্যাটারি",
   source: "উৎস",
-  exampleValues: "প্রজাতির সীমা উদাহরণ মাত্র, যাচাই করা নয়।",
   noSpecies: "কোনো প্রজাতি বাছা হয়নি",
   defaultName: "গাছ",
+  loadingSpecies: "Open Plantbook থেকে প্রজাতির তথ্য লোড হচ্ছে...",
+  noIntegration: "প্রজাতির সীমা পেতে Open Plantbook ইন্টিগ্রেশন ইনস্টল করুন।",
+  lookupFailed: "Open Plantbook থেকে এই প্রজাতি লোড করা যায়নি।",
+  noResults: "Open Plantbook-এ মিল থাকা কোনো প্রজাতি নেই।",
   advice: {
     moisture: {
       low: { title: "গাছে পানি দিন", detail: "এই প্রজাতির পছন্দের চেয়ে মাটি বেশি শুকনো।" },
@@ -52,5 +55,6 @@ export const bn: Strings = {
     illuminance: "আলোর সেন্সর",
     conductivity: "পুষ্টি (পরিবাহিতা) সেন্সর",
     battery: "সেন্সরের ব্যাটারি",
+    search: "Open Plantbook-এ খুঁজুন",
   },
 };

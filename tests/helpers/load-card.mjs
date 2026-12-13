@@ -90,6 +90,8 @@ export function loadCard() {
         return Ctor ? new Ctor() : new FakeElement(tag);
       },
     },
+    setTimeout,
+    clearTimeout,
     console: { info: (...args) => logged.push(args.join(" ")), warn() {}, error() {} },
   };
   vm.createContext(context);

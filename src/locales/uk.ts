@@ -26,9 +26,12 @@ export const uk: Strings = {
   },
   sensorBattery: "Батарея датчика",
   source: "Джерело",
-  exampleValues: "Діапазони для виду — прикладові значення, не перевірені.",
   noSpecies: "Вид не вибрано",
   defaultName: "Рослина",
+  loadingSpecies: "Завантаження даних про вид з Open Plantbook...",
+  noIntegration: "Встановіть інтеграцію Open Plantbook, щоб отримати діапазони для виду.",
+  lookupFailed: "Не вдалося завантажити цей вид з Open Plantbook.",
+  noResults: "В Open Plantbook немає відповідного виду.",
   advice: {
     moisture: {
       low: { title: "Полийте рослину", detail: "Ґрунт сухіший, ніж подобається цьому виду." },
@@ -56,5 +59,6 @@ export const uk: Strings = {
     illuminance: "Датчик освітленості",
     conductivity: "Датчик поживних речовин (електропровідність)",
     battery: "Батарея датчика",
+    search: "Пошук в Open Plantbook",
   },
 };

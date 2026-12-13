@@ -22,9 +22,12 @@ export const en: Strings = {
   issues: { one: "1 thing needs attention.", other: "{n} things need attention." },
   sensorBattery: "Sensor battery",
   source: "Source",
-  exampleValues: "Species ranges are example values, not verified.",
   noSpecies: "No species selected",
   defaultName: "Plant",
+  loadingSpecies: "Loading species data from Open Plantbook...",
+  noIntegration: "Install the Open Plantbook integration to get species ranges.",
+  lookupFailed: "Could not load this species from Open Plantbook.",
+  noResults: "No matching species in Open Plantbook.",
   advice: {
     moisture: {
       low: { title: "Water the plant", detail: "The soil is drier than this species likes." },
@@ -52,5 +55,6 @@ export const en: Strings = {
     illuminance: "Light sensor",
     conductivity: "Nutrients (conductivity) sensor",
     battery: "Sensor battery",
+    search: "Search Open Plantbook",
   },
 };

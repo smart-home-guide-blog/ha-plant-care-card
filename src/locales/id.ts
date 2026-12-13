@@ -22,9 +22,12 @@ export const id: Strings = {
   issues: { other: "{n} hal perlu diperhatikan." },
   sensorBattery: "Baterai sensor",
   source: "Sumber",
-  exampleValues: "Rentang spesies hanyalah nilai contoh dan belum diverifikasi.",
   noSpecies: "Belum ada spesies dipilih",
   defaultName: "Tanaman",
+  loadingSpecies: "Memuat data spesies dari Open Plantbook...",
+  noIntegration: "Pasang integrasi Open Plantbook untuk mendapatkan rentang spesies.",
+  lookupFailed: "Spesies ini tidak dapat dimuat dari Open Plantbook.",
+  noResults: "Tidak ada spesies yang cocok di Open Plantbook.",
   advice: {
     moisture: {
       low: { title: "Siram tanamannya", detail: "Tanah lebih kering daripada yang disukai spesies ini." },
@@ -52,5 +55,6 @@ export const id: Strings = {
     illuminance: "Sensor cahaya",
     conductivity: "Sensor nutrisi (konduktivitas)",
     battery: "Baterai sensor",
+    search: "Cari di Open Plantbook",
   },
 };

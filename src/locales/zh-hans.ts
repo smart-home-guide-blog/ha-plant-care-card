@@ -22,9 +22,12 @@ export const zhHans: Strings = {
   issues: { other: "有 {n} 项需要注意。" },
   sensorBattery: "传感器电池",
   source: "来源",
-  exampleValues: "品种范围为示例值，未经验证。",
   noSpecies: "未选择品种",
   defaultName: "植物",
+  loadingSpecies: "正在从 Open Plantbook 加载品种数据...",
+  noIntegration: "请安装 Open Plantbook 集成以获取品种范围。",
+  lookupFailed: "无法从 Open Plantbook 加载此品种。",
+  noResults: "Open Plantbook 中没有匹配的品种。",
   advice: {
     moisture: {
       low: { title: "给植物浇水", detail: "土壤比该品种喜欢的更干。" },
@@ -52,5 +55,6 @@ export const zhHans: Strings = {
     illuminance: "光照传感器",
     conductivity: "养分（电导率）传感器",
     battery: "传感器电池",
+    search: "搜索 Open Plantbook",
   },
 };

@@ -22,9 +22,12 @@ export const ja: Strings = {
   issues: { other: "{n}件に注意が必要です。" },
   sensorBattery: "センサーのバッテリー",
   source: "出典",
-  exampleValues: "品種の範囲は例示の値で、検証されていません。",
   noSpecies: "品種が選択されていません",
   defaultName: "植物",
+  loadingSpecies: "Open Plantbook から品種データを読み込み中...",
+  noIntegration: "品種の範囲を取得するには Open Plantbook 連携をインストールしてください。",
+  lookupFailed: "この品種を Open Plantbook から読み込めませんでした。",
+  noResults: "Open Plantbook に該当する品種がありません。",
   advice: {
     moisture: {
       low: { title: "水をあげましょう", detail: "土がこの品種の好みより乾いています。" },
@@ -52,5 +55,6 @@ export const ja: Strings = {
     illuminance: "光センサー",
     conductivity: "栄養分(電気伝導度)センサー",
     battery: "センサーのバッテリー",
+    search: "Open Plantbook を検索",
   },
 };

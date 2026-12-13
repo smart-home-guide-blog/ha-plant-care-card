@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { formatIssues, resolveLanguage } from "../src/i18n.ts";
 import { loadCard, sensor } from "./helpers/load-card.mjs";
+import { PLANTBOOK_STATES, POTHOS, plantbookState } from "./helpers/plantbook.mjs";
 
 const CONFIG = { name: "Fern", species: "pothos", moisture: "sensor.m", temperature: "sensor.t" };
-const STATES = { "sensor.m": sensor(40, "%"), "sensor.t": sensor(21.5, "°C") };
+const STATES = { ...PLANTBOOK_STATES, "sensor.m": sensor(40, "%"), "sensor.t": sensor(21.5, "°C") };
 
 function makeCard(config, hass) {
   const { Card } = loadCard();
@@ -68,7 +69,9 @@ test("the card is a labelled group and the bars are hidden from assistive tech",
 test("a missing reading and a missing species range are told apart", () => {
   const noReading = makeCard(CONFIG, { states: { ...STATES, "sensor.m": sensor("unavailable") } });
   assert.match(html(noReading), /no reading/);
-  const noData = makeCard({ ...CONFIG, species: "no_such_plant" }, { states: STATES });
+  // A species record that has no moisture range: that row has nothing to compare against.
+  const partial = plantbookState({ ...POTHOS, min_soil_moist: undefined, max_soil_moist: undefined });
+  const noData = makeCard(CONFIG, { states: { ...STATES, "openplantbook.epipremnum_aureum": partial } });
   assert.match(html(noData), /no data/);
   assert.match(html(noData), /no species data/);
 });
@@ -176,12 +179,12 @@ test("every reading the card shows is finite", () => {
 });
 
 test("the partial-check summary and issue count exist in every language", () => {
-  const partial = { "sensor.m": sensor("unavailable"), "sensor.t": sensor(21, "°C") };
+  const partial = { ...PLANTBOOK_STATES, "sensor.m": sensor("unavailable"), "sensor.t": sensor(21, "°C") };
   assert.match(html(makeCard(CONFIG, { language: "pl", states: partial })), /1 z 2 sprawdzono/);
   assert.match(html(makeCard(CONFIG, { language: "de", states: partial })), /1 von 2 geprüft/);
 
-  const twoProblems = { "sensor.m": sensor(1, "%"), "sensor.t": sensor(60, "°C") };
+  const twoProblems = { ...PLANTBOOK_STATES, "sensor.m": sensor(1, "%"), "sensor.t": sensor(60, "°C") };
   assert.match(html(makeCard(CONFIG, { language: "de", states: twoProblems })), /2 Punkte brauchen Aufmerksamkeit\./);
-  const oneProblem = { "sensor.m": sensor(1, "%"), "sensor.t": sensor(21, "°C") };
+  const oneProblem = { ...PLANTBOOK_STATES, "sensor.m": sensor(1, "%"), "sensor.t": sensor(21, "°C") };
   assert.match(html(makeCard(CONFIG, { language: "de", states: oneProblem })), /1 Punkt braucht Aufmerksamkeit\./);
 });

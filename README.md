@@ -27,13 +27,15 @@ One glance, one card, one plant. Green means leave it alone. Orange means it nee
 ## ✨ Why you'll like it
 
 - 🧠 **It knows your plant.** Ideal ranges for moisture, temperature, light and nutrients, drawn
-  right under every value, with a marker showing where your plant is today.
+  right under every value, with a marker showing where your plant is today. The ranges come from
+  [Open Plantbook](https://open.plantbook.io/), an open plant database, through its Home Assistant
+  integration, so you can pick from thousands of species instead of a short built-in list.
 - 🚦 **Instant verdict.** Every reading is OK, LOW or HIGH. No more squinting at graphs.
 - 💬 **Advice, not just data.** When something is off, the card says what to change.
 - 🔌 **Works with the sensors you already own.** Bluetooth plant sensors (Xiaomi and friends),
   Zigbee, ESPHome, anything that shows up as a sensor entity in Home Assistant.
-- 🧩 **No helper integration needed.** The card reads plain sensor entities. You do not have to
-  set up a plant integration first.
+- 🧩 **No plant integration needed for your sensors.** The card reads plain sensor entities. Only
+  the species ranges need the [Open Plantbook integration](https://github.com/Olen/home-assistant-openplantbook).
 - 🖼️ **Feels like a plant, not a spreadsheet.** Add a photo of your plant, and the card shows
   which room it lives in.
 - 📈 **Tap any row** to open the normal Home Assistant history for that sensor.
@@ -41,8 +43,9 @@ One glance, one card, one plant. Green means leave it alone. Orange means it nee
   (see below), including right-to-left Arabic.
 - 🎛️ **Visual editor.** Pick sensors from a list. No YAML required (YAML works too).
 - 🔋 **Battery included.** Know when the sensor itself needs a new coin cell.
-- 🔒 **Private by design.** No cloud, no account, no outside requests. Everything runs inside
-  your Home Assistant.
+- 🔒 **Private by design.** The card itself makes no network requests and ships no tracking.
+  Species ranges are fetched by the Open Plantbook integration that runs in your Home Assistant
+  (free account), and your sensor readings never leave it.
 
 ### 🌗 Light or dark, every plant
 
@@ -59,7 +62,7 @@ English · 简体中文 · 繁體中文 · हिन्दी · Español · Fra
 Tiếng Việt
 
 Any other language falls back to English. Numbers follow your language too (21,5 °C in Polish,
-12 000 lx). Plant names stay in English and Latin.
+12 000 lx). Plant names come from Open Plantbook and stay in Latin.
 
 The translations were written with AI and have **not** been reviewed by native speakers, so some
 wording may be off. Corrections are very welcome: each language is one small file in
@@ -88,14 +91,16 @@ as a **JavaScript module** under Settings → Dashboards → Resources.
 
 ## 🪴 Add your first plant
 
-Dashboard → **Add card** → **Plant Care Card**, pick your species and sensors. Done.
+First set up species data once (see [Requirements](#-requirements)). Then: Dashboard → **Add card** →
+**Plant Care Card**, type a few letters of your plant in **Search Open Plantbook**, pick it from
+the species list, choose your sensors. Done.
 
 Rather write YAML?
 
 ```yaml
 type: custom:ha-plant-care-card
 name: Living room pothos
-species: pothos
+species: epipremnum aureum
 moisture: sensor.living_room_plant_moisture
 temperature: sensor.living_room_plant_temperature
 illuminance: sensor.living_room_plant_illuminance
@@ -106,7 +111,7 @@ image: /local/plants/pothos.jpg
 
 | Option | Required | What it does |
 | --- | --- | --- |
-| `species` | recommended | Which plant to compare against (see below). Without it, every row shows the reading and "no species data" |
+| `species` | recommended | The plant's Open Plantbook name: its Latin name in lower case, for example `monstera deliciosa`. Find it with the search box in the editor. Without it, every row shows the reading and "no species data" |
 | `name` | no | Title of the card (defaults to "Plant") |
 | `moisture`, `temperature`, `illuminance`, `conductivity`, `battery` | at least one | Your sensor entities. Skip what your sensor does not measure |
 | `image` | no | A URL, or a photo picked in the media selector |
@@ -116,6 +121,11 @@ One card per plant. Got five plants? Add five cards and put them in a grid. 🪴
 ## 📋 Requirements
 
 - Home Assistant with dashboards (Lovelace), in the UI editor or in YAML mode.
+- The **[Open Plantbook integration](https://github.com/Olen/home-assistant-openplantbook)** with a
+  free [Open Plantbook](https://open.plantbook.io/) account (Settings → Devices & services → Add
+  integration → OpenPlantbook, then paste your client ID and secret). The card asks it for the
+  ranges of the species you chose. Without it the card still shows your readings and says what to
+  install.
 - At least one numeric sensor entity per plant (soil moisture, temperature, light, conductivity
   or battery).
 - Tested on **Home Assistant 2026.12.2** in desktop Chrome. Other versions and the mobile apps
@@ -127,33 +137,30 @@ One card per plant. Got five plants? Add five cards and put them in a grid. 🪴
 | --- | --- |
 | **Custom element doesn't exist: ha-plant-care-card** | The resource is not loaded. Check Settings → Dashboards → Resources for `ha-plant-care-card.js` (type: JavaScript module), then hard-refresh the browser (Ctrl/Cmd + Shift + R). In the mobile app, clear the app cache |
 | **Select at least one sensor entity** | The card needs at least one of `moisture`, `temperature`, `illuminance`, `conductivity` or `battery` |
-| A row says **no species data** | The `species` key is missing or misspelled, or the species has no range for that reading. See the table below for valid keys |
+| **Install the Open Plantbook integration** | The card could not find that integration in Home Assistant. Install and set it up (see Requirements), then wait up to five minutes or reload the dashboard |
+| **Could not load this species from Open Plantbook** | The name is not in Open Plantbook (use the editor's search to find the exact name), the account hit its rate limit, or the service was unreachable. The line under the message says what Home Assistant answered. The card tries again after five minutes |
+| A row says **no species data** | No species is chosen, or Open Plantbook has no range for that reading for this species |
 | Photo does not show | Use a URL, or pick the image in the media selector. Files from `/config/www/` are served at `/local/...` |
 | Numbers look off | Cheap capacitive soil probes are not calibrated to a common scale. Judge the trend, not one absolute value |
 
-## 🌱 Plants it knows
+## 🌱 Plants
 
-| Key | Plant |
-| --- | --- |
-| `pothos` | Pothos (*Epipremnum aureum*) |
-| `christmas_cactus` | Christmas cactus (*Schlumbergera bridgesii*) |
-| `flaming_katy` | Flaming Katy (*Kalanchoe blossfeldiana*) |
+Any species in [Open Plantbook](https://open.plantbook.io/). Use **Search Open Plantbook** in the
+card editor, or write the name yourself: the Latin name in lower case, for example
+`epipremnum aureum` or `capsicum annuum`.
 
-### 🙋 Teach it a new plant
+Cards written for 0.6 and older (`pothos`, `christmas_cactus`, `flaming_katy`) keep working: those
+three names map to the Open Plantbook species they came from.
 
-Three plants is where this starts, not where it ends. **Your plant can be next.**
-Open a pull request that adds it to [`data/species.json`](data/species.json) with its ranges
-and a `source`. Moisture in %, temperature in °C, light in lx, nutrients in µS/cm. Leave out
-anything you cannot source. The steps are in [CONTRIBUTING.md](CONTRIBUTING.md), and a test
-checks your entry before it can be merged. Not ready to write JSON? Use the
-[species request form](https://github.com/smart-home-guide-blog/ha-plant-care-card/issues/new?template=species_request.yml).
+A plant is missing? Add it, or request it, on [Open Plantbook](https://open.plantbook.io/). The
+card can use it as soon as it exists there.
 
 ## 🔍 Honest by design
 
-Every range in this card comes from a named source, [Open Plantbook](https://open.plantbook.io/),
-an open plant database. That is why there are only three plants for now: a species without a
-source is not added, and a reading with no range is shown as "no species data" instead of being
-judged against a number somebody made up. 🙅
+Every range this card shows is the record [Open Plantbook](https://open.plantbook.io/) holds for
+that species, and the card names it ("Source: Open Plantbook (species)"). The card bundles no
+plant data of its own and invents no numbers: a reading with no range is shown as "no species
+data" instead of being judged against a number somebody made up. 🙅
 
 Ranges describe typical conditions for a species. They are a very good starting point, but a
 plant on a bright, dry windowsill may want something different.
@@ -167,8 +174,8 @@ This card is written with AI assistance (Claude, through Claude Code), directed 
 behind Smart Home Guide. Code written that way can be confidently wrong, so the project does not
 ask you to take it on trust. Instead:
 
-- **Every plant range names a source.** AI is never the source of a number. A species without
-  one is not added.
+- **Every plant range comes from Open Plantbook, through your own integration.** AI is never the
+  source of a number, and the card ships none.
 - **Every change goes through CI:** Biome lint, a strict TypeScript check, unit tests that render
   the shipped bundle, a coverage floor, CodeQL, a dependency review and a check that
   `dist/` is exactly what the source builds to.
@@ -189,14 +196,13 @@ npm run verify
 ```
 
 `verify` runs lint, the TypeScript check, the build, the tests, the coverage floor and a version
-consistency check. The build bundles `data/species.json` and `src/ha-plant-care-card.ts` into
+consistency check. The build bundles `src/ha-plant-care-card.ts` into
 `dist/ha-plant-care-card.js`, which is committed because that is the file HACS installs.
 `preview.html` renders the card with mock data: build first, then serve the repository root with
 any static server and play with it without Home Assistant.
 
 **Not done yet:** per-sensor calibration (cheap capacitive soil probes are not on a common
-scale, so "30 %" on one is not "30 %" on another), and fetching species from Open Plantbook while
-the card runs.
+scale, so "30 %" on one is not "30 %" on another).
 
 ## ❤️ Made by Smart Home Guide
 

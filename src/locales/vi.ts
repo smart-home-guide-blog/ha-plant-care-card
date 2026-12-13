@@ -22,9 +22,12 @@ export const vi: Strings = {
   issues: { other: "{n} mục cần chú ý." },
   sensorBattery: "Pin cảm biến",
   source: "Nguồn",
-  exampleValues: "Khoảng giá trị của loài chỉ là giá trị ví dụ, chưa được xác minh.",
   noSpecies: "Chưa chọn loài",
   defaultName: "Cây",
+  loadingSpecies: "Đang tải dữ liệu loài từ Open Plantbook...",
+  noIntegration: "Hãy cài tích hợp Open Plantbook để lấy khoảng giá trị của loài.",
+  lookupFailed: "Không thể tải loài này từ Open Plantbook.",
+  noResults: "Không có loài phù hợp trong Open Plantbook.",
   advice: {
     moisture: {
       low: { title: "Hãy tưới cây", detail: "Đất khô hơn mức loài này ưa thích." },
@@ -52,5 +55,6 @@ export const vi: Strings = {
     illuminance: "Cảm biến ánh sáng",
     conductivity: "Cảm biến dinh dưỡng (độ dẫn điện)",
     battery: "Pin cảm biến",
+    search: "Tìm trong Open Plantbook",
   },
 };
