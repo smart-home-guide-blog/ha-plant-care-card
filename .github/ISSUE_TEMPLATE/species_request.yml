@@ -1,0 +1,30 @@
+name: Species request
+description: Ask for a plant to be added
+labels: ["species"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every species in this card needs ranges from a named source, so a request is only
+        actionable when it points to one. A pull request that adds the entry yourself is even better,
+        see [CONTRIBUTING](https://github.com/smart-home-guide-blog/ha-plant-care-card/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: plant
+    attributes:
+      label: Plant
+      description: Common name and, if you know it, the Latin name.
+      placeholder: "Monstera (Monstera deliciosa)"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source of the care ranges
+      description: A link, for example the plant's page on Open Plantbook.
+      placeholder: "https://open.plantbook.io/..."
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

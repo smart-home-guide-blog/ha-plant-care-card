@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question or show your dashboard
+    url: https://github.com/smart-home-guide-blog/ha-plant-care-card/discussions
+    about: Questions, ideas and screenshots of your plants are welcome in Discussions.

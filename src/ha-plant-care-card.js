@@ -1,6 +1,6 @@
 const CARD_TAG = "ha-plant-care-card";
 const EDITOR_TAG = "ha-plant-care-card-editor";
-const CARD_VERSION = "0.5.0";
+const CARD_VERSION = "0.5.1";
 
 // Injected by scripts/build.mjs (bundle) or by preview.html (dev).
 const SPECIES = window.__PLANT_CARE_SPECIES__ ?? {};
@@ -279,7 +279,7 @@ class PlantCareCard extends HTMLElement {
         summary = `<div class="summary ok">${ICONS.ok}All good. Conditions fit this species.</div>`;
       }
     } else {
-      summary = `<div class="summary warn">${ICONS.warn}${problems.length} thing${problems.length > 1 ? "s" : ""} need attention.</div>`;
+      summary = `<div class="summary warn">${ICONS.warn}${problems.length === 1 ? "1 thing needs attention." : `${problems.length} things need attention.`}</div>`;
     }
 
     const rowsHtml = rows.map((row) => {
@@ -344,7 +344,7 @@ class PlantCareCard extends HTMLElement {
         .ico { display:inline-flex; color:#2e7d32; }
         .row.low .ico, .row.high .ico { color:#e65100; }
         .row.unknown .ico { color:#9e9e9e; }
-        .bar { position:relative; height:8px; border-radius:4px; background:#e0e0e0; margin:8px 0 4px; }
+        .bar { position:relative; height:8px; border-radius:4px; background: var(--divider-color, #e0e0e0); margin:8px 0 4px; }
         .zone { position:absolute; left:${BAR_ZONE_START_PERCENT}%; width:${BAR_ZONE_WIDTH_PERCENT}%; top:0; bottom:0; background:#a5d6a7; border-radius:4px; }
         .tick { position:absolute; top:50%; width:5px; height:20px; transform:translate(-50%, -50%); border-radius:2px; background:#2e7d32;
           box-shadow:0 0 0 2px var(--ha-card-background, var(--card-background-color, #fff)); }

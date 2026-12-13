@@ -1,0 +1,58 @@
+name: Bug report
+description: The card does not load, shows a wrong value or looks broken
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. A few details make this much faster to fix.
+  - type: input
+    id: card_version
+    attributes:
+      label: Card version
+      description: Shown in the browser console as "PLANT-CARE-CARD x.y.z", or on the release you installed.
+      placeholder: "0.5.1"
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options:
+        - HACS (custom repository)
+        - HACS (default list)
+        - Manually
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Card configuration (YAML)
+      description: Remove anything private.
+      render: yaml
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Browser console errors
+      description: Open the developer tools (F12), then the Console tab. Paste any red lines.
+      render: text
+  - type: input
+    id: browser
+    attributes:
+      label: Browser or app
+      placeholder: "Chrome 140, Home Assistant Companion app on Android"

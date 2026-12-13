@@ -11,20 +11,33 @@
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; max-width:1000px; }
   label { font-size:13px; color:#444; }
   select { margin-left:6px; }
+  /* ?theme=dark imitates the Home Assistant dark theme variables the card reads. */
+  body.dark { background:#111; --card-background-color:#1c1c1c; --primary-text-color:#e1e1e1;
+    --secondary-text-color:#9b9b9b; --secondary-background-color:#2c2c2c; --divider-color:rgba(225,225,225,.12); }
+  body.dark h1, body.dark label { color:#e1e1e1; }
+  body.dark p.note, body.dark .cap { color:#9b9b9b !important; }
 </style>
 </head>
 <body>
-<h1>Plant Care Card prototype</h1>
-<p class="note">Mock data: readings copied from a Xiaomi BLE plant sensor. Species ranges come from Open Plantbook.</p>
-<p><label>Species <select id="species"></select></label></p>
+<h1>Plant Care Card</h1>
+<p class="note">Mock data. Species ranges come from Open Plantbook.
+  Try <code>?theme=dark</code>, <code>?view=species</code> or <code>?lang=pl</code>.</p>
+<p id="picker"><label>Species <select id="species"></select></label></p>
 <div class="grid" id="grid"></div>
 <script>
+const params = new URLSearchParams(location.search);
+if (params.get("theme") === "dark") {
+  document.body.classList.add("dark");
+}
+const LANGUAGE = params.get("lang") || "en";
+const VIEW = params.get("view") || "states";
+
 const READINGS = {
   healthy: { moisture: 42, temperature: 21.5, illuminance: 6000, conductivity: 900, battery: 100 },
-  live:    { moisture: 33, temperature: 19.9, illuminance: 33,   conductivity: 1939, battery: 100 },
+  mixed:   { moisture: 33, temperature: 19.9, illuminance: 33,   conductivity: 1939, battery: 100 },
   dry:     { moisture: 8,  temperature: 31,   illuminance: 800,  conductivity: 120, battery: 64 },
 };
-const TITLES = { healthy: "Example: healthy", live: "Live values from the real sensor", dry: "Example: needs help" };
+const TITLES = { healthy: "Example: healthy", mixed: "Example: a bit off", dry: "Example: needs help" };
 const UNITS = { moisture: "%", temperature: "°C", illuminance: "lx", conductivity: "µS/cm", battery: "%" };
 
 function makeHass(reading) {
@@ -32,40 +45,57 @@ function makeHass(reading) {
   for (const key of Object.keys(reading)) {
     states["sensor.mock_" + key] = { state: String(reading[key]), attributes: { unit_of_measurement: UNITS[key] } };
   }
-  return { states };
+  return { states, language: LANGUAGE };
+}
+
+function addCard(grid, caption) {
+  const wrap = document.createElement("div");
+  const title = document.createElement("div");
+  title.className = "cap";
+  title.textContent = caption;
+  title.style.cssText = "font-size:12px;color:#666;margin:0 0 6px";
+  const card = document.createElement("ha-plant-care-card");
+  wrap.append(title, card);
+  grid.append(wrap);
+  return card;
+}
+
+function configure(card, name, speciesKey, readingKey) {
+  card.setConfig({
+    name,
+    species: speciesKey,
+    ...Object.fromEntries(Object.keys(READINGS[readingKey]).map((p) => [p, "sensor.mock_" + p])),
+  });
+  card.hass = makeHass(READINGS[readingKey]);
 }
 
 fetch("data/species.json").then((r) => r.json()).then((all) => {
   window.__PLANT_CARE_SPECIES__ = all;
   const species = Object.fromEntries(Object.entries(all).filter(([k]) => !k.startsWith("_")));
   const script = document.createElement("script");
-  script.src = "src/ha-plant-care-card.js";
+  script.src = "src/ha-plant-care-card.js?t=" + Date.now();
   document.head.append(script);
   return new Promise((resolve) => { script.onload = () => resolve(species); });
 }).then((species) => {
+  const grid = document.getElementById("grid");
   const select = document.getElementById("species");
+  if (VIEW === "species") {
+    // One card per species, so a contributor can check a new entry at a glance.
+    document.getElementById("picker").hidden = true;
+    const readingKeys = Object.keys(READINGS);
+    Object.entries(species).forEach(([key, value], index) => {
+      const readingKey = readingKeys[index % readingKeys.length];
+      configure(addCard(grid, value.name), value.name.replace(/ \(.*/, ""), key, readingKey);
+    });
+    return;
+  }
   for (const [key, value] of Object.entries(species)) {
     select.add(new Option(value.name, key));
   }
-  const grid = document.getElementById("grid");
-  const cards = Object.keys(READINGS).map((key) => {
-    const wrap = document.createElement("div");
-    const title = document.createElement("div");
-    title.textContent = TITLES[key];
-    title.style.cssText = "font-size:12px;color:#666;margin:0 0 6px";
-    const card = document.createElement("ha-plant-care-card");
-    wrap.append(title, card);
-    grid.append(wrap);
-    return { key, card };
-  });
+  const cards = Object.keys(READINGS).map((key) => ({ key, card: addCard(grid, TITLES[key]) }));
   function draw() {
     for (const { key, card } of cards) {
-      card.setConfig({
-        name: key === "live" ? "Window sill" : "My plant",
-        species: select.value,
-        ...Object.fromEntries(Object.keys(READINGS[key]).map((p) => [p, "sensor.mock_" + p])),
-      });
-      card.hass = makeHass(READINGS[key]);
+      configure(card, key === "mixed" ? "Window sill" : "My plant", select.value, key);
     }
   }
   select.addEventListener("change", draw);
