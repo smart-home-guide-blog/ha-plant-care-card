@@ -92,7 +92,7 @@ test("battery is shown when available and hidden when not", () => {
     { ...CONFIG, battery: "sensor.b" },
     { states: { ...STATES, "sensor.b": sensor(87, "%") } },
   );
-  assert.match(withBattery.shadowRoot.innerHTML, /Sensor battery 87 %/);
+  assert.match(withBattery.shadowRoot.innerHTML, /Sensor battery <bdi dir="ltr">87 %<\/bdi>/);
 
   const without = makeCard(
     { ...CONFIG, battery: "sensor.b" },

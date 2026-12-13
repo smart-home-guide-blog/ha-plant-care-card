@@ -1,7 +1,15 @@
 import speciesData from "../data/species.json";
+import {
+  formatIssues,
+  formatPartial,
+  type Language,
+  type Param,
+  resolveLanguage,
+  type SensorKey,
+  STRINGS,
+  type Strings,
+} from "./i18n.ts";
 
-type Param = "moisture" | "temperature" | "illuminance" | "conductivity";
-type SensorKey = Param | "battery";
 type Status = "ok" | "low" | "high" | "unknown";
 
 interface Range {
@@ -22,6 +30,7 @@ interface HassState {
 }
 
 interface Hass {
+  language?: string;
   states: Record<string, HassState>;
   entities?: Record<string, { area_id?: string; device_id?: string }>;
   devices?: Record<string, { area_id?: string }>;
@@ -43,6 +52,14 @@ interface HaForm extends HTMLElement {
   computeLabel?: (schema: { name: string }) => string;
 }
 
+interface Row {
+  param: Param;
+  value: string;
+  unit: string;
+  range: Range | undefined;
+  status: Status;
+}
+
 declare global {
   interface Window {
     customCards?: unknown[];
@@ -51,7 +68,7 @@ declare global {
 
 const CARD_TAG = "ha-plant-care-card";
 const EDITOR_TAG = "ha-plant-care-card-editor";
-const CARD_VERSION = "0.5.1";
+const CARD_VERSION = "0.6.0";
 
 // The species table is bundled at build time. Keys starting with "_" are notes, not plants.
 const SPECIES = Object.fromEntries(
@@ -60,14 +77,6 @@ const SPECIES = Object.fromEntries(
 
 const PARAMS: readonly Param[] = ["moisture", "temperature", "illuminance", "conductivity"];
 const SENSOR_KEYS: readonly SensorKey[] = [...PARAMS, "battery"];
-
-const LABELS: Record<SensorKey, string> = {
-  moisture: "Soil moisture",
-  temperature: "Temperature",
-  illuminance: "Light",
-  conductivity: "Nutrients (EC)",
-  battery: "Battery",
-};
 
 const UNAVAILABLE_STATES = ["unavailable", "unknown", "none", ""];
 
@@ -121,33 +130,11 @@ const ACTION_ICONS = {
 
 type ActionIcon = keyof typeof ACTION_ICONS;
 
-interface Advice {
-  icon: ActionIcon;
-  title: string;
-  detail: string;
-}
-
-const ADVICE: Record<Param, Record<"low" | "high", Advice>> = {
-  moisture: {
-    low: { icon: "waterAdd", title: "Water the plant", detail: "The soil is drier than this species likes." },
-    high: { icon: "waterStop", title: "Let the soil dry out", detail: "Hold off watering and check drainage." },
-  },
-  temperature: {
-    low: { icon: "warm", title: "Move it somewhere warmer", detail: "Keep it away from drafts and cold windows." },
-    high: { icon: "cool", title: "Move it away from heat", detail: "Avoid radiators and direct midday sun." },
-  },
-  illuminance: {
-    low: { icon: "sunAdd", title: "Give it more light", detail: "Move it closer to a window or add a grow light." },
-    high: {
-      icon: "shade",
-      title: "Shade it from direct sun",
-      detail: "Move it back from the window or use a curtain.",
-    },
-  },
-  conductivity: {
-    low: { icon: "feed", title: "Fertilize lightly", detail: "Nutrient level in the soil is low." },
-    high: { icon: "flush", title: "Flush the soil with water", detail: "Pause fertilizer until the level drops." },
-  },
+const ADVICE_ICONS: Record<Param, Record<"low" | "high", ActionIcon>> = {
+  moisture: { low: "waterAdd", high: "waterStop" },
+  temperature: { low: "warm", high: "cool" },
+  illuminance: { low: "sunAdd", high: "shade" },
+  conductivity: { low: "feed", high: "flush" },
 };
 
 function escapeHtml(text: unknown): string {
@@ -164,8 +151,12 @@ function escapeHtml(text: unknown): string {
   );
 }
 
+function isUnavailable(rawState: string): boolean {
+  return UNAVAILABLE_STATES.includes(String(rawState).toLowerCase());
+}
+
 function evaluate(rawState: string, range: Range | undefined): Status {
-  if (UNAVAILABLE_STATES.includes(String(rawState).toLowerCase()) || !range) {
+  if (isUnavailable(rawState) || !range) {
     return STATUS_UNKNOWN;
   }
   const value = Number.parseFloat(rawState);
@@ -181,14 +172,33 @@ function evaluate(rawState: string, range: Range | undefined): Status {
   return STATUS_OK;
 }
 
-function formatRange(range: Range): string {
-  const unit = escapeHtml(range.unit ?? "");
+function formatNumber(value: number, language: string, fractionDigits = 0): string {
+  return new Intl.NumberFormat(language, {
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
+  }).format(value);
+}
+
+/** Numbers follow the user's language (21,5 and 12 000 in Polish); anything else is shown as sent. */
+function formatReading(rawState: string, language: string): string {
+  const value = Number(rawState);
+  if (rawState.trim() === "" || !Number.isFinite(value)) {
+    return rawState;
+  }
+  const decimals = rawState.split(".")[1]?.length ?? 0;
+  return formatNumber(value, language, Math.min(decimals, 3));
+}
+
+function formatRange(range: Range, t: Strings, language: string): string {
+  const unit = range.unit ?? "";
   const hasMin = typeof range.min === "number";
   const hasMax = typeof range.max === "number";
+  const min = hasMin ? formatNumber(range.min as number, language) : "";
+  const max = hasMax ? formatNumber(range.max as number, language) : "";
   if (hasMin && hasMax) {
-    return `${range.min}–${range.max} ${unit}`;
+    return `${min}–${max} ${unit}`;
   }
-  return hasMin ? `at least ${range.min} ${unit}` : `up to ${range.max} ${unit}`;
+  return hasMin ? `${t.atLeast} ${min} ${unit}` : `${t.upTo} ${max} ${unit}`;
 }
 
 function isBounded(range: Range | undefined): range is Range & { min: number; max: number } {
@@ -197,12 +207,22 @@ function isBounded(range: Range | undefined): range is Range & { min: number; ma
   );
 }
 
-function markerPercent(rawState: string, range: Range | undefined): number {
+/**
+ * Where the tick sits on the bar. Light spans orders of magnitude, so it is placed on a log scale:
+ * on a linear one, 33 lx and 480 lx against a 500-12000 lx range land on almost the same pixel.
+ */
+function markerPercent(rawState: string, range: Range | undefined, logScale = false): number {
   const value = Number.parseFloat(rawState);
   if (Number.isNaN(value) || !isBounded(range)) {
     return 50;
   }
-  const relative = (value - range.min) / (range.max - range.min);
+  let relative: number;
+  if (logScale && range.min > 0) {
+    relative =
+      value > 0 ? (Math.log10(value) - Math.log10(range.min)) / (Math.log10(range.max) - Math.log10(range.min)) : -1e9;
+  } else {
+    relative = (value - range.min) / (range.max - range.min);
+  }
   return Math.max(0, Math.min(100, BAR_ZONE_START_PERCENT + relative * BAR_ZONE_WIDTH_PERCENT));
 }
 
@@ -210,12 +230,101 @@ function speciesOptions() {
   return Object.entries(SPECIES).map(([key, value]) => ({ value: key, label: value.name }));
 }
 
+function statusLabel(row: Row, t: Strings): string {
+  if (row.status !== STATUS_UNKNOWN) {
+    return t.status[row.status];
+  }
+  return isUnavailable(row.value) || Number.isNaN(Number.parseFloat(row.value)) ? t.status.noReading : t.status.noData;
+}
+
+const STYLE = `
+  :host { display:block; }
+  .card {
+    --bg: var(--ha-card-background, var(--card-background-color, #fff));
+    --fg: var(--primary-text-color, #212121);
+    --muted: var(--secondary-text-color, #5f5f5f);
+    --ok: #2e7d32;
+    --alert: #e65100;
+    --ok-text: #1b5e20;
+    --alert-text: #8d3b0f;
+    --ok-bg: #e3f3e5;
+    --alert-bg: #fdecc8;
+    --info-bg: #eceff1;
+    --zone: #a5d6a7;
+    --hover: rgba(127,127,127,.12);
+    --press: rgba(127,127,127,.22);
+  }
+  /* Where color-mix exists, tints and text colors are derived from the theme's own colors,
+     so contrast holds in light and dark themes alike. */
+  @supports (color: color-mix(in srgb, red, blue)) {
+    .card {
+      --ok-text: color-mix(in srgb, var(--ok) 55%, var(--fg));
+      --alert-text: color-mix(in srgb, var(--alert) 55%, var(--fg));
+      --ok-bg: color-mix(in srgb, var(--ok) 14%, var(--bg));
+      --alert-bg: color-mix(in srgb, var(--alert) 14%, var(--bg));
+      --info-bg: color-mix(in srgb, var(--fg) 8%, var(--bg));
+      --zone: color-mix(in srgb, var(--ok) 75%, var(--bg));
+      --hover: color-mix(in srgb, var(--fg) 7%, transparent);
+      --press: color-mix(in srgb, var(--fg) 14%, transparent);
+    }
+  }
+  .card { min-width:0; background: var(--bg); border-radius: var(--ha-card-border-radius, 14px);
+    box-shadow: var(--ha-card-box-shadow, 0 1px 4px rgba(0,0,0,.18)); overflow:hidden;
+    font-family: var(--paper-font-body1_-_font-family, Roboto, system-ui, sans-serif); color: var(--fg); }
+  .top { display:flex; gap:14px; padding:16px; align-items:center; }
+  .top > div { min-width:0; }
+  .top img, .ph { flex:none; width:72px; height:72px; border-radius:12px; object-fit:cover; background: var(--ok-bg);
+    display:flex; align-items:center; justify-content:center; font-size:36px; }
+  .titleline { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }
+  .name { font-size:18px; font-weight:600; overflow-wrap:anywhere; }
+  .area { display:inline-flex; align-items:center; gap:4px; font-size:12px; padding:2px 8px; border-radius:10px;
+    background: var(--secondary-background-color, #eee); color: var(--muted); }
+  .area svg { width:14px; height:14px; }
+  .species { color: var(--muted); font-size:13px; overflow-wrap:anywhere; }
+  .summary { display:flex; align-items:center; gap:8px; margin:0 16px 8px; padding:8px 12px; border-radius:8px; font-size:13px; color: var(--fg); }
+  .summary svg { flex:none; }
+  .summary.ok { background: var(--ok-bg); color: var(--ok-text); }
+  .summary.warn { background: var(--alert-bg); color: var(--alert-text); }
+  .summary.info { background: var(--info-bg); }
+  .row { padding:2px 16px 10px; }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:40px; margin:0 -8px; padding:0 8px;
+    font-size:14px; cursor:pointer; border-radius:8px; }
+  @media (hover: hover) { .head:hover { background: var(--hover); } }
+  .head:active { background: var(--press); }
+  .head:focus-visible { outline:2px solid var(--primary-color, #03a9f4); outline-offset:-2px; }
+  .val { display:inline-flex; align-items:center; gap:8px; flex:none; }
+  .hist { display:inline-flex; color: var(--muted); }
+  .lbl { display:inline-flex; align-items:center; gap:8px; min-width:0; }
+  .ico { display:inline-flex; flex:none; color: var(--ok); }
+  .row.low .ico, .row.high .ico { color: var(--alert); }
+  .row.unknown .ico { color: var(--muted); }
+  .bar { position:relative; height:8px; border-radius:4px; background: var(--divider-color, #e0e0e0); margin:4px 0 4px; }
+  .zone { position:absolute; inset-inline-start:${BAR_ZONE_START_PERCENT}%; width:${BAR_ZONE_WIDTH_PERCENT}%; top:0; bottom:0; background: var(--zone); border-radius:4px; }
+  .tick { position:absolute; top:50%; width:5px; height:20px; transform:translate(-50%, -50%); border-radius:2px; background: var(--ok-text);
+    box-shadow:0 0 0 2px var(--bg); }
+  .card[dir=rtl] .tick { transform:translate(50%, -50%); }
+  .row.low .tick, .row.high .tick { background: var(--alert); }
+  .row.unknown .tick { background: var(--muted); }
+  .meta { display:flex; justify-content:space-between; gap:8px; font-size:12px; color: var(--muted); }
+  .tag { display:inline-flex; align-items:center; gap:4px; text-transform:uppercase; letter-spacing:.04em; }
+  .tag svg { width:14px; height:14px; }
+  .row.low .tag, .row.high .tag { color: var(--alert-text); font-weight:600; }
+  .advice { display:flex; align-items:center; gap:12px; margin-top:8px; padding:10px 12px; border-radius:10px; background: var(--alert-bg); color: var(--fg); }
+  .aico { display:inline-flex; flex:none; width:40px; height:40px; align-items:center; justify-content:center; border-radius:50%; background: var(--alert); color:#fff; }
+  .atitle { font-size:15px; font-weight:700; }
+  .adetail { font-size:13px; margin-top:1px; color: var(--muted); }
+  .foot { padding:8px 16px 4px; font-size:12px; color: var(--muted); }
+  .notice { padding:0 16px 12px; font-size:12px; color: var(--muted); }
+`;
+
 class PlantCareCard extends HTMLElement {
   // Both are always set before _render() does anything: it returns early until setConfig and hass have run.
   _config!: CardConfig;
   _hass!: Hass;
   _imageCache?: { id: string; url: string; expiresAt: number };
   _imageResolving = false;
+  _failedImage = "";
+  _renderKey = "";
 
   static getConfigElement() {
     return document.createElement(EDITOR_TAG);
@@ -344,130 +453,131 @@ class PlantCareCard extends HTMLElement {
     };
   }
 
+  _summary(language: Language, species: Species | undefined, rows: Row[]): string {
+    const t = STRINGS[language];
+    const problems = rows.filter((row) => row.status === STATUS_LOW || row.status === STATUS_HIGH);
+    if (!species) {
+      return `<div class="summary info">${ICONS.unknown}${t.pickSpecies}</div>`;
+    }
+    if (problems.length > 0) {
+      return `<div class="summary warn">${ICONS.warn}${formatIssues(language, problems.length)}</div>`;
+    }
+    const checked = rows.filter((row) => row.status !== STATUS_UNKNOWN).length;
+    if (checked === 0) {
+      return `<div class="summary info">${ICONS.unknown}${t.noReadings}</div>`;
+    }
+    if (checked < rows.length) {
+      return `<div class="summary info">${ICONS.ok}${formatPartial(language, checked, rows.length)}</div>`;
+    }
+    return `<div class="summary ok">${ICONS.ok}${t.allGood}</div>`;
+  }
+
+  _row(row: Row, t: Strings, language: Language): string {
+    const entityId = this._config[row.param];
+    const label = t.labels[row.param];
+    const advice = row.status === STATUS_LOW || row.status === STATUS_HIGH ? t.advice[row.param][row.status] : null;
+    const adviceHtml = advice
+      ? `<div class="advice"><span class="aico">${ACTION_ICONS[ADVICE_ICONS[row.param][row.status as "low" | "high"]]}</span><div><div class="atitle">${advice.title}</div><div class="adetail">${advice.detail}</div></div></div>`
+      : "";
+    const reading =
+      row.status === STATUS_UNKNOWN && isUnavailable(row.value)
+        ? "–"
+        : `${formatReading(row.value, language)} ${row.unit}`.trim();
+    const status = statusLabel(row, t);
+    // The accessible name has to carry the value and status: aria-label replaces the visible text.
+    const name = `${label}: ${reading}, ${status}, ${t.showHistory}`;
+    const bar = isBounded(row.range)
+      ? `<div class="bar" aria-hidden="true"><div class="zone"></div><div class="tick" style="inset-inline-start:${markerPercent(row.value, row.range, row.param === "illuminance")}%"></div></div>`
+      : "";
+    const ideal = row.range
+      ? `${t.ideal} <bdi dir="ltr">${escapeHtml(formatRange(row.range, t, language))}</bdi>`
+      : t.noSpeciesData;
+    return `
+        <div class="row ${row.status}">
+          <div class="head" role="button" tabindex="0" data-entity="${escapeHtml(entityId)}" aria-label="${escapeHtml(name)}"><span class="lbl"><span class="ico">${ICONS[row.param]}</span>${label}</span><span class="val"><b><bdi dir="ltr">${escapeHtml(reading)}</bdi></b><span class="hist">${ICONS.history}</span></span></div>
+          ${bar}
+          <div class="meta"><span>${ideal}</span><span class="tag">${ICONS[row.status]}${status}</span></div>
+          ${adviceHtml}
+        </div>`;
+  }
+
   _render(): void {
     if (!this._config || !this._hass) {
       return;
     }
-    const root = this._ensureShadow();
     const config = this._config;
+    const language = resolveLanguage(this._hass.language);
+    const t = STRINGS[language];
     const species = config.species ? SPECIES[config.species] : undefined;
-    const rows = PARAMS.filter((param) => config[param]).map((param) => {
+    const rows: Row[] = PARAMS.filter((param) => config[param]).map((param) => {
       const { value, unit } = this._readSensor(param);
       const range = species?.[param];
       return { param, value, unit, range, status: evaluate(value, range) };
     });
-    const problems = rows.filter((row) => row.status === STATUS_LOW || row.status === STATUS_HIGH);
     const battery = config.battery ? this._readSensor("battery") : null;
+    const areaName = this._areaName();
+    const resolvedImage = this._imageSource();
+    const imageSource = resolvedImage && resolvedImage !== this._failedImage ? resolvedImage : "";
 
-    let summary: string;
-    if (!species) {
-      summary = `<div class="summary info">${ICONS.unknown}Pick a species in the card editor to compare.</div>`;
-    } else if (problems.length === 0) {
-      const checkedCount = rows.filter((row) => row.status !== STATUS_UNKNOWN).length;
-      if (checkedCount === 0) {
-        summary = `<div class="summary info">${ICONS.unknown}No readings to compare yet.</div>`;
-      } else if (checkedCount < rows.length) {
-        summary = `<div class="summary info">${ICONS.ok}${checkedCount} of ${rows.length} checked, all fine. The rest has no species data or no reading.</div>`;
-      } else {
-        summary = `<div class="summary ok">${ICONS.ok}All good. Conditions fit this species.</div>`;
-      }
-    } else {
-      summary = `<div class="summary warn">${ICONS.warn}${problems.length === 1 ? "1 thing needs attention." : `${problems.length} things need attention.`}</div>`;
+    // Home Assistant sets `hass` on every card whenever ANY entity changes, many times a minute.
+    // Rebuilding the DOM each time dropped keyboard focus and restarted text selection, so the
+    // card only renders when something it shows has changed.
+    const renderKey = JSON.stringify([
+      config,
+      rows.map((row) => [row.value, row.unit]),
+      battery,
+      areaName,
+      language,
+      imageSource,
+    ]);
+    if (renderKey === this._renderKey) {
+      return;
     }
+    this._renderKey = renderKey;
 
-    const rowsHtml = rows
-      .map((row) => {
-        const action = row.status === STATUS_LOW || row.status === STATUS_HIGH ? ADVICE[row.param][row.status] : null;
-        const advice = action
-          ? `<div class="advice"><span class="aico">${ACTION_ICONS[action.icon]}</span><div><div class="atitle">${action.title}</div><div class="adetail">${action.detail}</div></div></div>`
-          : "";
-        const rangeText = row.range ? formatRange(row.range) : "no species data";
-        const shown =
-          row.status === STATUS_UNKNOWN && UNAVAILABLE_STATES.includes(String(row.value).toLowerCase())
-            ? "–"
-            : `${escapeHtml(row.value)} ${escapeHtml(row.unit)}`;
-        return `
-        <div class="row ${row.status}">
-          <div class="head" role="button" tabindex="0" data-entity="${escapeHtml(config[row.param])}" aria-label="${LABELS[row.param]}, show history"><span class="lbl"><span class="ico">${ICONS[row.param]}</span>${LABELS[row.param]}</span><span class="val"><b>${shown}</b><span class="hist">${ICONS.history}</span></span></div>
-          ${isBounded(row.range) ? `<div class="bar"><div class="zone"></div><div class="tick" style="left:${markerPercent(row.value, row.range)}%"></div></div>` : ""}
-          <div class="meta"><span>ideal ${rangeText}</span><span class="tag">${ICONS[row.status]}${row.status}</span></div>
-          ${advice}
-        </div>`;
-      })
-      .join("");
-
-    const imageSource = this._imageSource();
+    const root = this._ensureShadow();
+    const focusedEntity = (root.activeElement as HTMLElement | null)?.dataset?.entity;
+    const name = config.name ?? t.defaultName;
     const photo = imageSource
-      ? `<img src="${escapeHtml(imageSource)}" alt="${escapeHtml(config.name ?? "Plant")}">`
+      ? `<img src="${escapeHtml(imageSource)}" alt="${escapeHtml(name)}">`
       : `<div class="ph" aria-hidden="true">\u{1F331}</div>`;
     const batteryHtml =
-      battery && !UNAVAILABLE_STATES.includes(battery.value.toLowerCase())
-        ? `<span class="lbl"><span class="ico">${ICONS.battery}</span>Sensor battery ${escapeHtml(battery.value)} ${escapeHtml(battery.unit)}</span>`
+      battery && !isUnavailable(battery.value)
+        ? `<span class="lbl"><span class="ico">${ICONS.battery}</span><span>${t.sensorBattery} <bdi dir="ltr">${escapeHtml(formatReading(battery.value, language))} ${escapeHtml(battery.unit)}</bdi></span></span>`
         : "";
     let notice = "";
     if (species?.placeholder) {
-      notice = "Species ranges are example values, not verified.";
+      notice = t.exampleValues;
     } else if (species?.source) {
-      notice = `Source: ${escapeHtml(species.source)}`;
+      notice = `${t.source}: ${escapeHtml(species.source)}`;
     }
-    const areaName = this._areaName();
     const areaHtml = areaName ? `<span class="area">${ICONS.pin}${escapeHtml(areaName)}</span>` : "";
     const noticeHtml = notice ? `<div class="notice">${notice}</div>` : "";
 
     root.innerHTML = `
-      <style>
-        :host { display:block; }
-        .card { background: var(--ha-card-background, var(--card-background-color, #fff)); border-radius: var(--ha-card-border-radius, 14px);
-          box-shadow: var(--ha-card-box-shadow, 0 1px 4px rgba(0,0,0,.18)); overflow:hidden;
-          font-family: var(--paper-font-body1_-_font-family, Roboto, system-ui, sans-serif); color: var(--primary-text-color, #212121); }
-        .top { display:flex; gap:14px; padding:16px; align-items:center; }
-        .top img, .ph { width:72px; height:72px; border-radius:12px; object-fit:cover; background:#e6efe6;
-          display:flex; align-items:center; justify-content:center; font-size:36px; }
-        .titleline { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }
-        .name { font-size:18px; font-weight:600; }
-        .area { display:inline-flex; align-items:center; gap:4px; font-size:12px; padding:2px 8px; border-radius:10px;
-          background: var(--secondary-background-color, #eee); color: var(--secondary-text-color, #555); }
-        .area svg { width:14px; height:14px; }
-        .species { color: var(--secondary-text-color, #666); font-size:13px; }
-        .summary { display:flex; align-items:center; gap:8px; margin:0 16px 8px; padding:8px 12px; border-radius:8px; font-size:13px; }
-        .summary.ok { background:#e3f3e5; color:#1b5e20; }
-        .summary.warn { background:#fdecc8; color:#7a4a00; }
-        .summary.info { background:#e8eaf0; color:#37474f; }
-        .row { padding:8px 16px 10px; }
-        .head { display:flex; justify-content:space-between; align-items:center; font-size:14px; cursor:pointer; border-radius:6px; }
-        .head:focus-visible { outline:2px solid var(--primary-color, #03a9f4); outline-offset:2px; }
-        .val { display:inline-flex; align-items:center; gap:8px; }
-        .hist { display:inline-flex; color: var(--secondary-text-color, #666); }
-        .lbl { display:inline-flex; align-items:center; gap:8px; }
-        .ico { display:inline-flex; color:#2e7d32; }
-        .row.low .ico, .row.high .ico { color:#e65100; }
-        .row.unknown .ico { color:#9e9e9e; }
-        .bar { position:relative; height:8px; border-radius:4px; background: var(--divider-color, #e0e0e0); margin:8px 0 4px; }
-        .zone { position:absolute; left:${BAR_ZONE_START_PERCENT}%; width:${BAR_ZONE_WIDTH_PERCENT}%; top:0; bottom:0; background:#a5d6a7; border-radius:4px; }
-        .tick { position:absolute; top:50%; width:5px; height:20px; transform:translate(-50%, -50%); border-radius:2px; background:#2e7d32;
-          box-shadow:0 0 0 2px var(--ha-card-background, var(--card-background-color, #fff)); }
-        .row.low .tick, .row.high .tick { background:#e65100; }
-        .row.unknown .tick { background:#9e9e9e; }
-        .head + .meta { margin-top:4px; }
-        .meta { display:flex; justify-content:space-between; font-size:12px; color: var(--secondary-text-color, #666); }
-        .tag { display:inline-flex; align-items:center; gap:4px; text-transform:uppercase; letter-spacing:.04em; }
-        .tag svg { width:14px; height:14px; }
-        .row.low .tag, .row.high .tag { color:#e65100; font-weight:600; }
-        .advice { display:flex; align-items:center; gap:12px; margin-top:8px; padding:10px 12px; border-radius:10px; background:#fff3e0; color:#5d3200; }
-        .aico { display:inline-flex; flex:none; width:40px; height:40px; align-items:center; justify-content:center; border-radius:50%; background:#e65100; color:#fff; }
-        .atitle { font-size:15px; font-weight:700; }
-        .adetail { font-size:12.5px; opacity:.85; margin-top:1px; }
-        .foot { padding:8px 16px 4px; font-size:12px; color: var(--secondary-text-color, #666); }
-        .notice { padding:0 16px 12px; font-size:11px; color: var(--secondary-text-color, #888); }
-      </style>
-      <div class="card">
-        <div class="top">${photo}<div><div class="titleline"><span class="name">${escapeHtml(config.name ?? "Plant")}</span>${areaHtml}</div>
-          <div class="species">${species ? escapeHtml(species.name) : "No species selected"}</div></div></div>
-        ${summary}
-        ${rowsHtml}
+      <style>${STYLE}</style>
+      <div class="card" dir="${t.rtl ? "rtl" : "ltr"}" role="group" aria-label="${escapeHtml(name)}">
+        <div class="top">${photo}<div><div class="titleline"><span class="name">${escapeHtml(name)}</span>${areaHtml}</div>
+          <div class="species">${species ? escapeHtml(species.name) : t.noSpecies}</div></div></div>
+        ${this._summary(language, species, rows)}
+        ${rows.map((row) => this._row(row, t, language)).join("")}
         <div class="foot">${batteryHtml}</div>
         ${noticeHtml}
       </div>`;
+
+    // A photo that fails to load (deleted file, expired link) falls back to the placeholder.
+    root.querySelector("img")?.addEventListener("error", () => {
+      this._failedImage = imageSource;
+      this._render();
+    });
+    if (focusedEntity) {
+      for (const head of root.querySelectorAll<HTMLElement>(".head")) {
+        if (head.dataset.entity === focusedEntity) {
+          head.focus();
+          break;
+        }
+      }
+    }
   }
 }
 
@@ -509,19 +619,10 @@ class PlantCareCardEditor extends HTMLElement {
     if (!this._form) {
       const form: HaForm = document.createElement("ha-form");
       this._form = form;
-      form.computeLabel = (schema) =>
-        (
-          ({
-            name: "Plant name",
-            species: "Species",
-            image: "Photo (choose or upload an image)",
-            moisture: "Soil moisture sensor",
-            temperature: "Temperature sensor",
-            illuminance: "Light sensor",
-            conductivity: "Nutrients (conductivity) sensor",
-            battery: "Sensor battery",
-          }) as Record<string, string>
-        )[schema.name] ?? schema.name;
+      form.computeLabel = (schema) => {
+        const labels: Record<string, string> = STRINGS[resolveLanguage(this._hass?.language)].editor;
+        return labels[schema.name] ?? schema.name;
+      };
       form.addEventListener("value-changed", (event) => {
         this.dispatchEvent(
           new CustomEvent("config-changed", {

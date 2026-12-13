@@ -77,22 +77,1200 @@
     }
   };
 
+  // src/locales/ar.ts
+  var ar = {
+    rtl: true,
+    labels: {
+      moisture: "رطوبة التربة",
+      temperature: "درجة الحرارة",
+      illuminance: "الضوء",
+      conductivity: "العناصر الغذائية (EC)",
+      battery: "البطارية"
+    },
+    status: { ok: "جيد", low: "منخفض", high: "مرتفع", noReading: "لا توجد قراءة", noData: "لا توجد بيانات" },
+    showHistory: "عرض السجل",
+    ideal: "المثالي",
+    atLeast: "على الأقل",
+    upTo: "حتى",
+    noSpeciesData: "لا توجد بيانات للنوع",
+    pickSpecies: "اختر نوعًا نباتيًا في محرر البطاقة للمقارنة.",
+    noReadings: "لا توجد قراءات للمقارنة بعد.",
+    allGood: "كل شيء على ما يرام. الظروف مناسبة لهذا النوع.",
+    partial: "تم فحص {checked} من {total}، وكل شيء على ما يرام. الباقي بلا بيانات للنوع أو قراءة.",
+    issues: {
+      one: "عنصر واحد يحتاج إلى انتباه.",
+      two: "عنصران يحتاجان إلى انتباه.",
+      few: "{n} عناصر تحتاج إلى انتباه.",
+      other: "{n} عنصرًا يحتاج إلى انتباه."
+    },
+    sensorBattery: "بطارية المستشعر",
+    source: "المصدر",
+    exampleValues: "نطاقات النوع قيم توضيحية غير موثّقة.",
+    noSpecies: "لم يتم اختيار نوع",
+    defaultName: "نبتة",
+    advice: {
+      moisture: {
+        low: { title: "اسقِ النبتة", detail: "التربة أجفّ مما يفضّله هذا النوع." },
+        high: { title: "اترك التربة تجفّ", detail: "أوقف الري وتحقق من الصرف." }
+      },
+      temperature: {
+        low: { title: "انقلها إلى مكان أدفأ", detail: "أبعدها عن تيارات الهواء والنوافذ الباردة." },
+        high: { title: "أبعدها عن الحرارة", detail: "تجنّب المشعّات وأشعة شمس الظهيرة المباشرة." }
+      },
+      illuminance: {
+        low: { title: "امنحها مزيدًا من الضوء", detail: "قرّبها من نافذة أو أضف مصباح نمو." },
+        high: { title: "احمها من أشعة الشمس المباشرة", detail: "أبعدها عن النافذة أو استخدم ستارة." }
+      },
+      conductivity: {
+        low: { title: "سمّدها بخفة", detail: "مستوى العناصر الغذائية في التربة منخفض." },
+        high: { title: "اغسل التربة بالماء", detail: "أوقف التسميد حتى ينخفض المستوى." }
+      }
+    },
+    editor: {
+      name: "اسم النبتة",
+      species: "النوع",
+      image: "صورة (اختر صورة أو ارفعها)",
+      moisture: "مستشعر رطوبة التربة",
+      temperature: "مستشعر درجة الحرارة",
+      illuminance: "مستشعر الضوء",
+      conductivity: "مستشعر العناصر الغذائية (الموصلية)",
+      battery: "بطارية المستشعر"
+    }
+  };
+
+  // src/locales/bn.ts
+  var bn = {
+    rtl: false,
+    labels: {
+      moisture: "মাটির আর্দ্রতা",
+      temperature: "তাপমাত্রা",
+      illuminance: "আলো",
+      conductivity: "পুষ্টি (EC)",
+      battery: "ব্যাটারি"
+    },
+    status: { ok: "ঠিক আছে", low: "কম", high: "বেশি", noReading: "রিডিং নেই", noData: "তথ্য নেই" },
+    showHistory: "ইতিহাস দেখুন",
+    ideal: "আদর্শ",
+    atLeast: "কমপক্ষে",
+    upTo: "সর্বোচ্চ",
+    noSpeciesData: "প্রজাতির তথ্য নেই",
+    pickSpecies: "তুলনা করতে কার্ড এডিটরে একটি প্রজাতি বেছে নিন।",
+    noReadings: "তুলনা করার মতো কোনো রিডিং এখনও নেই।",
+    allGood: "সব ঠিক আছে। পরিবেশ এই প্রজাতির উপযোগী।",
+    partial: "{total}টির মধ্যে {checked}টি যাচাই হয়েছে, সব ঠিক আছে। বাকিগুলোর প্রজাতির তথ্য বা রিডিং নেই।",
+    issues: { one: "১টি বিষয়ে মনোযোগ দরকার।", other: "{n}টি বিষয়ে মনোযোগ দরকার।" },
+    sensorBattery: "সেন্সরের ব্যাটারি",
+    source: "উৎস",
+    exampleValues: "প্রজাতির সীমা উদাহরণ মাত্র, যাচাই করা নয়।",
+    noSpecies: "কোনো প্রজাতি বাছা হয়নি",
+    defaultName: "গাছ",
+    advice: {
+      moisture: {
+        low: { title: "গাছে পানি দিন", detail: "এই প্রজাতির পছন্দের চেয়ে মাটি বেশি শুকনো।" },
+        high: { title: "মাটি শুকাতে দিন", detail: "পানি দেওয়া বন্ধ রাখুন এবং নিষ্কাশন দেখুন।" }
+      },
+      temperature: {
+        low: { title: "গরম জায়গায় সরান", detail: "ঠান্ডা বাতাস ও ঠান্ডা জানালা থেকে দূরে রাখুন।" },
+        high: { title: "তাপ থেকে দূরে সরান", detail: "হিটার ও দুপুরের সরাসরি রোদ এড়িয়ে চলুন।" }
+      },
+      illuminance: {
+        low: { title: "আরও আলো দিন", detail: "জানালার কাছে সরান বা গ্রো লাইট লাগান।" },
+        high: { title: "সরাসরি রোদ থেকে আড়াল করুন", detail: "জানালা থেকে সরান বা পর্দা ব্যবহার করুন।" }
+      },
+      conductivity: {
+        low: { title: "অল্প সার দিন", detail: "মাটিতে পুষ্টির মাত্রা কম।" },
+        high: { title: "মাটি পানি দিয়ে ধুয়ে দিন", detail: "মাত্রা কমা পর্যন্ত সার দেওয়া বন্ধ রাখুন।" }
+      }
+    },
+    editor: {
+      name: "গাছের নাম",
+      species: "প্রজাতি",
+      image: "ছবি (একটি ছবি বেছে নিন বা আপলোড করুন)",
+      moisture: "মাটির আর্দ্রতা সেন্সর",
+      temperature: "তাপমাত্রা সেন্সর",
+      illuminance: "আলোর সেন্সর",
+      conductivity: "পুষ্টি (পরিবাহিতা) সেন্সর",
+      battery: "সেন্সরের ব্যাটারি"
+    }
+  };
+
+  // src/locales/de.ts
+  var de = {
+    rtl: false,
+    labels: {
+      moisture: "Bodenfeuchte",
+      temperature: "Temperatur",
+      illuminance: "Licht",
+      conductivity: "Nährstoffe (EC)",
+      battery: "Batterie"
+    },
+    status: { ok: "ok", low: "zu niedrig", high: "zu hoch", noReading: "kein Messwert", noData: "keine Daten" },
+    showHistory: "Verlauf anzeigen",
+    ideal: "ideal",
+    atLeast: "mindestens",
+    upTo: "bis",
+    noSpeciesData: "keine Artdaten",
+    pickSpecies: "Wähle im Karteneditor eine Pflanzenart zum Vergleichen.",
+    noReadings: "Noch keine Messwerte zum Vergleichen.",
+    allGood: "Alles gut. Die Bedingungen passen zu dieser Art.",
+    partial: "{checked} von {total} geprüft, alles in Ordnung. Der Rest hat keine Artdaten oder keinen Messwert.",
+    issues: { one: "1 Punkt braucht Aufmerksamkeit.", other: "{n} Punkte brauchen Aufmerksamkeit." },
+    sensorBattery: "Sensorbatterie",
+    source: "Quelle",
+    exampleValues: "Die Bereiche der Art sind Beispielwerte und nicht geprüft.",
+    noSpecies: "Keine Art ausgewählt",
+    defaultName: "Pflanze",
+    advice: {
+      moisture: {
+        low: { title: "Pflanze gießen", detail: "Die Erde ist trockener, als diese Art es mag." },
+        high: { title: "Erde abtrocknen lassen", detail: "Nicht gießen und den Abfluss prüfen." }
+      },
+      temperature: {
+        low: { title: "An einen wärmeren Ort stellen", detail: "Vor Zugluft und kalten Fenstern schützen." },
+        high: { title: "Weg von der Wärme stellen", detail: "Heizkörper und pralle Mittagssonne meiden." }
+      },
+      illuminance: {
+        low: { title: "Mehr Licht geben", detail: "Näher ans Fenster stellen oder eine Pflanzenlampe nutzen." },
+        high: { title: "Vor direkter Sonne schützen", detail: "Weiter vom Fenster abrücken oder einen Vorhang nutzen." }
+      },
+      conductivity: {
+        low: { title: "Leicht düngen", detail: "Der Nährstoffgehalt in der Erde ist niedrig." },
+        high: { title: "Erde mit Wasser spülen", detail: "Düngen pausieren, bis der Wert sinkt." }
+      }
+    },
+    editor: {
+      name: "Pflanzenname",
+      species: "Art",
+      image: "Foto (Bild auswählen oder hochladen)",
+      moisture: "Bodenfeuchte-Sensor",
+      temperature: "Temperatursensor",
+      illuminance: "Lichtsensor",
+      conductivity: "Nährstoff-Sensor (Leitfähigkeit)",
+      battery: "Sensorbatterie"
+    }
+  };
+
+  // src/locales/en.ts
+  var en = {
+    rtl: false,
+    labels: {
+      moisture: "Soil moisture",
+      temperature: "Temperature",
+      illuminance: "Light",
+      conductivity: "Nutrients (EC)",
+      battery: "Battery"
+    },
+    status: { ok: "ok", low: "low", high: "high", noReading: "no reading", noData: "no data" },
+    showHistory: "show history",
+    ideal: "ideal",
+    atLeast: "at least",
+    upTo: "up to",
+    noSpeciesData: "no species data",
+    pickSpecies: "Pick a species in the card editor to compare.",
+    noReadings: "No readings to compare yet.",
+    allGood: "All good. Conditions fit this species.",
+    partial: "{checked} of {total} checked, all fine. The rest has no species data or no reading.",
+    issues: { one: "1 thing needs attention.", other: "{n} things need attention." },
+    sensorBattery: "Sensor battery",
+    source: "Source",
+    exampleValues: "Species ranges are example values, not verified.",
+    noSpecies: "No species selected",
+    defaultName: "Plant",
+    advice: {
+      moisture: {
+        low: { title: "Water the plant", detail: "The soil is drier than this species likes." },
+        high: { title: "Let the soil dry out", detail: "Hold off watering and check drainage." }
+      },
+      temperature: {
+        low: { title: "Move it somewhere warmer", detail: "Keep it away from drafts and cold windows." },
+        high: { title: "Move it away from heat", detail: "Avoid radiators and direct midday sun." }
+      },
+      illuminance: {
+        low: { title: "Give it more light", detail: "Move it closer to a window or add a grow light." },
+        high: { title: "Shade it from direct sun", detail: "Move it back from the window or use a curtain." }
+      },
+      conductivity: {
+        low: { title: "Fertilize lightly", detail: "Nutrient level in the soil is low." },
+        high: { title: "Flush the soil with water", detail: "Pause fertilizer until the level drops." }
+      }
+    },
+    editor: {
+      name: "Plant name",
+      species: "Species",
+      image: "Photo (choose or upload an image)",
+      moisture: "Soil moisture sensor",
+      temperature: "Temperature sensor",
+      illuminance: "Light sensor",
+      conductivity: "Nutrients (conductivity) sensor",
+      battery: "Sensor battery"
+    }
+  };
+
+  // src/locales/es.ts
+  var es = {
+    rtl: false,
+    labels: {
+      moisture: "Humedad del suelo",
+      temperature: "Temperatura",
+      illuminance: "Luz",
+      conductivity: "Nutrientes (EC)",
+      battery: "Batería"
+    },
+    status: { ok: "ok", low: "bajo", high: "alto", noReading: "sin lectura", noData: "sin datos" },
+    showHistory: "ver historial",
+    ideal: "ideal",
+    atLeast: "al menos",
+    upTo: "hasta",
+    noSpeciesData: "sin datos de la especie",
+    pickSpecies: "Elige una especie en el editor de la tarjeta para comparar.",
+    noReadings: "Aún no hay lecturas para comparar.",
+    allGood: "Todo bien. Las condiciones son adecuadas para esta especie.",
+    partial: "{checked} de {total} comprobados, todo bien. El resto no tiene datos de la especie o lectura.",
+    issues: { one: "1 cosa necesita atención.", other: "{n} cosas necesitan atención." },
+    sensorBattery: "Batería del sensor",
+    source: "Fuente",
+    exampleValues: "Los rangos de la especie son valores de ejemplo, sin verificar.",
+    noSpecies: "Ninguna especie seleccionada",
+    defaultName: "Planta",
+    advice: {
+      moisture: {
+        low: { title: "Riega la planta", detail: "El suelo está más seco de lo que le gusta a esta especie." },
+        high: { title: "Deja que el suelo se seque", detail: "Espera para regar y revisa el drenaje." }
+      },
+      temperature: {
+        low: {
+          title: "Ponla en un lugar más cálido",
+          detail: "Aléjala de las corrientes de aire y de las ventanas frías."
+        },
+        high: { title: "Aléjala del calor", detail: "Evita los radiadores y el sol directo del mediodía." }
+      },
+      illuminance: {
+        low: { title: "Dale más luz", detail: "Acércala a una ventana o añade una lámpara de cultivo." },
+        high: { title: "Protégela del sol directo", detail: "Aléjala de la ventana o usa una cortina." }
+      },
+      conductivity: {
+        low: { title: "Abona ligeramente", detail: "El nivel de nutrientes del suelo es bajo." },
+        high: { title: "Lava el suelo con agua", detail: "Pausa el abono hasta que baje el nivel." }
+      }
+    },
+    editor: {
+      name: "Nombre de la planta",
+      species: "Especie",
+      image: "Foto (elige o sube una imagen)",
+      moisture: "Sensor de humedad del suelo",
+      temperature: "Sensor de temperatura",
+      illuminance: "Sensor de luz",
+      conductivity: "Sensor de nutrientes (conductividad)",
+      battery: "Batería del sensor"
+    }
+  };
+
+  // src/locales/fr.ts
+  var fr = {
+    rtl: false,
+    labels: {
+      moisture: "Humidité du sol",
+      temperature: "Température",
+      illuminance: "Lumière",
+      conductivity: "Nutriments (EC)",
+      battery: "Batterie"
+    },
+    status: { ok: "ok", low: "trop bas", high: "trop haut", noReading: "pas de mesure", noData: "pas de données" },
+    showHistory: "afficher l'historique",
+    ideal: "idéal",
+    atLeast: "au moins",
+    upTo: "jusqu'à",
+    noSpeciesData: "pas de données sur l'espèce",
+    pickSpecies: "Choisissez une espèce dans l'éditeur de la carte pour comparer.",
+    noReadings: "Aucune mesure à comparer pour l'instant.",
+    allGood: "Tout va bien. Les conditions conviennent à cette espèce.",
+    partial: "{checked} sur {total} vérifiés, tout va bien. Les autres n'ont pas de données d'espèce ou de mesure.",
+    issues: { one: "1 point demande de l'attention.", other: "{n} points demandent de l'attention." },
+    sensorBattery: "Batterie du capteur",
+    source: "Source",
+    exampleValues: "Les plages de l'espèce sont des valeurs d'exemple, non vérifiées.",
+    noSpecies: "Aucune espèce sélectionnée",
+    defaultName: "Plante",
+    advice: {
+      moisture: {
+        low: { title: "Arrosez la plante", detail: "Le sol est plus sec que ce que cette espèce apprécie." },
+        high: { title: "Laissez le sol sécher", detail: "Arrêtez d'arroser et vérifiez le drainage." }
+      },
+      temperature: {
+        low: {
+          title: "Placez-la dans un endroit plus chaud",
+          detail: "Éloignez-la des courants d'air et des fenêtres froides."
+        },
+        high: { title: "Éloignez-la de la chaleur", detail: "Évitez les radiateurs et le plein soleil de midi." }
+      },
+      illuminance: {
+        low: {
+          title: "Donnez-lui plus de lumière",
+          detail: "Rapprochez-la d'une fenêtre ou ajoutez une lampe de culture."
+        },
+        high: { title: "Protégez-la du soleil direct", detail: "Éloignez-la de la fenêtre ou utilisez un rideau." }
+      },
+      conductivity: {
+        low: { title: "Fertilisez légèrement", detail: "Le niveau de nutriments dans le sol est bas." },
+        high: { title: "Rincez le sol à l'eau", detail: "Suspendez l'engrais jusqu'à ce que le niveau baisse." }
+      }
+    },
+    editor: {
+      name: "Nom de la plante",
+      species: "Espèce",
+      image: "Photo (choisissez ou importez une image)",
+      moisture: "Capteur d'humidité du sol",
+      temperature: "Capteur de température",
+      illuminance: "Capteur de lumière",
+      conductivity: "Capteur de nutriments (conductivité)",
+      battery: "Batterie du capteur"
+    }
+  };
+
+  // src/locales/hi.ts
+  var hi = {
+    rtl: false,
+    labels: {
+      moisture: "मिट्टी की नमी",
+      temperature: "तापमान",
+      illuminance: "रोशनी",
+      conductivity: "पोषक तत्व (EC)",
+      battery: "बैटरी"
+    },
+    status: { ok: "ठीक", low: "कम", high: "ज़्यादा", noReading: "रीडिंग नहीं", noData: "डेटा नहीं" },
+    showHistory: "इतिहास देखें",
+    ideal: "आदर्श",
+    atLeast: "कम से कम",
+    upTo: "अधिकतम",
+    noSpeciesData: "प्रजाति का डेटा नहीं",
+    pickSpecies: "तुलना के लिए कार्ड एडिटर में कोई प्रजाति चुनें।",
+    noReadings: "तुलना के लिए अभी कोई रीडिंग नहीं है।",
+    allGood: "सब ठीक है। हालात इस प्रजाति के अनुकूल हैं।",
+    partial: "{total} में से {checked} जाँचे गए, सब ठीक है। बाकी में प्रजाति का डेटा या रीडिंग नहीं है।",
+    issues: { one: "1 बात पर ध्यान देने की ज़रूरत है।", other: "{n} बातों पर ध्यान देने की ज़रूरत है।" },
+    sensorBattery: "सेंसर की बैटरी",
+    source: "स्रोत",
+    exampleValues: "प्रजाति की सीमाएँ उदाहरण मान हैं, सत्यापित नहीं।",
+    noSpecies: "कोई प्रजाति चुनी नहीं गई",
+    defaultName: "पौधा",
+    advice: {
+      moisture: {
+        low: { title: "पौधे को पानी दें", detail: "मिट्टी इस प्रजाति की पसंद से ज़्यादा सूखी है।" },
+        high: { title: "मिट्टी को सूखने दें", detail: "पानी देना रोकें और जल-निकासी जाँचें।" }
+      },
+      temperature: {
+        low: { title: "इसे गर्म जगह पर रखें", detail: "इसे ठंडी हवा और ठंडी खिड़कियों से दूर रखें।" },
+        high: { title: "इसे गर्मी से दूर रखें", detail: "हीटर और दोपहर की सीधी धूप से बचाएँ।" }
+      },
+      illuminance: {
+        low: { title: "इसे ज़्यादा रोशनी दें", detail: "इसे खिड़की के पास रखें या ग्रो लाइट लगाएँ।" },
+        high: { title: "सीधी धूप से बचाएँ", detail: "इसे खिड़की से दूर रखें या पर्दे का उपयोग करें।" }
+      },
+      conductivity: {
+        low: { title: "हल्का उर्वरक दें", detail: "मिट्टी में पोषक तत्वों का स्तर कम है।" },
+        high: { title: "मिट्टी को पानी से धोएँ", detail: "स्तर घटने तक उर्वरक देना रोकें।" }
+      }
+    },
+    editor: {
+      name: "पौधे का नाम",
+      species: "प्रजाति",
+      image: "फ़ोटो (चित्र चुनें या अपलोड करें)",
+      moisture: "मिट्टी की नमी का सेंसर",
+      temperature: "तापमान सेंसर",
+      illuminance: "रोशनी का सेंसर",
+      conductivity: "पोषक तत्व (चालकता) सेंसर",
+      battery: "सेंसर की बैटरी"
+    }
+  };
+
+  // src/locales/id.ts
+  var id = {
+    rtl: false,
+    labels: {
+      moisture: "Kelembapan tanah",
+      temperature: "Suhu",
+      illuminance: "Cahaya",
+      conductivity: "Nutrisi (EC)",
+      battery: "Baterai"
+    },
+    status: { ok: "baik", low: "rendah", high: "tinggi", noReading: "tidak ada pembacaan", noData: "belum ada data" },
+    showHistory: "tampilkan riwayat",
+    ideal: "ideal",
+    atLeast: "minimal",
+    upTo: "hingga",
+    noSpeciesData: "tidak ada data spesies",
+    pickSpecies: "Pilih spesies di editor kartu untuk membandingkan.",
+    noReadings: "Belum ada pembacaan untuk dibandingkan.",
+    allGood: "Semua baik. Kondisinya cocok untuk spesies ini.",
+    partial: "{checked} dari {total} diperiksa, semuanya baik. Sisanya tidak punya data spesies atau pembacaan.",
+    issues: { other: "{n} hal perlu diperhatikan." },
+    sensorBattery: "Baterai sensor",
+    source: "Sumber",
+    exampleValues: "Rentang spesies hanyalah nilai contoh dan belum diverifikasi.",
+    noSpecies: "Belum ada spesies dipilih",
+    defaultName: "Tanaman",
+    advice: {
+      moisture: {
+        low: { title: "Siram tanamannya", detail: "Tanah lebih kering daripada yang disukai spesies ini." },
+        high: { title: "Biarkan tanah mengering", detail: "Tahan penyiraman dan periksa drainase." }
+      },
+      temperature: {
+        low: { title: "Pindahkan ke tempat lebih hangat", detail: "Jauhkan dari angin dan jendela yang dingin." },
+        high: { title: "Jauhkan dari panas", detail: "Hindari radiator dan sinar matahari langsung siang hari." }
+      },
+      illuminance: {
+        low: { title: "Beri lebih banyak cahaya", detail: "Dekatkan ke jendela atau tambahkan lampu tanaman." },
+        high: { title: "Lindungi dari matahari langsung", detail: "Jauhkan dari jendela atau pakai tirai." }
+      },
+      conductivity: {
+        low: { title: "Beri pupuk secukupnya", detail: "Kadar nutrisi di tanah rendah." },
+        high: { title: "Bilas tanah dengan air", detail: "Hentikan pemupukan sampai kadarnya turun." }
+      }
+    },
+    editor: {
+      name: "Nama tanaman",
+      species: "Spesies",
+      image: "Foto (pilih atau unggah gambar)",
+      moisture: "Sensor kelembapan tanah",
+      temperature: "Sensor suhu",
+      illuminance: "Sensor cahaya",
+      conductivity: "Sensor nutrisi (konduktivitas)",
+      battery: "Baterai sensor"
+    }
+  };
+
+  // src/locales/it.ts
+  var it = {
+    rtl: false,
+    labels: {
+      moisture: "Umidità del terreno",
+      temperature: "Temperatura",
+      illuminance: "Luce",
+      conductivity: "Nutrienti (EC)",
+      battery: "Batteria"
+    },
+    status: { ok: "ok", low: "basso", high: "alto", noReading: "nessuna lettura", noData: "nessun dato" },
+    showHistory: "mostra cronologia",
+    ideal: "ideale",
+    atLeast: "almeno",
+    upTo: "fino a",
+    noSpeciesData: "nessun dato sulla specie",
+    pickSpecies: "Scegli una specie nell'editor della scheda per confrontare.",
+    noReadings: "Ancora nessuna lettura da confrontare.",
+    allGood: "Tutto bene. Le condizioni vanno bene per questa specie.",
+    partial: "{checked} di {total} controllati, tutto bene. Gli altri non hanno dati sulla specie o lettura.",
+    issues: { one: "1 cosa richiede attenzione.", other: "{n} cose richiedono attenzione." },
+    sensorBattery: "Batteria del sensore",
+    source: "Fonte",
+    exampleValues: "Gli intervalli della specie sono valori di esempio, non verificati.",
+    noSpecies: "Nessuna specie selezionata",
+    defaultName: "Pianta",
+    advice: {
+      moisture: {
+        low: { title: "Innaffia la pianta", detail: "Il terreno è più asciutto di quanto piaccia a questa specie." },
+        high: { title: "Lascia asciugare il terreno", detail: "Sospendi l'irrigazione e controlla il drenaggio." }
+      },
+      temperature: {
+        low: { title: "Spostala in un posto più caldo", detail: "Tienila lontana da correnti d'aria e finestre fredde." },
+        high: { title: "Allontanala dal calore", detail: "Evita termosifoni e sole diretto di mezzogiorno." }
+      },
+      illuminance: {
+        low: { title: "Dalle più luce", detail: "Avvicinala a una finestra o aggiungi una lampada per piante." },
+        high: { title: "Proteggila dal sole diretto", detail: "Allontanala dalla finestra o usa una tenda." }
+      },
+      conductivity: {
+        low: { title: "Concima leggermente", detail: "Il livello di nutrienti nel terreno è basso." },
+        high: { title: "Lava il terreno con acqua", detail: "Sospendi la concimazione finché il livello non scende." }
+      }
+    },
+    editor: {
+      name: "Nome della pianta",
+      species: "Specie",
+      image: "Foto (scegli o carica un'immagine)",
+      moisture: "Sensore di umidità del terreno",
+      temperature: "Sensore di temperatura",
+      illuminance: "Sensore di luce",
+      conductivity: "Sensore di nutrienti (conducibilità)",
+      battery: "Batteria del sensore"
+    }
+  };
+
+  // src/locales/ja.ts
+  var ja = {
+    rtl: false,
+    labels: {
+      moisture: "土壌水分",
+      temperature: "温度",
+      illuminance: "光",
+      conductivity: "栄養分(EC)",
+      battery: "バッテリー"
+    },
+    status: { ok: "良好", low: "低い", high: "高い", noReading: "測定値なし", noData: "データなし" },
+    showHistory: "履歴を表示",
+    ideal: "適正",
+    atLeast: "最低",
+    upTo: "最大",
+    noSpeciesData: "品種データなし",
+    pickSpecies: "比較するには、カードエディターで植物の種類を選んでください。",
+    noReadings: "比較できる測定値がまだありません。",
+    allGood: "問題ありません。この植物に合った環境です。",
+    partial: "{total}件中{checked}件を確認、問題ありません。残りは品種データまたは測定値がありません。",
+    issues: { other: "{n}件に注意が必要です。" },
+    sensorBattery: "センサーのバッテリー",
+    source: "出典",
+    exampleValues: "品種の範囲は例示の値で、検証されていません。",
+    noSpecies: "品種が選択されていません",
+    defaultName: "植物",
+    advice: {
+      moisture: {
+        low: { title: "水をあげましょう", detail: "土がこの品種の好みより乾いています。" },
+        high: { title: "土を乾かしましょう", detail: "水やりを控えて、水はけを確認してください。" }
+      },
+      temperature: {
+        low: { title: "暖かい場所へ移しましょう", detail: "すきま風や冷たい窓から離してください。" },
+        high: { title: "熱源から遠ざけましょう", detail: "暖房器具や真昼の直射日光を避けてください。" }
+      },
+      illuminance: {
+        low: { title: "もっと光を当てましょう", detail: "窓に近づけるか、植物用ライトを追加してください。" },
+        high: { title: "直射日光を避けましょう", detail: "窓から離すか、カーテンを使ってください。" }
+      },
+      conductivity: {
+        low: { title: "軽く肥料をあげましょう", detail: "土の中の栄養分が少なくなっています。" },
+        high: { title: "土を水で洗い流しましょう", detail: "数値が下がるまで肥料を控えてください。" }
+      }
+    },
+    editor: {
+      name: "植物の名前",
+      species: "品種",
+      image: "写真(画像を選択またはアップロード)",
+      moisture: "土壌水分センサー",
+      temperature: "温度センサー",
+      illuminance: "光センサー",
+      conductivity: "栄養分(電気伝導度)センサー",
+      battery: "センサーのバッテリー"
+    }
+  };
+
+  // src/locales/ko.ts
+  var ko = {
+    rtl: false,
+    labels: {
+      moisture: "토양 수분",
+      temperature: "온도",
+      illuminance: "빛",
+      conductivity: "영양분(EC)",
+      battery: "배터리"
+    },
+    status: { ok: "양호", low: "낮음", high: "높음", noReading: "측정값 없음", noData: "데이터 없음" },
+    showHistory: "기록 보기",
+    ideal: "적정",
+    atLeast: "최소",
+    upTo: "최대",
+    noSpeciesData: "품종 데이터 없음",
+    pickSpecies: "비교하려면 카드 편집기에서 식물 종류를 선택하세요.",
+    noReadings: "비교할 측정값이 아직 없습니다.",
+    allGood: "모두 좋아요. 이 식물에 맞는 환경입니다.",
+    partial: "{total}개 중 {checked}개 확인, 모두 좋아요. 나머지는 품종 데이터나 측정값이 없습니다.",
+    issues: { other: "{n}가지 항목에 주의가 필요합니다." },
+    sensorBattery: "센서 배터리",
+    source: "출처",
+    exampleValues: "품종 범위는 예시 값이며 검증되지 않았습니다.",
+    noSpecies: "선택된 품종 없음",
+    defaultName: "식물",
+    advice: {
+      moisture: {
+        low: { title: "물을 주세요", detail: "흙이 이 품종이 좋아하는 것보다 건조합니다." },
+        high: { title: "흙을 말려 주세요", detail: "물주기를 멈추고 배수를 확인하세요." }
+      },
+      temperature: {
+        low: { title: "더 따뜻한 곳으로 옮기세요", detail: "외풍과 차가운 창가를 피하세요." },
+        high: { title: "열원에서 멀리 두세요", detail: "난방기구와 한낮의 직사광선을 피하세요." }
+      },
+      illuminance: {
+        low: { title: "빛을 더 주세요", detail: "창가에 가까이 두거나 식물 조명을 추가하세요." },
+        high: { title: "직사광선을 피해 주세요", detail: "창에서 멀리 두거나 커튼을 사용하세요." }
+      },
+      conductivity: {
+        low: { title: "비료를 조금 주세요", detail: "흙의 영양분 수준이 낮습니다." },
+        high: { title: "흙을 물로 씻어 내세요", detail: "수치가 내려갈 때까지 비료를 멈추세요." }
+      }
+    },
+    editor: {
+      name: "식물 이름",
+      species: "품종",
+      image: "사진(이미지 선택 또는 업로드)",
+      moisture: "토양 수분 센서",
+      temperature: "온도 센서",
+      illuminance: "빛 센서",
+      conductivity: "영양분(전도도) 센서",
+      battery: "센서 배터리"
+    }
+  };
+
+  // src/locales/nl.ts
+  var nl = {
+    rtl: false,
+    labels: {
+      moisture: "Bodemvocht",
+      temperature: "Temperatuur",
+      illuminance: "Licht",
+      conductivity: "Voedingsstoffen (EC)",
+      battery: "Batterij"
+    },
+    status: { ok: "ok", low: "te laag", high: "te hoog", noReading: "geen meting", noData: "geen gegevens" },
+    showHistory: "geschiedenis tonen",
+    ideal: "ideaal",
+    atLeast: "minstens",
+    upTo: "tot",
+    noSpeciesData: "geen soortgegevens",
+    pickSpecies: "Kies een soort in de kaarteditor om te vergelijken.",
+    noReadings: "Nog geen metingen om te vergelijken.",
+    allGood: "Alles goed. De omstandigheden passen bij deze soort.",
+    partial: "{checked} van {total} gecontroleerd, alles goed. De rest heeft geen soortgegevens of meting.",
+    issues: { one: "1 ding heeft aandacht nodig.", other: "{n} dingen hebben aandacht nodig." },
+    sensorBattery: "Sensorbatterij",
+    source: "Bron",
+    exampleValues: "De bereiken van de soort zijn voorbeeldwaarden, niet geverifieerd.",
+    noSpecies: "Geen soort gekozen",
+    defaultName: "Plant",
+    advice: {
+      moisture: {
+        low: { title: "Geef de plant water", detail: "De grond is droger dan deze soort fijn vindt." },
+        high: { title: "Laat de grond opdrogen", detail: "Wacht met water geven en controleer de afvoer." }
+      },
+      temperature: {
+        low: { title: "Zet hem ergens warmer", detail: "Houd hem uit de tocht en weg van koude ramen." },
+        high: { title: "Zet hem weg van warmte", detail: "Vermijd radiatoren en felle middagzon." }
+      },
+      illuminance: {
+        low: { title: "Geef hem meer licht", detail: "Zet hem dichter bij een raam of gebruik een kweeklamp." },
+        high: { title: "Bescherm tegen directe zon", detail: "Zet hem verder van het raam of gebruik een gordijn." }
+      },
+      conductivity: {
+        low: { title: "Geef een lichte bemesting", detail: "Het voedingsniveau in de grond is laag." },
+        high: { title: "Spoel de grond met water", detail: "Pauzeer de bemesting tot het niveau daalt." }
+      }
+    },
+    editor: {
+      name: "Plantnaam",
+      species: "Soort",
+      image: "Foto (kies of upload een afbeelding)",
+      moisture: "Bodemvochtsensor",
+      temperature: "Temperatuursensor",
+      illuminance: "Lichtsensor",
+      conductivity: "Voedingssensor (geleidbaarheid)",
+      battery: "Sensorbatterij"
+    }
+  };
+
+  // src/locales/pl.ts
+  var pl = {
+    rtl: false,
+    labels: {
+      moisture: "Wilgotność gleby",
+      temperature: "Temperatura",
+      illuminance: "Światło",
+      conductivity: "Składniki odżywcze (EC)",
+      battery: "Bateria"
+    },
+    status: { ok: "ok", low: "za nisko", high: "za wysoko", noReading: "brak odczytu", noData: "brak danych" },
+    showHistory: "pokaż historię",
+    ideal: "idealnie",
+    atLeast: "co najmniej",
+    upTo: "do",
+    noSpeciesData: "brak danych o gatunku",
+    pickSpecies: "Wybierz gatunek w edytorze karty, żeby porównać.",
+    noReadings: "Brak odczytów do porównania.",
+    allGood: "Wszystko w porządku. Warunki pasują do tego gatunku.",
+    partial: "{checked} z {total} sprawdzono, wszystko w porządku. Reszta nie ma danych gatunku albo odczytu.",
+    issues: { one: "1 rzecz wymaga uwagi.", few: "{n} rzeczy wymagają uwagi.", other: "{n} rzeczy wymaga uwagi." },
+    sensorBattery: "Bateria czujnika",
+    source: "Źródło",
+    exampleValues: "Zakresy gatunku to wartości przykładowe, niezweryfikowane.",
+    noSpecies: "Nie wybrano gatunku",
+    defaultName: "Roślina",
+    advice: {
+      moisture: {
+        low: { title: "Podlej roślinę", detail: "Gleba jest suchsza, niż lubi ten gatunek." },
+        high: { title: "Pozwól glebie przeschnąć", detail: "Wstrzymaj podlewanie i sprawdź drenaż." }
+      },
+      temperature: {
+        low: { title: "Przenieś w cieplejsze miejsce", detail: "Trzymaj z dala od przeciągów i zimnych okien." },
+        high: { title: "Przenieś z dala od ciepła", detail: "Unikaj kaloryferów i ostrego południowego słońca." }
+      },
+      illuminance: {
+        low: { title: "Daj więcej światła", detail: "Przesuń bliżej okna albo dodaj lampę do roślin." },
+        high: { title: "Osłoń przed ostrym słońcem", detail: "Odsuń od okna albo użyj zasłony." }
+      },
+      conductivity: {
+        low: { title: "Lekko nawieź", detail: "Poziom składników odżywczych w glebie jest niski." },
+        high: { title: "Przepłucz glebę wodą", detail: "Wstrzymaj nawożenie, aż poziom spadnie." }
+      }
+    },
+    editor: {
+      name: "Nazwa rośliny",
+      species: "Gatunek",
+      image: "Zdjęcie (wybierz lub wgraj obraz)",
+      moisture: "Czujnik wilgotności gleby",
+      temperature: "Czujnik temperatury",
+      illuminance: "Czujnik światła",
+      conductivity: "Czujnik składników odżywczych (przewodność)",
+      battery: "Bateria czujnika"
+    }
+  };
+
+  // src/locales/pt.ts
+  var pt = {
+    rtl: false,
+    labels: {
+      moisture: "Umidade do solo",
+      temperature: "Temperatura",
+      illuminance: "Luz",
+      conductivity: "Nutrientes (EC)",
+      battery: "Bateria"
+    },
+    status: { ok: "ok", low: "baixo", high: "alto", noReading: "sem leitura", noData: "sem dados" },
+    showHistory: "ver histórico",
+    ideal: "ideal",
+    atLeast: "pelo menos",
+    upTo: "até",
+    noSpeciesData: "sem dados da espécie",
+    pickSpecies: "Escolha uma espécie no editor do cartão para comparar.",
+    noReadings: "Ainda não há leituras para comparar.",
+    allGood: "Tudo certo. As condições combinam com esta espécie.",
+    partial: "{checked} de {total} verificados, tudo certo. O restante não tem dados da espécie ou leitura.",
+    issues: { one: "1 item precisa de atenção.", other: "{n} itens precisam de atenção." },
+    sensorBattery: "Bateria do sensor",
+    source: "Fonte",
+    exampleValues: "As faixas da espécie são valores de exemplo, não verificados.",
+    noSpecies: "Nenhuma espécie selecionada",
+    defaultName: "Planta",
+    advice: {
+      moisture: {
+        low: { title: "Regue a planta", detail: "O solo está mais seco do que esta espécie gosta." },
+        high: { title: "Deixe o solo secar", detail: "Pare de regar e verifique a drenagem." }
+      },
+      temperature: {
+        low: { title: "Leve para um lugar mais quente", detail: "Mantenha longe de correntes de ar e janelas frias." },
+        high: { title: "Afaste do calor", detail: "Evite aquecedores e o sol forte do meio-dia." }
+      },
+      illuminance: {
+        low: { title: "Dê mais luz", detail: "Aproxime de uma janela ou use uma lâmpada de cultivo." },
+        high: { title: "Proteja do sol direto", detail: "Afaste da janela ou use uma cortina." }
+      },
+      conductivity: {
+        low: { title: "Adube de leve", detail: "O nível de nutrientes no solo está baixo." },
+        high: { title: "Lave o solo com água", detail: "Pause a adubação até o nível baixar." }
+      }
+    },
+    editor: {
+      name: "Nome da planta",
+      species: "Espécie",
+      image: "Foto (escolha ou envie uma imagem)",
+      moisture: "Sensor de umidade do solo",
+      temperature: "Sensor de temperatura",
+      illuminance: "Sensor de luz",
+      conductivity: "Sensor de nutrientes (condutividade)",
+      battery: "Bateria do sensor"
+    }
+  };
+
+  // src/locales/ru.ts
+  var ru = {
+    rtl: false,
+    labels: {
+      moisture: "Влажность почвы",
+      temperature: "Температура",
+      illuminance: "Свет",
+      conductivity: "Питательные вещества (EC)",
+      battery: "Батарея"
+    },
+    status: { ok: "в норме", low: "ниже нормы", high: "выше нормы", noReading: "нет показаний", noData: "нет данных" },
+    showHistory: "показать историю",
+    ideal: "идеально",
+    atLeast: "не менее",
+    upTo: "до",
+    noSpeciesData: "нет данных о виде",
+    pickSpecies: "Выберите вид растения в редакторе карточки, чтобы сравнить.",
+    noReadings: "Пока нет показаний для сравнения.",
+    allGood: "Всё хорошо. Условия подходят этому виду.",
+    partial: "Проверено {checked} из {total}, всё хорошо. У остальных нет данных о виде или показаний.",
+    issues: {
+      one: "1 пункт требует внимания.",
+      few: "{n} пункта требуют внимания.",
+      other: "{n} пунктов требуют внимания."
+    },
+    sensorBattery: "Батарея датчика",
+    source: "Источник",
+    exampleValues: "Диапазоны для вида — примерные значения, не проверенные.",
+    noSpecies: "Вид не выбран",
+    defaultName: "Растение",
+    advice: {
+      moisture: {
+        low: { title: "Полейте растение", detail: "Почва суше, чем нравится этому виду." },
+        high: { title: "Дайте почве просохнуть", detail: "Не поливайте и проверьте дренаж." }
+      },
+      temperature: {
+        low: { title: "Переставьте в тепло", detail: "Уберите от сквозняков и холодных окон." },
+        high: { title: "Уберите подальше от тепла", detail: "Избегайте батарей и прямого полуденного солнца." }
+      },
+      illuminance: {
+        low: { title: "Добавьте света", detail: "Поставьте ближе к окну или добавьте фитолампу." },
+        high: { title: "Защитите от прямого солнца", detail: "Отодвиньте от окна или закройте шторой." }
+      },
+      conductivity: {
+        low: { title: "Слегка подкормите", detail: "Уровень питательных веществ в почве низкий." },
+        high: { title: "Промойте почву водой", detail: "Приостановите подкормку, пока уровень не снизится." }
+      }
+    },
+    editor: {
+      name: "Название растения",
+      species: "Вид",
+      image: "Фото (выберите или загрузите изображение)",
+      moisture: "Датчик влажности почвы",
+      temperature: "Датчик температуры",
+      illuminance: "Датчик освещённости",
+      conductivity: "Датчик питательных веществ (электропроводность)",
+      battery: "Батарея датчика"
+    }
+  };
+
+  // src/locales/tr.ts
+  var tr = {
+    rtl: false,
+    labels: {
+      moisture: "Toprak nemi",
+      temperature: "Sıcaklık",
+      illuminance: "Işık",
+      conductivity: "Besin (EC)",
+      battery: "Pil"
+    },
+    status: { ok: "iyi", low: "düşük", high: "yüksek", noReading: "ölçüm yok", noData: "veri yok" },
+    showHistory: "geçmişi göster",
+    ideal: "ideal",
+    atLeast: "en az",
+    upTo: "en fazla",
+    noSpeciesData: "tür verisi yok",
+    pickSpecies: "Karşılaştırmak için kart düzenleyicide bir tür seçin.",
+    noReadings: "Karşılaştırılacak ölçüm henüz yok.",
+    allGood: "Her şey yolunda. Koşullar bu türe uygun.",
+    partial: "{checked}/{total} kontrol edildi, her şey yolunda. Kalanların tür verisi veya ölçümü yok.",
+    issues: { one: "1 şey ilgi bekliyor.", other: "{n} şey ilgi bekliyor." },
+    sensorBattery: "Sensör pili",
+    source: "Kaynak",
+    exampleValues: "Tür aralıkları örnek değerlerdir, doğrulanmamıştır.",
+    noSpecies: "Tür seçilmedi",
+    defaultName: "Bitki",
+    advice: {
+      moisture: {
+        low: { title: "Bitkiyi sulayın", detail: "Toprak, bu türün sevdiğinden daha kuru." },
+        high: { title: "Toprağın kurumasını bekleyin", detail: "Sulamayı bırakın ve drenajı kontrol edin." }
+      },
+      temperature: {
+        low: { title: "Daha sıcak bir yere alın", detail: "Cereyandan ve soğuk pencerelerden uzak tutun." },
+        high: { title: "Sıcaktan uzaklaştırın", detail: "Kaloriferlerden ve öğle güneşinden kaçının." }
+      },
+      illuminance: {
+        low: { title: "Daha fazla ışık verin", detail: "Pencereye yaklaştırın veya bitki lambası ekleyin." },
+        high: { title: "Doğrudan güneşten koruyun", detail: "Pencereden uzaklaştırın veya perde kullanın." }
+      },
+      conductivity: {
+        low: { title: "Hafifçe gübreleyin", detail: "Topraktaki besin seviyesi düşük." },
+        high: { title: "Toprağı suyla yıkayın", detail: "Seviye düşene kadar gübrelemeye ara verin." }
+      }
+    },
+    editor: {
+      name: "Bitki adı",
+      species: "Tür",
+      image: "Fotoğraf (bir görsel seçin veya yükleyin)",
+      moisture: "Toprak nemi sensörü",
+      temperature: "Sıcaklık sensörü",
+      illuminance: "Işık sensörü",
+      conductivity: "Besin (iletkenlik) sensörü",
+      battery: "Sensör pili"
+    }
+  };
+
+  // src/locales/uk.ts
+  var uk = {
+    rtl: false,
+    labels: {
+      moisture: "Вологість ґрунту",
+      temperature: "Температура",
+      illuminance: "Світло",
+      conductivity: "Поживні речовини (EC)",
+      battery: "Батарея"
+    },
+    status: { ok: "у нормі", low: "нижче норми", high: "вище норми", noReading: "немає показань", noData: "немає даних" },
+    showHistory: "показати історію",
+    ideal: "ідеально",
+    atLeast: "не менше",
+    upTo: "до",
+    noSpeciesData: "немає даних про вид",
+    pickSpecies: "Виберіть вид рослини в редакторі картки, щоб порівняти.",
+    noReadings: "Поки немає показань для порівняння.",
+    allGood: "Усе добре. Умови підходять цьому виду.",
+    partial: "Перевірено {checked} із {total}, усе добре. В решти немає даних про вид або показань.",
+    issues: {
+      one: "1 пункт потребує уваги.",
+      few: "{n} пункти потребують уваги.",
+      other: "{n} пунктів потребують уваги."
+    },
+    sensorBattery: "Батарея датчика",
+    source: "Джерело",
+    exampleValues: "Діапазони для виду — прикладові значення, не перевірені.",
+    noSpecies: "Вид не вибрано",
+    defaultName: "Рослина",
+    advice: {
+      moisture: {
+        low: { title: "Полийте рослину", detail: "Ґрунт сухіший, ніж подобається цьому виду." },
+        high: { title: "Дайте ґрунту підсохнути", detail: "Не поливайте й перевірте дренаж." }
+      },
+      temperature: {
+        low: { title: "Перенесіть у тепліше місце", detail: "Тримайте подалі від протягів і холодних вікон." },
+        high: { title: "Відсуньте від тепла", detail: "Уникайте батарей і прямого полуденного сонця." }
+      },
+      illuminance: {
+        low: { title: "Додайте світла", detail: "Поставте ближче до вікна або додайте фітолампу." },
+        high: { title: "Захистіть від прямого сонця", detail: "Відсуньте від вікна або зачиніть штору." }
+      },
+      conductivity: {
+        low: { title: "Злегка підживіть", detail: "Рівень поживних речовин у ґрунті низький." },
+        high: { title: "Промийте ґрунт водою", detail: "Призупиніть підживлення, доки рівень не знизиться." }
+      }
+    },
+    editor: {
+      name: "Назва рослини",
+      species: "Вид",
+      image: "Фото (виберіть або завантажте зображення)",
+      moisture: "Датчик вологості ґрунту",
+      temperature: "Датчик температури",
+      illuminance: "Датчик освітленості",
+      conductivity: "Датчик поживних речовин (електропровідність)",
+      battery: "Батарея датчика"
+    }
+  };
+
+  // src/locales/vi.ts
+  var vi = {
+    rtl: false,
+    labels: {
+      moisture: "Độ ẩm đất",
+      temperature: "Nhiệt độ",
+      illuminance: "Ánh sáng",
+      conductivity: "Dinh dưỡng (EC)",
+      battery: "Pin"
+    },
+    status: { ok: "tốt", low: "thấp", high: "cao", noReading: "chưa có số đo", noData: "chưa có dữ liệu" },
+    showHistory: "xem lịch sử",
+    ideal: "lý tưởng",
+    atLeast: "tối thiểu",
+    upTo: "tối đa",
+    noSpeciesData: "chưa có dữ liệu về loài",
+    pickSpecies: "Chọn một loài trong trình chỉnh sửa thẻ để so sánh.",
+    noReadings: "Chưa có số đo nào để so sánh.",
+    allGood: "Mọi thứ đều tốt. Điều kiện phù hợp với loài này.",
+    partial: "Đã kiểm tra {checked}/{total}, mọi thứ đều tốt. Phần còn lại chưa có dữ liệu loài hoặc số đo.",
+    issues: { other: "{n} mục cần chú ý." },
+    sensorBattery: "Pin cảm biến",
+    source: "Nguồn",
+    exampleValues: "Khoảng giá trị của loài chỉ là giá trị ví dụ, chưa được xác minh.",
+    noSpecies: "Chưa chọn loài",
+    defaultName: "Cây",
+    advice: {
+      moisture: {
+        low: { title: "Hãy tưới cây", detail: "Đất khô hơn mức loài này ưa thích." },
+        high: { title: "Để đất khô bớt", detail: "Tạm ngừng tưới và kiểm tra thoát nước." }
+      },
+      temperature: {
+        low: { title: "Chuyển đến nơi ấm hơn", detail: "Tránh gió lùa và cửa sổ lạnh." },
+        high: { title: "Tránh xa nguồn nhiệt", detail: "Tránh lò sưởi và nắng gắt buổi trưa." }
+      },
+      illuminance: {
+        low: { title: "Cho thêm ánh sáng", detail: "Đặt gần cửa sổ hơn hoặc dùng đèn trồng cây." },
+        high: { title: "Che nắng trực tiếp", detail: "Dời xa cửa sổ hoặc dùng rèm." }
+      },
+      conductivity: {
+        low: { title: "Bón phân nhẹ", detail: "Hàm lượng dinh dưỡng trong đất thấp." },
+        high: { title: "Xả đất bằng nước", detail: "Ngừng bón phân cho đến khi mức giảm xuống." }
+      }
+    },
+    editor: {
+      name: "Tên cây",
+      species: "Loài",
+      image: "Ảnh (chọn hoặc tải ảnh lên)",
+      moisture: "Cảm biến độ ẩm đất",
+      temperature: "Cảm biến nhiệt độ",
+      illuminance: "Cảm biến ánh sáng",
+      conductivity: "Cảm biến dinh dưỡng (độ dẫn điện)",
+      battery: "Pin cảm biến"
+    }
+  };
+
+  // src/locales/zh-hans.ts
+  var zhHans = {
+    rtl: false,
+    labels: {
+      moisture: "土壤湿度",
+      temperature: "温度",
+      illuminance: "光照",
+      conductivity: "养分（EC）",
+      battery: "电池"
+    },
+    status: { ok: "正常", low: "偏低", high: "偏高", noReading: "无读数", noData: "无数据" },
+    showHistory: "查看历史",
+    ideal: "适宜",
+    atLeast: "至少",
+    upTo: "最高",
+    noSpeciesData: "无品种数据",
+    pickSpecies: "请在卡片编辑器中选择植物品种以进行比较。",
+    noReadings: "暂无可比较的读数。",
+    allGood: "一切正常。环境适合这个品种。",
+    partial: "已检查 {checked}/{total} 项，一切正常。其余项目没有品种数据或读数。",
+    issues: { other: "有 {n} 项需要注意。" },
+    sensorBattery: "传感器电池",
+    source: "来源",
+    exampleValues: "品种范围为示例值，未经验证。",
+    noSpecies: "未选择品种",
+    defaultName: "植物",
+    advice: {
+      moisture: {
+        low: { title: "给植物浇水", detail: "土壤比该品种喜欢的更干。" },
+        high: { title: "让土壤变干", detail: "暂停浇水并检查排水。" }
+      },
+      temperature: {
+        low: { title: "移到更暖和的地方", detail: "远离穿堂风和冷窗。" },
+        high: { title: "远离热源", detail: "避开暖气片和正午直射阳光。" }
+      },
+      illuminance: {
+        low: { title: "增加光照", detail: "移近窗边或加装植物补光灯。" },
+        high: { title: "避免阳光直射", detail: "远离窗户或拉上窗帘。" }
+      },
+      conductivity: {
+        low: { title: "少量施肥", detail: "土壤养分水平偏低。" },
+        high: { title: "用清水冲洗土壤", detail: "暂停施肥，直到水平下降。" }
+      }
+    },
+    editor: {
+      name: "植物名称",
+      species: "品种",
+      image: "照片（选择或上传图片）",
+      moisture: "土壤湿度传感器",
+      temperature: "温度传感器",
+      illuminance: "光照传感器",
+      conductivity: "养分（电导率）传感器",
+      battery: "传感器电池"
+    }
+  };
+
+  // src/locales/zh-hant.ts
+  var zhHant = {
+    rtl: false,
+    labels: {
+      moisture: "土壤濕度",
+      temperature: "溫度",
+      illuminance: "光照",
+      conductivity: "養分（EC）",
+      battery: "電池"
+    },
+    status: { ok: "正常", low: "偏低", high: "偏高", noReading: "無讀數", noData: "無資料" },
+    showHistory: "檢視歷史",
+    ideal: "適宜",
+    atLeast: "至少",
+    upTo: "最高",
+    noSpeciesData: "無品種資料",
+    pickSpecies: "請在卡片編輯器中選擇植物品種以進行比較。",
+    noReadings: "尚無可比較的讀數。",
+    allGood: "一切正常。環境適合這個品種。",
+    partial: "已檢查 {checked}/{total} 項，一切正常。其餘項目沒有品種資料或讀數。",
+    issues: { other: "有 {n} 項需要注意。" },
+    sensorBattery: "感測器電池",
+    source: "來源",
+    exampleValues: "品種範圍為範例值，未經驗證。",
+    noSpecies: "未選擇品種",
+    defaultName: "植物",
+    advice: {
+      moisture: {
+        low: { title: "幫植物澆水", detail: "土壤比該品種喜歡的更乾。" },
+        high: { title: "讓土壤變乾", detail: "暫停澆水並檢查排水。" }
+      },
+      temperature: {
+        low: { title: "移到更溫暖的地方", detail: "遠離穿堂風與冷窗。" },
+        high: { title: "遠離熱源", detail: "避開暖氣與正午直射陽光。" }
+      },
+      illuminance: {
+        low: { title: "增加光照", detail: "移近窗邊或加裝植物補光燈。" },
+        high: { title: "避免陽光直射", detail: "遠離窗戶或拉上窗簾。" }
+      },
+      conductivity: {
+        low: { title: "少量施肥", detail: "土壤養分偏低。" },
+        high: { title: "用清水沖洗土壤", detail: "暫停施肥，直到數值下降。" }
+      }
+    },
+    editor: {
+      name: "植物名稱",
+      species: "品種",
+      image: "照片（選擇或上傳圖片）",
+      moisture: "土壤濕度感測器",
+      temperature: "溫度感測器",
+      illuminance: "光照感測器",
+      conductivity: "養分（導電度）感測器",
+      battery: "感測器電池"
+    }
+  };
+
+  // src/i18n.ts
+  var STRINGS = {
+    en,
+    "zh-Hans": zhHans,
+    "zh-Hant": zhHant,
+    hi,
+    es,
+    fr,
+    ar,
+    bn,
+    pt,
+    ru,
+    ja,
+    de,
+    pl,
+    it,
+    ko,
+    tr,
+    id,
+    nl,
+    uk,
+    vi
+  };
+  function resolveLanguage(tag) {
+    const lower = (tag ?? "en").toLowerCase().replace("_", "-");
+    if (lower === "zh" || lower.startsWith("zh-")) {
+      return /(^|-)(hant|tw|hk|mo)(-|$)/.test(lower) ? "zh-Hant" : "zh-Hans";
+    }
+    const base = lower.split("-")[0] ?? "en";
+    return Object.hasOwn(STRINGS, base) ? base : "en";
+  }
+  function numerals(language, value) {
+    return new Intl.NumberFormat(language).format(value);
+  }
+  function formatIssues(language, count) {
+    const forms = STRINGS[language].issues;
+    const category = new Intl.PluralRules(language).select(count);
+    return (forms[category] ?? forms.other).replace("{n}", numerals(language, count));
+  }
+  function formatPartial(language, checked, total) {
+    return STRINGS[language].partial.replace("{checked}", numerals(language, checked)).replace("{total}", numerals(language, total));
+  }
+
   // src/ha-plant-care-card.ts
   var CARD_TAG = "ha-plant-care-card";
   var EDITOR_TAG = "ha-plant-care-card-editor";
-  var CARD_VERSION = "0.5.1";
+  var CARD_VERSION = "0.6.0";
   var SPECIES = Object.fromEntries(
     Object.entries(species_default).filter(([key]) => !key.startsWith("_"))
   );
   var PARAMS = ["moisture", "temperature", "illuminance", "conductivity"];
   var SENSOR_KEYS = [...PARAMS, "battery"];
-  var LABELS = {
-    moisture: "Soil moisture",
-    temperature: "Temperature",
-    illuminance: "Light",
-    conductivity: "Nutrients (EC)",
-    battery: "Battery"
-  };
   var UNAVAILABLE_STATES = ["unavailable", "unknown", "none", ""];
   var STATUS_OK = "ok";
   var STATUS_LOW = "low";
@@ -132,27 +1310,11 @@
     feed: `${SVG_ACTION_OPEN}${LEAF_PATH}</svg>`,
     flush: `${SVG_ACTION_OPEN}${DROP_PATH}<path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>`
   };
-  var ADVICE = {
-    moisture: {
-      low: { icon: "waterAdd", title: "Water the plant", detail: "The soil is drier than this species likes." },
-      high: { icon: "waterStop", title: "Let the soil dry out", detail: "Hold off watering and check drainage." }
-    },
-    temperature: {
-      low: { icon: "warm", title: "Move it somewhere warmer", detail: "Keep it away from drafts and cold windows." },
-      high: { icon: "cool", title: "Move it away from heat", detail: "Avoid radiators and direct midday sun." }
-    },
-    illuminance: {
-      low: { icon: "sunAdd", title: "Give it more light", detail: "Move it closer to a window or add a grow light." },
-      high: {
-        icon: "shade",
-        title: "Shade it from direct sun",
-        detail: "Move it back from the window or use a curtain."
-      }
-    },
-    conductivity: {
-      low: { icon: "feed", title: "Fertilize lightly", detail: "Nutrient level in the soil is low." },
-      high: { icon: "flush", title: "Flush the soil with water", detail: "Pause fertilizer until the level drops." }
-    }
+  var ADVICE_ICONS = {
+    moisture: { low: "waterAdd", high: "waterStop" },
+    temperature: { low: "warm", high: "cool" },
+    illuminance: { low: "sunAdd", high: "shade" },
+    conductivity: { low: "feed", high: "flush" }
   };
   function escapeHtml(text) {
     return String(text ?? "").replace(
@@ -166,8 +1328,11 @@
       })[char] ?? char
     );
   }
+  function isUnavailable(rawState) {
+    return UNAVAILABLE_STATES.includes(String(rawState).toLowerCase());
+  }
   function evaluate(rawState, range) {
-    if (UNAVAILABLE_STATES.includes(String(rawState).toLowerCase()) || !range) {
+    if (isUnavailable(rawState) || !range) {
       return STATUS_UNKNOWN;
     }
     const value = Number.parseFloat(rawState);
@@ -182,41 +1347,149 @@
     }
     return STATUS_OK;
   }
-  function formatRange(range) {
-    const unit = escapeHtml(range.unit ?? "");
+  function formatNumber(value, language, fractionDigits = 0) {
+    return new Intl.NumberFormat(language, {
+      minimumFractionDigits: fractionDigits,
+      maximumFractionDigits: fractionDigits
+    }).format(value);
+  }
+  function formatReading(rawState, language) {
+    const value = Number(rawState);
+    if (rawState.trim() === "" || !Number.isFinite(value)) {
+      return rawState;
+    }
+    const decimals = rawState.split(".")[1]?.length ?? 0;
+    return formatNumber(value, language, Math.min(decimals, 3));
+  }
+  function formatRange(range, t, language) {
+    const unit = range.unit ?? "";
     const hasMin = typeof range.min === "number";
     const hasMax = typeof range.max === "number";
+    const min = hasMin ? formatNumber(range.min, language) : "";
+    const max = hasMax ? formatNumber(range.max, language) : "";
     if (hasMin && hasMax) {
-      return `${range.min}–${range.max} ${unit}`;
+      return `${min}–${max} ${unit}`;
     }
-    return hasMin ? `at least ${range.min} ${unit}` : `up to ${range.max} ${unit}`;
+    return hasMin ? `${t.atLeast} ${min} ${unit}` : `${t.upTo} ${max} ${unit}`;
   }
   function isBounded(range) {
     return range !== void 0 && typeof range.min === "number" && typeof range.max === "number" && range.max !== range.min;
   }
-  function markerPercent(rawState, range) {
+  function markerPercent(rawState, range, logScale = false) {
     const value = Number.parseFloat(rawState);
     if (Number.isNaN(value) || !isBounded(range)) {
       return 50;
     }
-    const relative = (value - range.min) / (range.max - range.min);
+    let relative;
+    if (logScale && range.min > 0) {
+      relative = value > 0 ? (Math.log10(value) - Math.log10(range.min)) / (Math.log10(range.max) - Math.log10(range.min)) : -1e9;
+    } else {
+      relative = (value - range.min) / (range.max - range.min);
+    }
     return Math.max(0, Math.min(100, BAR_ZONE_START_PERCENT + relative * BAR_ZONE_WIDTH_PERCENT));
   }
   function speciesOptions() {
     return Object.entries(SPECIES).map(([key, value]) => ({ value: key, label: value.name }));
   }
+  function statusLabel(row, t) {
+    if (row.status !== STATUS_UNKNOWN) {
+      return t.status[row.status];
+    }
+    return isUnavailable(row.value) || Number.isNaN(Number.parseFloat(row.value)) ? t.status.noReading : t.status.noData;
+  }
+  var STYLE = `
+  :host { display:block; }
+  .card {
+    --bg: var(--ha-card-background, var(--card-background-color, #fff));
+    --fg: var(--primary-text-color, #212121);
+    --muted: var(--secondary-text-color, #5f5f5f);
+    --ok: #2e7d32;
+    --alert: #e65100;
+    --ok-text: #1b5e20;
+    --alert-text: #8d3b0f;
+    --ok-bg: #e3f3e5;
+    --alert-bg: #fdecc8;
+    --info-bg: #eceff1;
+    --zone: #a5d6a7;
+    --hover: rgba(127,127,127,.12);
+    --press: rgba(127,127,127,.22);
+  }
+  /* Where color-mix exists, tints and text colors are derived from the theme's own colors,
+     so contrast holds in light and dark themes alike. */
+  @supports (color: color-mix(in srgb, red, blue)) {
+    .card {
+      --ok-text: color-mix(in srgb, var(--ok) 55%, var(--fg));
+      --alert-text: color-mix(in srgb, var(--alert) 55%, var(--fg));
+      --ok-bg: color-mix(in srgb, var(--ok) 14%, var(--bg));
+      --alert-bg: color-mix(in srgb, var(--alert) 14%, var(--bg));
+      --info-bg: color-mix(in srgb, var(--fg) 8%, var(--bg));
+      --zone: color-mix(in srgb, var(--ok) 75%, var(--bg));
+      --hover: color-mix(in srgb, var(--fg) 7%, transparent);
+      --press: color-mix(in srgb, var(--fg) 14%, transparent);
+    }
+  }
+  .card { min-width:0; background: var(--bg); border-radius: var(--ha-card-border-radius, 14px);
+    box-shadow: var(--ha-card-box-shadow, 0 1px 4px rgba(0,0,0,.18)); overflow:hidden;
+    font-family: var(--paper-font-body1_-_font-family, Roboto, system-ui, sans-serif); color: var(--fg); }
+  .top { display:flex; gap:14px; padding:16px; align-items:center; }
+  .top > div { min-width:0; }
+  .top img, .ph { flex:none; width:72px; height:72px; border-radius:12px; object-fit:cover; background: var(--ok-bg);
+    display:flex; align-items:center; justify-content:center; font-size:36px; }
+  .titleline { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }
+  .name { font-size:18px; font-weight:600; overflow-wrap:anywhere; }
+  .area { display:inline-flex; align-items:center; gap:4px; font-size:12px; padding:2px 8px; border-radius:10px;
+    background: var(--secondary-background-color, #eee); color: var(--muted); }
+  .area svg { width:14px; height:14px; }
+  .species { color: var(--muted); font-size:13px; overflow-wrap:anywhere; }
+  .summary { display:flex; align-items:center; gap:8px; margin:0 16px 8px; padding:8px 12px; border-radius:8px; font-size:13px; color: var(--fg); }
+  .summary svg { flex:none; }
+  .summary.ok { background: var(--ok-bg); color: var(--ok-text); }
+  .summary.warn { background: var(--alert-bg); color: var(--alert-text); }
+  .summary.info { background: var(--info-bg); }
+  .row { padding:2px 16px 10px; }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:8px; min-height:40px; margin:0 -8px; padding:0 8px;
+    font-size:14px; cursor:pointer; border-radius:8px; }
+  @media (hover: hover) { .head:hover { background: var(--hover); } }
+  .head:active { background: var(--press); }
+  .head:focus-visible { outline:2px solid var(--primary-color, #03a9f4); outline-offset:-2px; }
+  .val { display:inline-flex; align-items:center; gap:8px; flex:none; }
+  .hist { display:inline-flex; color: var(--muted); }
+  .lbl { display:inline-flex; align-items:center; gap:8px; min-width:0; }
+  .ico { display:inline-flex; flex:none; color: var(--ok); }
+  .row.low .ico, .row.high .ico { color: var(--alert); }
+  .row.unknown .ico { color: var(--muted); }
+  .bar { position:relative; height:8px; border-radius:4px; background: var(--divider-color, #e0e0e0); margin:4px 0 4px; }
+  .zone { position:absolute; inset-inline-start:${BAR_ZONE_START_PERCENT}%; width:${BAR_ZONE_WIDTH_PERCENT}%; top:0; bottom:0; background: var(--zone); border-radius:4px; }
+  .tick { position:absolute; top:50%; width:5px; height:20px; transform:translate(-50%, -50%); border-radius:2px; background: var(--ok-text);
+    box-shadow:0 0 0 2px var(--bg); }
+  .card[dir=rtl] .tick { transform:translate(50%, -50%); }
+  .row.low .tick, .row.high .tick { background: var(--alert); }
+  .row.unknown .tick { background: var(--muted); }
+  .meta { display:flex; justify-content:space-between; gap:8px; font-size:12px; color: var(--muted); }
+  .tag { display:inline-flex; align-items:center; gap:4px; text-transform:uppercase; letter-spacing:.04em; }
+  .tag svg { width:14px; height:14px; }
+  .row.low .tag, .row.high .tag { color: var(--alert-text); font-weight:600; }
+  .advice { display:flex; align-items:center; gap:12px; margin-top:8px; padding:10px 12px; border-radius:10px; background: var(--alert-bg); color: var(--fg); }
+  .aico { display:inline-flex; flex:none; width:40px; height:40px; align-items:center; justify-content:center; border-radius:50%; background: var(--alert); color:#fff; }
+  .atitle { font-size:15px; font-weight:700; }
+  .adetail { font-size:13px; margin-top:1px; color: var(--muted); }
+  .foot { padding:8px 16px 4px; font-size:12px; color: var(--muted); }
+  .notice { padding:0 16px 12px; font-size:12px; color: var(--muted); }
+`;
   var PlantCareCard = class extends HTMLElement {
     // Both are always set before _render() does anything: it returns early until setConfig and hass have run.
     _config;
     _hass;
     _imageCache;
     _imageResolving = false;
+    _failedImage = "";
+    _renderKey = "";
     static getConfigElement() {
       return document.createElement(EDITOR_TAG);
     }
     static getStubConfig(hass) {
       const find = (deviceClass) => Object.keys(hass.states).find(
-        (id) => id.startsWith("sensor.") && hass.states[id]?.attributes.device_class === deviceClass
+        (id2) => id2.startsWith("sensor.") && hass.states[id2]?.attributes.device_class === deviceClass
       );
       return {
         name: "My plant",
@@ -323,114 +1596,106 @@
         unit: state?.attributes?.unit_of_measurement ?? ""
       };
     }
+    _summary(language, species, rows) {
+      const t = STRINGS[language];
+      const problems = rows.filter((row) => row.status === STATUS_LOW || row.status === STATUS_HIGH);
+      if (!species) {
+        return `<div class="summary info">${ICONS.unknown}${t.pickSpecies}</div>`;
+      }
+      if (problems.length > 0) {
+        return `<div class="summary warn">${ICONS.warn}${formatIssues(language, problems.length)}</div>`;
+      }
+      const checked = rows.filter((row) => row.status !== STATUS_UNKNOWN).length;
+      if (checked === 0) {
+        return `<div class="summary info">${ICONS.unknown}${t.noReadings}</div>`;
+      }
+      if (checked < rows.length) {
+        return `<div class="summary info">${ICONS.ok}${formatPartial(language, checked, rows.length)}</div>`;
+      }
+      return `<div class="summary ok">${ICONS.ok}${t.allGood}</div>`;
+    }
+    _row(row, t, language) {
+      const entityId = this._config[row.param];
+      const label = t.labels[row.param];
+      const advice = row.status === STATUS_LOW || row.status === STATUS_HIGH ? t.advice[row.param][row.status] : null;
+      const adviceHtml = advice ? `<div class="advice"><span class="aico">${ACTION_ICONS[ADVICE_ICONS[row.param][row.status]]}</span><div><div class="atitle">${advice.title}</div><div class="adetail">${advice.detail}</div></div></div>` : "";
+      const reading = row.status === STATUS_UNKNOWN && isUnavailable(row.value) ? "–" : `${formatReading(row.value, language)} ${row.unit}`.trim();
+      const status = statusLabel(row, t);
+      const name = `${label}: ${reading}, ${status}, ${t.showHistory}`;
+      const bar = isBounded(row.range) ? `<div class="bar" aria-hidden="true"><div class="zone"></div><div class="tick" style="inset-inline-start:${markerPercent(row.value, row.range, row.param === "illuminance")}%"></div></div>` : "";
+      const ideal = row.range ? `${t.ideal} <bdi dir="ltr">${escapeHtml(formatRange(row.range, t, language))}</bdi>` : t.noSpeciesData;
+      return `
+        <div class="row ${row.status}">
+          <div class="head" role="button" tabindex="0" data-entity="${escapeHtml(entityId)}" aria-label="${escapeHtml(name)}"><span class="lbl"><span class="ico">${ICONS[row.param]}</span>${label}</span><span class="val"><b><bdi dir="ltr">${escapeHtml(reading)}</bdi></b><span class="hist">${ICONS.history}</span></span></div>
+          ${bar}
+          <div class="meta"><span>${ideal}</span><span class="tag">${ICONS[row.status]}${status}</span></div>
+          ${adviceHtml}
+        </div>`;
+    }
     _render() {
       if (!this._config || !this._hass) {
         return;
       }
-      const root = this._ensureShadow();
       const config = this._config;
+      const language = resolveLanguage(this._hass.language);
+      const t = STRINGS[language];
       const species = config.species ? SPECIES[config.species] : void 0;
       const rows = PARAMS.filter((param) => config[param]).map((param) => {
         const { value, unit } = this._readSensor(param);
         const range = species?.[param];
         return { param, value, unit, range, status: evaluate(value, range) };
       });
-      const problems = rows.filter((row) => row.status === STATUS_LOW || row.status === STATUS_HIGH);
       const battery = config.battery ? this._readSensor("battery") : null;
-      let summary;
-      if (!species) {
-        summary = `<div class="summary info">${ICONS.unknown}Pick a species in the card editor to compare.</div>`;
-      } else if (problems.length === 0) {
-        const checkedCount = rows.filter((row) => row.status !== STATUS_UNKNOWN).length;
-        if (checkedCount === 0) {
-          summary = `<div class="summary info">${ICONS.unknown}No readings to compare yet.</div>`;
-        } else if (checkedCount < rows.length) {
-          summary = `<div class="summary info">${ICONS.ok}${checkedCount} of ${rows.length} checked, all fine. The rest has no species data or no reading.</div>`;
-        } else {
-          summary = `<div class="summary ok">${ICONS.ok}All good. Conditions fit this species.</div>`;
-        }
-      } else {
-        summary = `<div class="summary warn">${ICONS.warn}${problems.length === 1 ? "1 thing needs attention." : `${problems.length} things need attention.`}</div>`;
+      const areaName = this._areaName();
+      const resolvedImage = this._imageSource();
+      const imageSource = resolvedImage && resolvedImage !== this._failedImage ? resolvedImage : "";
+      const renderKey = JSON.stringify([
+        config,
+        rows.map((row) => [row.value, row.unit]),
+        battery,
+        areaName,
+        language,
+        imageSource
+      ]);
+      if (renderKey === this._renderKey) {
+        return;
       }
-      const rowsHtml = rows.map((row) => {
-        const action = row.status === STATUS_LOW || row.status === STATUS_HIGH ? ADVICE[row.param][row.status] : null;
-        const advice = action ? `<div class="advice"><span class="aico">${ACTION_ICONS[action.icon]}</span><div><div class="atitle">${action.title}</div><div class="adetail">${action.detail}</div></div></div>` : "";
-        const rangeText = row.range ? formatRange(row.range) : "no species data";
-        const shown = row.status === STATUS_UNKNOWN && UNAVAILABLE_STATES.includes(String(row.value).toLowerCase()) ? "–" : `${escapeHtml(row.value)} ${escapeHtml(row.unit)}`;
-        return `
-        <div class="row ${row.status}">
-          <div class="head" role="button" tabindex="0" data-entity="${escapeHtml(config[row.param])}" aria-label="${LABELS[row.param]}, show history"><span class="lbl"><span class="ico">${ICONS[row.param]}</span>${LABELS[row.param]}</span><span class="val"><b>${shown}</b><span class="hist">${ICONS.history}</span></span></div>
-          ${isBounded(row.range) ? `<div class="bar"><div class="zone"></div><div class="tick" style="left:${markerPercent(row.value, row.range)}%"></div></div>` : ""}
-          <div class="meta"><span>ideal ${rangeText}</span><span class="tag">${ICONS[row.status]}${row.status}</span></div>
-          ${advice}
-        </div>`;
-      }).join("");
-      const imageSource = this._imageSource();
-      const photo = imageSource ? `<img src="${escapeHtml(imageSource)}" alt="${escapeHtml(config.name ?? "Plant")}">` : `<div class="ph" aria-hidden="true">🌱</div>`;
-      const batteryHtml = battery && !UNAVAILABLE_STATES.includes(battery.value.toLowerCase()) ? `<span class="lbl"><span class="ico">${ICONS.battery}</span>Sensor battery ${escapeHtml(battery.value)} ${escapeHtml(battery.unit)}</span>` : "";
+      this._renderKey = renderKey;
+      const root = this._ensureShadow();
+      const focusedEntity = root.activeElement?.dataset?.entity;
+      const name = config.name ?? t.defaultName;
+      const photo = imageSource ? `<img src="${escapeHtml(imageSource)}" alt="${escapeHtml(name)}">` : `<div class="ph" aria-hidden="true">🌱</div>`;
+      const batteryHtml = battery && !isUnavailable(battery.value) ? `<span class="lbl"><span class="ico">${ICONS.battery}</span><span>${t.sensorBattery} <bdi dir="ltr">${escapeHtml(formatReading(battery.value, language))} ${escapeHtml(battery.unit)}</bdi></span></span>` : "";
       let notice = "";
       if (species?.placeholder) {
-        notice = "Species ranges are example values, not verified.";
+        notice = t.exampleValues;
       } else if (species?.source) {
-        notice = `Source: ${escapeHtml(species.source)}`;
+        notice = `${t.source}: ${escapeHtml(species.source)}`;
       }
-      const areaName = this._areaName();
       const areaHtml = areaName ? `<span class="area">${ICONS.pin}${escapeHtml(areaName)}</span>` : "";
       const noticeHtml = notice ? `<div class="notice">${notice}</div>` : "";
       root.innerHTML = `
-      <style>
-        :host { display:block; }
-        .card { background: var(--ha-card-background, var(--card-background-color, #fff)); border-radius: var(--ha-card-border-radius, 14px);
-          box-shadow: var(--ha-card-box-shadow, 0 1px 4px rgba(0,0,0,.18)); overflow:hidden;
-          font-family: var(--paper-font-body1_-_font-family, Roboto, system-ui, sans-serif); color: var(--primary-text-color, #212121); }
-        .top { display:flex; gap:14px; padding:16px; align-items:center; }
-        .top img, .ph { width:72px; height:72px; border-radius:12px; object-fit:cover; background:#e6efe6;
-          display:flex; align-items:center; justify-content:center; font-size:36px; }
-        .titleline { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }
-        .name { font-size:18px; font-weight:600; }
-        .area { display:inline-flex; align-items:center; gap:4px; font-size:12px; padding:2px 8px; border-radius:10px;
-          background: var(--secondary-background-color, #eee); color: var(--secondary-text-color, #555); }
-        .area svg { width:14px; height:14px; }
-        .species { color: var(--secondary-text-color, #666); font-size:13px; }
-        .summary { display:flex; align-items:center; gap:8px; margin:0 16px 8px; padding:8px 12px; border-radius:8px; font-size:13px; }
-        .summary.ok { background:#e3f3e5; color:#1b5e20; }
-        .summary.warn { background:#fdecc8; color:#7a4a00; }
-        .summary.info { background:#e8eaf0; color:#37474f; }
-        .row { padding:8px 16px 10px; }
-        .head { display:flex; justify-content:space-between; align-items:center; font-size:14px; cursor:pointer; border-radius:6px; }
-        .head:focus-visible { outline:2px solid var(--primary-color, #03a9f4); outline-offset:2px; }
-        .val { display:inline-flex; align-items:center; gap:8px; }
-        .hist { display:inline-flex; color: var(--secondary-text-color, #666); }
-        .lbl { display:inline-flex; align-items:center; gap:8px; }
-        .ico { display:inline-flex; color:#2e7d32; }
-        .row.low .ico, .row.high .ico { color:#e65100; }
-        .row.unknown .ico { color:#9e9e9e; }
-        .bar { position:relative; height:8px; border-radius:4px; background: var(--divider-color, #e0e0e0); margin:8px 0 4px; }
-        .zone { position:absolute; left:${BAR_ZONE_START_PERCENT}%; width:${BAR_ZONE_WIDTH_PERCENT}%; top:0; bottom:0; background:#a5d6a7; border-radius:4px; }
-        .tick { position:absolute; top:50%; width:5px; height:20px; transform:translate(-50%, -50%); border-radius:2px; background:#2e7d32;
-          box-shadow:0 0 0 2px var(--ha-card-background, var(--card-background-color, #fff)); }
-        .row.low .tick, .row.high .tick { background:#e65100; }
-        .row.unknown .tick { background:#9e9e9e; }
-        .head + .meta { margin-top:4px; }
-        .meta { display:flex; justify-content:space-between; font-size:12px; color: var(--secondary-text-color, #666); }
-        .tag { display:inline-flex; align-items:center; gap:4px; text-transform:uppercase; letter-spacing:.04em; }
-        .tag svg { width:14px; height:14px; }
-        .row.low .tag, .row.high .tag { color:#e65100; font-weight:600; }
-        .advice { display:flex; align-items:center; gap:12px; margin-top:8px; padding:10px 12px; border-radius:10px; background:#fff3e0; color:#5d3200; }
-        .aico { display:inline-flex; flex:none; width:40px; height:40px; align-items:center; justify-content:center; border-radius:50%; background:#e65100; color:#fff; }
-        .atitle { font-size:15px; font-weight:700; }
-        .adetail { font-size:12.5px; opacity:.85; margin-top:1px; }
-        .foot { padding:8px 16px 4px; font-size:12px; color: var(--secondary-text-color, #666); }
-        .notice { padding:0 16px 12px; font-size:11px; color: var(--secondary-text-color, #888); }
-      </style>
-      <div class="card">
-        <div class="top">${photo}<div><div class="titleline"><span class="name">${escapeHtml(config.name ?? "Plant")}</span>${areaHtml}</div>
-          <div class="species">${species ? escapeHtml(species.name) : "No species selected"}</div></div></div>
-        ${summary}
-        ${rowsHtml}
+      <style>${STYLE}</style>
+      <div class="card" dir="${t.rtl ? "rtl" : "ltr"}" role="group" aria-label="${escapeHtml(name)}">
+        <div class="top">${photo}<div><div class="titleline"><span class="name">${escapeHtml(name)}</span>${areaHtml}</div>
+          <div class="species">${species ? escapeHtml(species.name) : t.noSpecies}</div></div></div>
+        ${this._summary(language, species, rows)}
+        ${rows.map((row) => this._row(row, t, language)).join("")}
         <div class="foot">${batteryHtml}</div>
         ${noticeHtml}
       </div>`;
+      root.querySelector("img")?.addEventListener("error", () => {
+        this._failedImage = imageSource;
+        this._render();
+      });
+      if (focusedEntity) {
+        for (const head of root.querySelectorAll(".head")) {
+          if (head.dataset.entity === focusedEntity) {
+            head.focus();
+            break;
+          }
+        }
+      }
     }
   };
   var PlantCareCardEditor = class extends HTMLElement {
@@ -467,16 +1732,10 @@
       if (!this._form) {
         const form = document.createElement("ha-form");
         this._form = form;
-        form.computeLabel = (schema) => ({
-          name: "Plant name",
-          species: "Species",
-          image: "Photo (choose or upload an image)",
-          moisture: "Soil moisture sensor",
-          temperature: "Temperature sensor",
-          illuminance: "Light sensor",
-          conductivity: "Nutrients (conductivity) sensor",
-          battery: "Sensor battery"
-        })[schema.name] ?? schema.name;
+        form.computeLabel = (schema) => {
+          const labels = STRINGS[resolveLanguage(this._hass?.language)].editor;
+          return labels[schema.name] ?? schema.name;
+        };
         form.addEventListener("value-changed", (event) => {
           this.dispatchEvent(
             new CustomEvent("config-changed", {

@@ -1,12 +1,40 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 - 2026-12-13
 
-- The card is now written in TypeScript (strict, `noUncheckedIndexedAccess`) and bundled with esbuild. The rendered HTML is identical to 0.5.1 across 100 test scenarios.
-- The species table is imported from `data/species.json` at build time instead of being injected through a `window` global.
-- Quality tooling: Biome lint and format, card render tests (pluralization, escaping, area badge, no network), version consistency check.
-- CI: SHA-pinned actions, least-privilege permissions, CodeQL, dependency review, Dependabot with a 7-day cooldown, tests on Node 22 and 24.
-- The bundle in `dist/` is reformatted by Biome (no behavior change).
+**UX and accessibility**
+
+- Keyboard focus is no longer lost: Home Assistant updates every card on every state change in the
+  house, and the card used to rebuild itself each time. It now renders only when something it shows
+  changed, and gives focus back if it does re-render.
+- Reading rows are 40 px tall (were 18 px) and have hover and pressed states.
+- A row's accessible name now includes its value and status, not only its label.
+- Contrast: every text now clears WCAG AA in light and dark (lowest measured 5.3:1; the LOW/HIGH tag
+  was 3.8:1 and the source note 3.5:1).
+- Colors are derived from the theme with `color-mix`, so the summary, advice and placeholder no
+  longer glare on dark dashboards.
+- Long plant names without spaces no longer overflow the card.
+- A photo that fails to load falls back to the placeholder.
+- Light is placed on a log scale on the bar: 33 lx and 480 lx against 500-12,000 lx used to sit
+  almost on the same pixel.
+- A missing reading ("no reading") and a missing species range ("no data") are told apart.
+- Thousands separators and decimal marks follow your language.
+
+**Languages:** 20 (English, Chinese Simplified and Traditional, Hindi, Spanish, French, Arabic,
+Bengali, Portuguese, Russian, Japanese, German, Polish, Italian, Korean, Turkish, Indonesian, Dutch,
+Ukrainian, Vietnamese), plural forms by CLDR rules, right-to-left layout for Arabic.
+Translations are AI-written and not yet reviewed by native speakers.
+
+**Under the hood**
+
+- Written in TypeScript (strict, `noUncheckedIndexedAccess`) and bundled with esbuild. The rendered
+  HTML of the English card is unchanged except for the points above.
+- The species table is imported from `data/species.json` at build time.
+- Biome lint and format, 194 tests (render, interaction, accessibility, every locale), coverage floor,
+  version consistency check.
+- CI: SHA-pinned actions, least-privilege permissions, CodeQL, dependency review, zizmor, OpenSSF
+  Scorecard, Dependabot (daily), build provenance for the release asset.
+- The bundle grew from 21 KB to 81 KB (24 KB gzipped), almost all of it translations.
 
 ## 0.5.1
 

@@ -22,8 +22,41 @@ export class FakeElement {
   }
   attachShadow() {
     const listeners = {};
-    this.shadowRoot = { innerHTML: "", listeners, addEventListener: (type, fn) => (listeners[type] = fn) };
-    return this.shadowRoot;
+    let html = "";
+    const root = {
+      listeners,
+      writes: 0,
+      heads: [],
+      activeElement: null,
+      imgStub: null,
+      get innerHTML() {
+        return html;
+      },
+      set innerHTML(value) {
+        html = value;
+        root.writes += 1;
+        root.imgStub = null;
+      },
+      addEventListener: (type, fn) => {
+        listeners[type] = fn;
+      },
+      // Just enough of the query API for the card's own lookups.
+      querySelector: (selector) => {
+        if (selector === "img" && html.includes("<img ")) {
+          root.imgStub ??= {
+            listeners: {},
+            addEventListener(type, fn) {
+              this.listeners[type] = fn;
+            },
+          };
+          return root.imgStub;
+        }
+        return null;
+      },
+      querySelectorAll: (selector) => (selector === ".head" ? root.heads : []),
+    };
+    this.shadowRoot = root;
+    return root;
   }
   addEventListener(type, fn) {
     this.listeners[type] = fn;
