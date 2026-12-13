@@ -22,6 +22,7 @@
 <h1>Plant Care Card</h1>
 <p class="note">Mock data. Species ranges come from Open Plantbook.
   Try <code>?theme=dark</code>, <code>?view=species</code> or <code>?lang=pl</code>.</p>
+<p class="note">Run <code>npm run build</code> first: this page loads <code>dist/</code>.</p>
 <p id="picker"><label>Species <select id="species"></select></label></p>
 <div class="grid" id="grid"></div>
 <script>
@@ -70,10 +71,9 @@ function configure(card, name, speciesKey, readingKey) {
 }
 
 fetch("data/species.json").then((r) => r.json()).then((all) => {
-  window.__PLANT_CARE_SPECIES__ = all;
   const species = Object.fromEntries(Object.entries(all).filter(([k]) => !k.startsWith("_")));
   const script = document.createElement("script");
-  script.src = `src/ha-plant-care-card.js?t=${Date.now()}`;
+  script.src = `dist/ha-plant-care-card.js?t=${Date.now()}`;
   document.head.append(script);
   return new Promise((resolve) => { script.onload = () => resolve(species); });
 }).then((species) => {

@@ -64,8 +64,12 @@ test("the bundle registers both elements and the card picker entry", () => {
 });
 
 test("the species table is bundled, so the card makes no network request", () => {
-  const { window } = loadCard();
-  assert.ok(Object.keys(window.__PLANT_CARE_SPECIES__).includes("pothos"));
+  const species = JSON.parse(readFileSync(new URL("../data/species.json", import.meta.url), "utf8"));
+  for (const [key, entry] of Object.entries(species)) {
+    if (!key.startsWith("_")) {
+      assert.ok(BUNDLE.includes(entry.name), `bundle must contain ${key}`);
+    }
+  }
   assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(BUNDLE), "bundle must not fetch anything");
 });
 
