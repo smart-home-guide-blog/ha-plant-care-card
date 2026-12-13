@@ -2,6 +2,11 @@
 
 ### Your plant sensor shows numbers. This card tells you what to *do*. 💧☀️🌱
 
+[![Validate](https://github.com/smart-home-guide-blog/ha-plant-care-card/actions/workflows/validate.yml/badge.svg)](https://github.com/smart-home-guide-blog/ha-plant-care-card/actions/workflows/validate.yml)
+[![CodeQL](https://github.com/smart-home-guide-blog/ha-plant-care-card/actions/workflows/codeql.yml/badge.svg)](https://github.com/smart-home-guide-blog/ha-plant-care-card/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/smart-home-guide-blog/ha-plant-care-card/badge)](https://scorecard.dev/viewer/?uri=github.com/smart-home-guide-blog/ha-plant-care-card)
+[![License: MIT](https://img.shields.io/github/license/smart-home-guide-blog/ha-plant-care-card)](LICENSE)
+
 ![Plant Care Card: a healthy plant and one that needs water and fertilizer](https://raw.githubusercontent.com/smart-home-guide-blog/ha-plant-care-card/main/docs/screenshot.png)
 
 **"42 %"... is that good?** 🤔 You stuck a sensor in the pot, the numbers show up in Home
@@ -136,15 +141,36 @@ plant on a bright, dry windowsill may want something different.
 Thanks to the Open Plantbook maintainers and contributors. If you run Open Plantbook and want an
 entry changed, credited differently or removed, open an issue and it is done.
 
+## 🤖 Built with AI, checked by machines
+
+This card is written with AI assistance (Claude, through Claude Code), directed by the people
+behind Smart Home Guide. Code written that way can be confidently wrong, so the project does not
+ask you to take it on trust. Instead:
+
+- **Every plant range names a source.** AI is never the source of a number. A species without
+  one is not added.
+- **Every change goes through CI:** Biome lint, a strict TypeScript check, unit tests that render
+  the shipped bundle, a coverage floor, CodeQL, a dependency review and a check that
+  `dist/` is exactly what the source builds to.
+- **Dependabot** proposes dependency and Action updates daily, and the same checks gate them.
+- **Actions are pinned to commit hashes** (the HACS validator is the one exception: it is tracked
+  on its `main` branch) and the workflows are linted with zizmor.
+
+If you find something wrong, an [issue](https://github.com/smart-home-guide-blog/ha-plant-care-card/issues)
+is the fastest way to get it fixed.
+
 ## 🛠️ For tinkerers
 
 ```sh
-node scripts/build.mjs
+npm ci
+npm run verify
 ```
 
-Bundles `data/species.json` and `src/ha-plant-care-card.js` into `dist/ha-plant-care-card.js`.
-`preview.html` renders the card with mock data: serve the repository root with any static
-server and play with it without Home Assistant.
+`verify` runs lint, the TypeScript check, the build, the tests, the coverage floor and a version
+consistency check. The build bundles `data/species.json` and `src/ha-plant-care-card.ts` into
+`dist/ha-plant-care-card.js`, which is committed because that is the file HACS installs.
+`preview.html` renders the card with mock data: build first, then serve the repository root with
+any static server and play with it without Home Assistant.
 
 **Not done yet:** per-sensor calibration (cheap capacitive soil probes are not on a common
 scale, so "30 %" on one is not "30 %" on another), and fetching species from Open Plantbook while

@@ -1,42 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import vm from "node:vm";
-
-// The card runs in a browser, but its render path only needs a few DOM pieces.
-// We load the shipped bundle (dist/) into a vm context with tiny stand-ins, so a
-// regression in what users actually install fails here, not in a dashboard.
-
-const BUNDLE = readFileSync(new URL("../dist/ha-plant-care-card.js", import.meta.url), "utf8");
-
-function loadCard() {
-  const registry = new Map();
-  const logged = [];
-
-  class FakeElement {
-    attachShadow() {
-      this.shadowRoot = { innerHTML: "", addEventListener() {} };
-      return this.shadowRoot;
-    }
-    dispatchEvent() {}
-  }
-
-  const window = {};
-  const context = {
-    window,
-    HTMLElement: FakeElement,
-    CustomEvent: class {},
-    customElements: { define: (tag, ctor) => registry.set(tag, ctor) },
-    document: { createElement: () => new FakeElement() },
-    console: { info: (...args) => logged.push(args.join(" ")), warn() {}, error() {} },
-  };
-  vm.createContext(context);
-  vm.runInContext(BUNDLE, context);
-
-  const Card = registry.get("ha-plant-care-card");
-  assert.ok(Card, "the card element must be registered");
-  return { Card, window, registry, logged };
-}
+import { BUNDLE, loadCard, sensor } from "./helpers/load-card.mjs";
 
 function render(config, states, hassExtra = {}) {
   const { Card } = loadCard();
@@ -45,8 +10,6 @@ function render(config, states, hassExtra = {}) {
   card.hass = { states, ...hassExtra };
   return card.shadowRoot.innerHTML;
 }
-
-const sensor = (state, unit = "") => ({ state: String(state), attributes: { unit_of_measurement: unit } });
 
 const BASE = {
   name: "Test plant",

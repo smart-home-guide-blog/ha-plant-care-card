@@ -42,6 +42,10 @@ jobs:
       - name: dist must match a fresh build
         run: git diff --exit-code -- dist
       - run: npm run check:version
+      - name: Coverage floor
+        run: |
+          npm run coverage | tee coverage.txt
+          { echo '### Coverage'; echo '```'; sed -n '/start of coverage report/,/end of coverage report/p' coverage.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
   test:
     name: Tests (Node ${{ matrix.node }})
