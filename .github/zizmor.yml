@@ -1,0 +1,10 @@
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # The HACS validator is meant to be tracked on its main branch.
+        hacs/action: ref-pin
+        "*": hash-pin
+  dependabot-cooldown:
+    # Updates are wanted the day they are published, so no cooldown on purpose.
+    disable: true
