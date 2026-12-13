@@ -48,6 +48,7 @@ const result = spawnSync(
     `--test-coverage-branches=${MIN_BRANCHES}`,
     `--test-coverage-functions=${MIN_FUNCTIONS}`,
     "tests/*.test.mjs",
+    "tests/*.test.js",
   ],
   { stdio: "inherit", env: { ...process.env, PLANT_BUNDLE: OUT_FILE } },
 );

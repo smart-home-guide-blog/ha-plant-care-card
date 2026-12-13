@@ -171,8 +171,10 @@ ask you to take it on trust. Instead:
   the shipped bundle, a coverage floor, CodeQL, a dependency review and a check that
   `dist/` is exactly what the source builds to.
 - **Dependabot** proposes dependency and Action updates daily, and the same checks gate them.
-- **Actions are pinned to commit hashes** (the HACS validator is the one exception: it is tracked
-  on its `main` branch) and the workflows are linted with zizmor.
+- **Actions are pinned to commit hashes** and the workflows are linted with zizmor.
+- **Fuzzing:** property-based tests (fast-check) throw random entities, languages and text at the
+  card and check that it never crashes, never leaks unescaped markup and always renders the same
+  output for the same input.
 
 If you find something wrong, an [issue](https://github.com/smart-home-guide-blog/ha-plant-care-card/issues)
 is the fastest way to get it fixed.
