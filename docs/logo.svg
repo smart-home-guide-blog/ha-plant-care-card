@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Plant Care Card logo: a sprout and a water drop">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#43a047"/>
+      <stop offset="1" stop-color="#1b5e20"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M256 410 L256 262" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+  <path d="M256 296 C196 298 144 262 132 196 C196 190 250 232 256 296 Z" fill="#a5d6a7"/>
+  <path d="M256 262 C254 190 308 134 388 122 C392 200 336 258 256 262 Z" fill="#ffffff"/>
+  <path d="M392 322 C374 352 352 378 352 404 A40 40 0 0 0 432 404 C432 378 410 352 392 322 Z" fill="#ffffff"/>
+</svg>

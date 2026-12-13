@@ -1,3 +1,5 @@
+![Plant Care Card logo](https://raw.githubusercontent.com/smart-home-guide-blog/ha-plant-care-card/main/docs/logo-128.png)
+
 # 🌿 Plant Care Card for Home Assistant
 
 ### Your plant sensor shows numbers. This card tells you what to *do*. 💧☀️🌱
