@@ -1,0 +1,925 @@
+{
+  "batch": "A",
+  "plants": [
+    {
+      "key": "monstera",
+      "latin": "Monstera deliciosa",
+      "findings": {
+        "temperature": [
+          {
+            "min_c": 15.6,
+            "max_c": 29.4,
+            "as_stated": "Prefers 60-85 F (converted: 15.6-29.4 C); dislikes cold drafts",
+            "source": "Penn State Extension - Monstera as a Houseplant",
+            "url": "https://extension.psu.edu/monstera-as-a-houseplant",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Pennsylvania State University; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": null,
+            "as_stated": "No growth below 50 F (converted: 10 C); frost kills; prefers warm room temperature",
+            "source": "University of Wisconsin-Madison Extension Horticulture - Swiss-Cheese Plant",
+            "url": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Board of Regents of the University of Wisconsin System; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 7.2,
+            "max_c": null,
+            "as_stated": "Outdoors in summer only above 45 F (converted: 7.2 C); longer cold exposure causes damage",
+            "source": "UConn Home & Garden Education Center - Monstera deliciosa factsheet",
+            "url": "https://homegarden.cahnr.uconn.edu/factsheets/monstera-deliciosa/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Connecticut; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": null,
+            "as_stated": "Hardiness H1B (10 to 15 C minimum band); outdoors only where not below 18 C",
+            "source": "RHS - Monstera deliciosa plant details",
+            "url": "https://www.rhs.org.uk/plants/11192/monstera-deliciosa-f/details",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          },
+          {
+            "min_c": 18.3,
+            "max_c": 23.9,
+            "as_stated": "Temperature class 'Average': 65 F night / 75 F day (converted: 18.3 / 23.9 C)",
+            "source": "University of Georgia Extension Bulletin 1318 - Growing Indoor Plants with Success (Table 3, adapted from McConnell 1978)",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/growing-indoor-plants-with-success/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": null,
+            "max_c": null,
+            "as_stated": "USDA zones 10-12; warm, humid location (no indoor temperature number)",
+            "source": "Missouri Botanical Garden Plant Finder - Monstera deliciosa",
+            "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=b605",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Missouri Botanical Garden, all rights reserved; site conditions forbid republication/commercial use of text without permission - used for facts only"
+          }
+        ],
+        "light": [
+          {
+            "as_stated": "Light classes 2-4 = low (25-75 ft-c) through high (over 200 ft-c, no direct sun); converted 25 fc = 269 lux, 200 fc = 2153 lux; no upper number stated",
+            "lux_min": 269,
+            "lux_max": null,
+            "source": "University of Georgia Extension Bulletin 1318 - Growing Indoor Plants with Success (Table 3, adapted from McConnell 1978)",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/growing-indoor-plants-with-success/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Bright light near a sunny window, no direct sun (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Penn State Extension - Monstera as a Houseplant",
+            "url": "https://extension.psu.edu/monstera-as-a-houseplant",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Pennsylvania State University; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Bright light in summer, direct sun in winter (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "University of Wisconsin-Madison Extension Horticulture - Swiss-Cheese Plant",
+            "url": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Board of Regents of the University of Wisconsin System; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Partial shade, 3-6 hours direct sun daily; acclimate gradually (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "UConn Home & Garden Education Center - Monstera deliciosa factsheet",
+            "url": "https://homegarden.cahnr.uconn.edu/factsheets/monstera-deliciosa/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Connecticut; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Bright indoor light without strong direct sun (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Missouri Botanical Garden Plant Finder - Monstera deliciosa",
+            "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=b605",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Missouri Botanical Garden, all rights reserved; site conditions forbid republication/commercial use of text without permission - used for facts only"
+          },
+          {
+            "as_stated": "Bright indirect light under glass; partial shade (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "RHS - Monstera deliciosa plant details",
+            "url": "https://www.rhs.org.uk/plants/11192/monstera-deliciosa-f/details",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          }
+        ],
+        "watering": [
+          {
+            "guidance": "Water thoroughly; let top 1-2 inches (2.5-5 cm) dry",
+            "moisture_pct": null,
+            "source": "Penn State Extension - Monstera as a Houseplant",
+            "url": "https://extension.psu.edu/monstera-as-a-houseplant",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Pennsylvania State University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Let top 2-3 inches (5-7.5 cm) dry between waterings",
+            "moisture_pct": null,
+            "source": "UConn Home & Garden Education Center - Monstera deliciosa factsheet",
+            "url": "https://homegarden.cahnr.uconn.edu/factsheets/monstera-deliciosa/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Connecticut; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Water thoroughly, let medium dry slightly; less in winter",
+            "moisture_pct": null,
+            "source": "University of Wisconsin-Madison Extension Horticulture - Swiss-Cheese Plant",
+            "url": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Board of Regents of the University of Wisconsin System; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Regular water in growth, drying somewhat between; less fall-winter",
+            "moisture_pct": null,
+            "source": "Missouri Botanical Garden Plant Finder - Monstera deliciosa",
+            "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=b605",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Missouri Botanical Garden, all rights reserved; site conditions forbid republication/commercial use of text without permission - used for facts only"
+          },
+          {
+            "guidance": "Watering class 2: soil surface should dry before rewatering",
+            "moisture_pct": null,
+            "source": "University of Georgia Extension Bulletin 1318 - Growing Indoor Plants with Success (Table 3, adapted from McConnell 1978)",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/growing-indoor-plants-with-success/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia; all rights reserved, used for facts only"
+          }
+        ],
+        "fertilizer_ec": [
+          {
+            "guidance": "Balanced fertilizer every two weeks in season, monthly in winter",
+            "ec_us_cm": null,
+            "source": "Penn State Extension - Monstera as a Houseplant",
+            "url": "https://extension.psu.edu/monstera-as-a-houseplant",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Pennsylvania State University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Balanced liquid fertiliser monthly during growth",
+            "ec_us_cm": null,
+            "source": "RHS - Monstera deliciosa plant details",
+            "url": "https://www.rhs.org.uk/plants/11192/monstera-deliciosa-f/details",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          },
+          {
+            "guidance": "Fertilize regularly spring to fall",
+            "ec_us_cm": null,
+            "source": "University of Wisconsin-Madison Extension Horticulture - Swiss-Cheese Plant",
+            "url": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Board of Regents of the University of Wisconsin System; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Feed during active growth; sensitive to high soil salts (no EC number)",
+            "ec_us_cm": null,
+            "source": "UConn Home & Garden Education Center - Monstera deliciosa factsheet",
+            "url": "https://homegarden.cahnr.uconn.edu/factsheets/monstera-deliciosa/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Connecticut; all rights reserved, used for facts only"
+          }
+        ]
+      },
+      "discrepancies": [
+        "Temperature min: OPB 12 C vs Penn State lower end of preferred range 15.6 C (+3.6 C; a comfort range, not a tolerance limit).",
+        "Temperature min: OPB 12 C vs UConn cold-damage threshold 7.2 C (-4.8 C). Wisconsin (10 C, no growth) and RHS H1B (10-15 C) bracket the OPB value.",
+        "Light min: OPB 800 lux vs UGA low-light class floor 25 ft-c = 269 lux (factor ~3 lower). UGA gives no numeric upper bound, so OPB max 15000 lux is unverified."
+      ],
+      "confidence": "medium",
+      "notes": "Min temperature ~10-12 C and max ~29-30 C are supported by 3+ sources; OPB max 32 C is 2.6 C above Penn State's 85 F. No source gave volumetric soil moisture % or an EC number. Only one source (UGA B1318) gave light in measurable units, and its table lists the plant as 'Monstera deliciosa' with the common name 'Philodendron Pertusum'. Light numbers are interior-survival classes, not a sensor range."
+    },
+    {
+      "key": "snake_plant",
+      "latin": "Sansevieria trifasciata (Dracaena trifasciata)",
+      "findings": {
+        "temperature": [
+          {
+            "min_c": 15.0,
+            "max_c": 24.0,
+            "as_stated": "15-24 C (60-75 F) typical home conditions; avoid cold draughts",
+            "source": "RHS Growing Guide - How to grow sansevierias",
+            "url": "https://www.rhs.org.uk/plants/sansevieria/growing-guide",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": null,
+            "as_stated": "Tolerates cool temperatures around 50 degrees (F implied; converted: 10 C); USDA zones 10a-12b",
+            "source": "NC State Extension Gardener Plant Toolbox - Dracaena trifasciata",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/common-name/snake-plant/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no licence stated for text; images carry individual CC licences)"
+          },
+          {
+            "min_c": 12.8,
+            "max_c": null,
+            "as_stated": "Avoid anything below 55 F (converted: 12.8 C); normal household temperatures suit it",
+            "source": "UConn Home & Garden Education Center - Sensational Sansevieria (2024)",
+            "url": "https://homegarden.cahnr.uconn.edu/2024/03/28/sensational-sansevieria/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Connecticut; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 18.3,
+            "max_c": 23.9,
+            "as_stated": "Temperature class 'Average': 65 F night / 75 F day (converted: 18.3 / 23.9 C); rows for cultivars 'Hahnii' and 'Laurentii'",
+            "source": "University of Georgia Extension Bulletin 1318 - Growing Indoor Plants with Success (Table 3, adapted from McConnell 1978)",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/growing-indoor-plants-with-success/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia; all rights reserved, used for facts only"
+          }
+        ],
+        "light": [
+          {
+            "as_stated": "Light classes 2-4 = low (25-75 ft-c) through high (over 200 ft-c, no direct sun); converted 25 fc = 269 lux, 200 fc = 2153 lux; no upper number stated; rows for 'Hahnii' and 'Laurentii'",
+            "lux_min": 269,
+            "lux_max": null,
+            "source": "University of Georgia Extension Bulletin 1318 - Growing Indoor Plants with Success (Table 3, adapted from McConnell 1978)",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/growing-indoor-plants-with-success/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Sun or light shade; tolerates lower light; shield from summer midday sun (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "RHS Growing Guide - How to grow sansevierias",
+            "url": "https://www.rhs.org.uk/plants/sansevieria/growing-guide",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          },
+          {
+            "as_stated": "Medium to bright indirect light; adapts to low light (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Colorado State University Extension PlantTalk 1337 - Snake Plant",
+            "url": "https://planttalk.colostate.edu/topics/houseplants/1337-snake-plant/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Colorado State University Extension; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Partial shade, 2-6 hours direct sun; tolerates very low light (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "NC State Extension Gardener Plant Toolbox - Dracaena trifasciata",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/common-name/snake-plant/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no licence stated for text; images carry individual CC licences)"
+          },
+          {
+            "as_stated": "Bright indirect light preferred; tolerates low light; direct sun can burn (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Penn State Extension - Snake Plant: A Forgiving, Low-maintenance Houseplant",
+            "url": "https://extension.psu.edu/snake-plant-a-forgiving-low-maintenance-houseplant",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Pennsylvania State University; all rights reserved, used for facts only"
+          }
+        ],
+        "watering": [
+          {
+            "guidance": "Water only once compost has dried out; very little in winter",
+            "moisture_pct": null,
+            "source": "RHS Growing Guide - How to grow sansevierias",
+            "url": "https://www.rhs.org.uk/plants/sansevieria/growing-guide",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          },
+          {
+            "guidance": "Let soil dry between waterings; winter every one to two months",
+            "moisture_pct": null,
+            "source": "NC State Extension Gardener Plant Toolbox - Dracaena trifasciata",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/common-name/snake-plant/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no licence stated for text; images carry individual CC licences)"
+          },
+          {
+            "guidance": "Spring-summer water thoroughly, dry slightly between; minimal fall-winter",
+            "moisture_pct": null,
+            "source": "Colorado State University Extension PlantTalk 1337 - Snake Plant",
+            "url": "https://planttalk.colostate.edu/topics/houseplants/1337-snake-plant/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Colorado State University Extension; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Let soil dry between waterings; about monthly in winter",
+            "moisture_pct": null,
+            "source": "UConn Home & Garden Education Center - Sensational Sansevieria (2024)",
+            "url": "https://homegarden.cahnr.uconn.edu/2024/03/28/sensational-sansevieria/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Connecticut; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Watering class 2-3: surface dry to moderately dry before rewatering",
+            "moisture_pct": null,
+            "source": "University of Georgia Extension Bulletin 1318 - Growing Indoor Plants with Success (Table 3, adapted from McConnell 1978)",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/growing-indoor-plants-with-success/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia; all rights reserved, used for facts only"
+          }
+        ],
+        "fertilizer_ec": [
+          {
+            "guidance": "Liquid houseplant or cactus feed monthly, April to September",
+            "ec_us_cm": null,
+            "source": "RHS Growing Guide - How to grow sansevierias",
+            "url": "https://www.rhs.org.uk/plants/sansevieria/growing-guide",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          },
+          {
+            "guidance": "All-purpose fertilizer at half strength monthly in growing season",
+            "ec_us_cm": null,
+            "source": "Penn State Extension - Snake Plant: A Forgiving, Low-maintenance Houseplant",
+            "url": "https://extension.psu.edu/snake-plant-a-forgiving-low-maintenance-houseplant",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Pennsylvania State University; all rights reserved, used for facts only"
+          }
+        ]
+      },
+      "discrepancies": [
+        "Temperature: OPB 10-32 C vs RHS typical range 15-24 C (min +5 C, max -8 C). RHS states a comfort range, not tolerance limits.",
+        "Temperature max: no independent source states an upper limit near 32 C; highest stated is 24 C (RHS, UGA day temperature 23.9 C).",
+        "Light min: OPB 1500 lux vs UGA low-light class floor 25 ft-c = 269 lux (factor ~5.6 lower).",
+        "Light max: OPB 60000 lux is not supported by any numeric source; RHS says summer midday sun can scorch, Penn State says direct sun can burn."
+      ],
+      "confidence": "medium",
+      "notes": "Min ~10 C confirmed by NC State (10 C) and UConn (12.8 C). Max temperature not found as a tolerance figure. No volumetric soil moisture % and no EC number found. A UF/IFAS Sansevieria production note (mrec.ifas.ufl.edu/foliage/folnotes/sansevie.htm) appeared in search results but returned HTTP 404, so nothing from it is recorded. Missouri Botanical Garden page for this species was not located."
+    },
+    {
+      "key": "zz_plant",
+      "latin": "Zamioculcas zamiifolia",
+      "findings": {
+        "temperature": [
+          {
+            "min_c": 18.3,
+            "max_c": 32.2,
+            "as_stated": "Preference 65-90 F (converted: 18.3-32.2 C); growth reduced and injury possible below 50 F (10 C); no freeze tolerance",
+            "source": "UF/IFAS EDIS ENH1219/EP480 - Florida Foliage House Plant Care: ZZ Plant",
+            "url": "https://ask.ifas.ufl.edu/publication/EP480",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Florida; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 21.1,
+            "max_c": 32.2,
+            "as_stated": "Production 70-90 F (converted: 21.1-32.2 C); propagation 75-85 F (23.9-29.4 C); shipping 55-65 F (12.8-18.3 C)",
+            "source": "UF/IFAS EDIS ENH997/EP252 - Cultural Guidelines for Commercial Production of Interiorscape ZZ",
+            "url": "https://ask.ifas.ufl.edu/publication/EP252",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Florida; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 12.8,
+            "max_c": 26.7,
+            "as_stated": "Keep between 55 F and 80 F (converted: 12.8-26.7 C)",
+            "source": "UConn Home & Garden Education Center - ZZ Plant factsheet",
+            "url": "https://homegarden.cahnr.uconn.edu/factsheets/zz-plant/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Connecticut; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 15.6,
+            "max_c": null,
+            "as_stated": "Cold sensitive; keep above 60 F (converted: 15.6 C)",
+            "source": "Clemson Cooperative Extension HGIC - ZZ Plant factsheet",
+            "url": "https://hgic.clemson.edu/factsheet/zz-plant-zamioculcas-zamiifolia-indoor-care-growing-tips-plant-guide/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Clemson University; all rights reserved, used for facts only"
+          }
+        ],
+        "light": [
+          {
+            "as_stated": "Grows and adds leaves at 25 foot candles interior for over a year (25 fc = 269 lux); commercial production under 1,250-2,500 foot candles (13455-26910 lux); propagation 1,000-1,500 foot candles (10764-16146 lux)",
+            "lux_min": 269,
+            "lux_max": 26910,
+            "source": "UF/IFAS EDIS ENH997/EP252 - Cultural Guidelines for Commercial Production of Interiorscape ZZ",
+            "url": "https://ask.ifas.ufl.edu/publication/EP252",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Florida; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Indoors: easily maintained in low light; outdoors: strong filtered light, no direct sun (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "UF/IFAS EDIS ENH1219/EP480 - Florida Foliage House Plant Care: ZZ Plant",
+            "url": "https://ask.ifas.ufl.edu/publication/EP480",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Florida; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Bright indirect to low light; anywhere except full sunlight (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Clemson Cooperative Extension HGIC - ZZ Plant factsheet",
+            "url": "https://hgic.clemson.edu/factsheet/zz-plant-zamioculcas-zamiifolia-indoor-care-growing-tips-plant-guide/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Bright indirect preferred; tolerates low light; avoid direct sun (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "UConn Home & Garden Education Center - ZZ Plant factsheet",
+            "url": "https://homegarden.cahnr.uconn.edu/factsheets/zz-plant/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Connecticut; all rights reserved, used for facts only"
+          }
+        ],
+        "watering": [
+          {
+            "guidance": "Let soil become dry between waterings; never leave standing in water",
+            "moisture_pct": null,
+            "source": "UF/IFAS EDIS ENH1219/EP480 - Florida Foliage House Plant Care: ZZ Plant",
+            "url": "https://ask.ifas.ufl.edu/publication/EP480",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Florida; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Production: media moist but not wet; survives 3-4 months unwatered",
+            "moisture_pct": null,
+            "source": "UF/IFAS EDIS ENH997/EP252 - Cultural Guidelines for Commercial Production of Interiorscape ZZ",
+            "url": "https://ask.ifas.ufl.edu/publication/EP252",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Florida; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Water 1-2 times a month, only after medium fully dries",
+            "moisture_pct": null,
+            "source": "Clemson Cooperative Extension HGIC - ZZ Plant factsheet",
+            "url": "https://hgic.clemson.edu/factsheet/zz-plant-zamioculcas-zamiifolia-indoor-care-growing-tips-plant-guide/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Water sparingly; let soil dry slightly; when unsure, water less",
+            "moisture_pct": null,
+            "source": "UConn Home & Garden Education Center - ZZ Plant factsheet",
+            "url": "https://homegarden.cahnr.uconn.edu/factsheets/zz-plant/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Connecticut; all rights reserved, used for facts only"
+          }
+        ],
+        "fertilizer_ec": [
+          {
+            "guidance": "Potting mix EC 1.0-2.0 dS/m by pour-through method (stated as 1,000-2,000 umhos/cm; converted x1000 = 1000-2000 uS/cm); do not fertilize at 2.0 dS/m or higher",
+            "ec_us_cm": 2000,
+            "source": "UF/IFAS EDIS ENH997/EP252 - Cultural Guidelines for Commercial Production of Interiorscape ZZ",
+            "url": "https://ask.ifas.ufl.edu/publication/EP252",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Florida; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Production: 200 ppm N weekly (drip) or 100-150 ppm N (sub-irrigation)",
+            "ec_us_cm": null,
+            "source": "UF/IFAS EDIS ENH997/EP252 - Cultural Guidelines for Commercial Production of Interiorscape ZZ",
+            "url": "https://ask.ifas.ufl.edu/publication/EP252",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Florida; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Indoors: low-dose liquid fertilizer twice per year",
+            "ec_us_cm": null,
+            "source": "UF/IFAS EDIS ENH1219/EP480 - Florida Foliage House Plant Care: ZZ Plant",
+            "url": "https://ask.ifas.ufl.edu/publication/EP480",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Florida; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Balanced fertilizer once or twice in growing season",
+            "ec_us_cm": null,
+            "source": "Clemson Cooperative Extension HGIC - ZZ Plant factsheet",
+            "url": "https://hgic.clemson.edu/factsheet/zz-plant-zamioculcas-zamiifolia-indoor-care-growing-tips-plant-guide/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Half-strength balanced fertilizer once or twice per growing season",
+            "ec_us_cm": null,
+            "source": "UConn Home & Garden Education Center - ZZ Plant factsheet",
+            "url": "https://homegarden.cahnr.uconn.edu/factsheets/zz-plant/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Connecticut; all rights reserved, used for facts only"
+          }
+        ]
+      },
+      "discrepancies": [
+        "Temperature max: OPB 32 C vs UConn upper limit 26.7 C (-5.3 C). UF/IFAS (32.2 C) agrees with OPB.",
+        "Temperature min: OPB 10 C vs Clemson 'keep above' 15.6 C (+5.6 C). UF/IFAS chill threshold (10 C) agrees with OPB; UConn 12.8 C is within 3 C.",
+        "Light min: OPB 600 lux vs UF/IFAS measured interior minimum 25 fc = 269 lux (factor ~2.2 lower). OPB max 20000 lux is within a factor of 2 of UF production range (13455-26910 lux)."
+      ],
+      "confidence": "high",
+      "notes": "Best-documented plant of the batch. Temperature min 10 C and max 32 C both match UF/IFAS; light and EC have a primary university source (UF EP252), but only that one source gives numbers. EC caveat: UF's 1000-2000 uS/cm is a pour-through extract of the root-zone solution, not an in-pot sensor reading, so it matches the OPB maximum (2000) in number but not necessarily in method. ec_us_cm holds the upper limit; the stated range is 1000-2000. No volumetric soil moisture % found. A 2007 GMPRO trade article hosted by MSU/Purdue could not be read (empty PDF text) and is not used."
+    },
+    {
+      "key": "aloe_vera",
+      "latin": "Aloe vera (Aloe barbadensis)",
+      "findings": {
+        "temperature": [
+          {
+            "min_c": 12.8,
+            "max_c": 29.4,
+            "as_stated": "55 to 85 F (converted: 12.8-29.4 C); cannot tolerate frost",
+            "source": "SDSU Extension - Aloe Vera: Houseplant How-To",
+            "url": "https://extension.sdstate.edu/aloe-vera-houseplant-how",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) South Dakota Board of Regents, all rights reserved; used for facts only"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": null,
+            "as_stated": "Room should not dip below 50 F (converted: 10 C)",
+            "source": "UNH Extension - What Should I Know About Growing Aloe at Home?",
+            "url": "https://extension.unh.edu/blog/2019/01/what-should-i-know-about-growing-aloe-home",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of New Hampshire, all rights reserved; used for facts only"
+          },
+          {
+            "min_c": 4.4,
+            "max_c": null,
+            "as_stated": "Winter minimum 40 F (converted: 4.4 C); tolerates 50-60 F (10-15.6 C) summer nights; bring indoors before nights fall below 50 F; USDA zones 10-12",
+            "source": "Missouri Botanical Garden Plant Finder - Aloe vera",
+            "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=b628",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Missouri Botanical Garden, all rights reserved; site conditions forbid republication/commercial use of text without permission - used for facts only"
+          },
+          {
+            "min_c": 13.0,
+            "max_c": 27.0,
+            "as_stated": "Warm spot between 13 C and 27 C",
+            "source": "RHS - Light-loving houseplants (Aloe vera profile)",
+            "url": "https://www.rhs.org.uk/shows-events/rhs-urban-show/houseplant-profiles/houseplants-for-sunlight",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          },
+          {
+            "min_c": 5.0,
+            "max_c": null,
+            "as_stated": "Hardiness H1C (5 to 10 C minimum band)",
+            "source": "RHS - Aloe vera plant details",
+            "url": "https://www.rhs.org.uk/plants/981/aloe-vera/details",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          },
+          {
+            "min_c": 21.1,
+            "max_c": 29.4,
+            "as_stated": "Temperature class 'Warm': 70 F night / 85 F day (converted: 21.1 / 29.4 C); row 'Aloe barbadensis'",
+            "source": "University of Georgia Extension Bulletin 1318 - Growing Indoor Plants with Success (Table 3, adapted from McConnell 1978)",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/growing-indoor-plants-with-success/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia; all rights reserved, used for facts only"
+          }
+        ],
+        "light": [
+          {
+            "as_stated": "Light class 1 'Sunny': at least 4 hours of direct sun (no ft-c number for this class)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "University of Georgia Extension Bulletin 1318 - Growing Indoor Plants with Success (Table 3, adapted from McConnell 1978)",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/growing-indoor-plants-with-success/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Full sun best; adapts to some part shade; bright light needed to flower (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Missouri Botanical Garden Plant Finder - Aloe vera",
+            "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=b628",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Missouri Botanical Garden, all rights reserved; site conditions forbid republication/commercial use of text without permission - used for facts only"
+          },
+          {
+            "as_stated": "Full sun; south- or west-facing (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "RHS - Aloe vera plant details",
+            "url": "https://www.rhs.org.uk/plants/981/aloe-vera/details",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          },
+          {
+            "as_stated": "Bright sunny spot; south window ideal, east or west acceptable (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "UNH Extension - What Should I Know About Growing Aloe at Home?",
+            "url": "https://extension.unh.edu/blog/2019/01/what-should-i-know-about-growing-aloe-home",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of New Hampshire, all rights reserved; used for facts only"
+          },
+          {
+            "as_stated": "Bright indirect light; direct sun can burn (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "SDSU Extension - Aloe Vera: Houseplant How-To",
+            "url": "https://extension.sdstate.edu/aloe-vera-houseplant-how",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) South Dakota Board of Regents, all rights reserved; used for facts only"
+          },
+          {
+            "as_stated": "Full sun to bright indirect light indoors (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Penn State Extension - Aloe, a Hardy Houseplant",
+            "url": "https://extension.psu.edu/aloe-a-hardy-houseplant",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Pennsylvania State University; all rights reserved, used for facts only"
+          }
+        ],
+        "watering": [
+          {
+            "guidance": "Water thoroughly only after soil has dried completely; less in winter",
+            "moisture_pct": null,
+            "source": "SDSU Extension - Aloe Vera: Houseplant How-To",
+            "url": "https://extension.sdstate.edu/aloe-vera-houseplant-how",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) South Dakota Board of Regents, all rights reserved; used for facts only"
+          },
+          {
+            "guidance": "Let soil dry between waterings; never leave in standing water",
+            "moisture_pct": null,
+            "source": "UNH Extension - What Should I Know About Growing Aloe at Home?",
+            "url": "https://extension.unh.edu/blog/2019/01/what-should-i-know-about-growing-aloe-home",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of New Hampshire, all rights reserved; used for facts only"
+          },
+          {
+            "guidance": "Water very moderately spring to fall; minimum in winter",
+            "moisture_pct": null,
+            "source": "Missouri Botanical Garden Plant Finder - Aloe vera",
+            "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?kempercode=b628",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Missouri Botanical Garden, all rights reserved; site conditions forbid republication/commercial use of text without permission - used for facts only"
+          },
+          {
+            "guidance": "Water when soil surface is dry; barely moist in dormancy",
+            "moisture_pct": null,
+            "source": "Penn State Extension - Aloe, a Hardy Houseplant",
+            "url": "https://extension.psu.edu/aloe-a-hardy-houseplant",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Pennsylvania State University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Watering class 3: soil can become moderately dry before rewatering",
+            "moisture_pct": null,
+            "source": "University of Georgia Extension Bulletin 1318 - Growing Indoor Plants with Success (Table 3, adapted from McConnell 1978)",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/growing-indoor-plants-with-success/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia; all rights reserved, used for facts only"
+          }
+        ],
+        "fertilizer_ec": [
+          {
+            "guidance": "Usually no fertilizer needed",
+            "ec_us_cm": null,
+            "source": "SDSU Extension - Aloe Vera: Houseplant How-To",
+            "url": "https://extension.sdstate.edu/aloe-vera-houseplant-how",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) South Dakota Board of Regents, all rights reserved; used for facts only"
+          },
+          {
+            "guidance": "General liquid fertiliser monthly, May to August",
+            "ec_us_cm": null,
+            "source": "RHS - Aloe vera plant details",
+            "url": "https://www.rhs.org.uk/plants/981/aloe-vera/details",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          },
+          {
+            "guidance": "Half-strength general liquid feed in spring and late summer",
+            "ec_us_cm": null,
+            "source": "RHS - Light-loving houseplants (Aloe vera profile)",
+            "url": "https://www.rhs.org.uk/shows-events/rhs-urban-show/houseplant-profiles/houseplants-for-sunlight",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          }
+        ]
+      },
+      "discrepancies": [
+        "Temperature: OPB 8-35 C vs SDSU 12.8-29.4 C (min +4.8 C, max -5.6 C) and RHS profile 13-27 C (min +5 C, max -8 C). Both are recommended ranges, not tolerance limits.",
+        "Temperature min: OPB 8 C vs Missouri Botanical Garden winter minimum 4.4 C (-3.6 C). UNH (10 C) and RHS H1C band (5-10 C) are within 3 C of OPB.",
+        "Temperature max: no independent source supports 35 C; highest stated is 29.4 C (SDSU, UGA day temperature).",
+        "Light: no source gives lux, foot-candles or PPFD for this species, so OPB 3000-70000 lux could not be checked. Sources also disagree qualitatively: MBG/RHS/UGA say full or direct sun, SDSU says indirect only."
+      ],
+      "confidence": "medium",
+      "notes": "Min temperature is well covered (4.4 C absolute winter minimum, 10-13 C recommended floor). Max temperature and numeric light are not confirmed. The two RHS pages give different feeding schedules; they are one publisher and count as one source. No volumetric soil moisture % and no EC number found."
+    },
+    {
+      "key": "hoya_carnosa",
+      "latin": "Hoya carnosa",
+      "findings": {
+        "temperature": [
+          {
+            "min_c": 12.8,
+            "max_c": 26.7,
+            "as_stated": "Best 65-80 F (converted: 18.3-26.7 C); does not tolerate below 55 F (12.8 C); genus-level guidance",
+            "source": "Iowa State University Extension - All About Hoyas",
+            "url": "https://yardandgarden.extension.iastate.edu/how-to/all-about-hoyas",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Iowa State University of Science and Technology; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 4.4,
+            "max_c": 23.9,
+            "as_stated": "70-75 F day (21.1-23.9 C), 60-65 F night (15.6-18.3 C); down to 40 F (4.4 C) only when not actively growing",
+            "source": "Colorado State University Extension PlantTalk 1344 - Tri-color Wax Plant (Hoya carnosa)",
+            "url": "https://planttalk.colostate.edu/topics/houseplants/1344-tri-color-wax-plant-hoya-carnosa/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Colorado State University Extension; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": 24.0,
+            "as_stated": "Hoyas 16-24 C (61-75 F) in growth; Hoya carnosa winter night minimum 10 C (50 F)",
+            "source": "RHS Growing Guide - How to grow hoya",
+            "url": "https://www.rhs.org.uk/plants/hoya/how-to-grow",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": null,
+            "as_stated": "In winter tolerates night temperatures to 50 F (converted: 10 C); USDA zones 10-12",
+            "source": "Missouri Botanical Garden Plant Finder - Hoya carnosa",
+            "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=276833",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Missouri Botanical Garden, all rights reserved; site conditions forbid republication/commercial use of text without permission - used for facts only"
+          },
+          {
+            "min_c": 1.0,
+            "max_c": null,
+            "as_stated": "Hardiness H2 (1 to 5 C; not surviving being frozen)",
+            "source": "RHS - Hoya carnosa plant details",
+            "url": "https://www.rhs.org.uk/plants/8852/hoya-carnosa/details",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          },
+          {
+            "min_c": 18.3,
+            "max_c": 23.9,
+            "as_stated": "Temperature class 'Average': 65 F night / 75 F day (converted: 18.3 / 23.9 C); row Hoya carnosa 'Variegata'",
+            "source": "University of Georgia Extension Bulletin 1318 - Growing Indoor Plants with Success (Table 3, adapted from McConnell 1978)",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/growing-indoor-plants-with-success/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia; all rights reserved, used for facts only"
+          }
+        ],
+        "light": [
+          {
+            "as_stated": "Light classes 2-3 = medium (75-200 ft-c) to high (over 200 ft-c, no direct sun); converted 75 fc = 807 lux, 200 fc = 2153 lux; no upper number stated; row Hoya carnosa 'Variegata'",
+            "lux_min": 807,
+            "lux_max": null,
+            "source": "University of Georgia Extension Bulletin 1318 - Growing Indoor Plants with Success (Table 3, adapted from McConnell 1978)",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/growing-indoor-plants-with-success/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Bright light with at least half a day of direct sun; tolerates filtered sun (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Missouri Botanical Garden Plant Finder - Hoya carnosa",
+            "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=276833",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Missouri Botanical Garden, all rights reserved; site conditions forbid republication/commercial use of text without permission - used for facts only"
+          },
+          {
+            "as_stated": "Bright indirect light, not direct sun (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Iowa State University Extension - All About Hoyas",
+            "url": "https://yardandgarden.extension.iastate.edu/how-to/all-about-hoyas",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Iowa State University of Science and Technology; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "High light (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Colorado State University Extension PlantTalk 1344 - Tri-color Wax Plant (Hoya carnosa)",
+            "url": "https://planttalk.colostate.edu/topics/houseplants/1344-tri-color-wax-plant-hoya-carnosa/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Colorado State University Extension; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Bright position, out of hot summer sun (qualitative)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "RHS Growing Guide - How to grow hoya",
+            "url": "https://www.rhs.org.uk/plants/hoya/how-to-grow",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          }
+        ],
+        "watering": [
+          {
+            "guidance": "Water thoroughly, then let mix dry almost completely; less in winter",
+            "moisture_pct": null,
+            "source": "Iowa State University Extension - All About Hoyas",
+            "url": "https://yardandgarden.extension.iastate.edu/how-to/all-about-hoyas",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Iowa State University of Science and Technology; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Moderate, consistent water; let soil become nearly dry between",
+            "moisture_pct": null,
+            "source": "Missouri Botanical Garden Plant Finder - Hoya carnosa",
+            "url": "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=276833",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Missouri Botanical Garden, all rights reserved; site conditions forbid republication/commercial use of text without permission - used for facts only"
+          },
+          {
+            "guidance": "Moist not waterlogged in growth; fairly dry October to February",
+            "moisture_pct": null,
+            "source": "RHS Growing Guide - How to grow hoya",
+            "url": "https://www.rhs.org.uk/plants/hoya/how-to-grow",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          },
+          {
+            "guidance": "Keep soil evenly moist, well drained; use room-temperature water",
+            "moisture_pct": null,
+            "source": "Colorado State University Extension PlantTalk 1344 - Tri-color Wax Plant (Hoya carnosa)",
+            "url": "https://planttalk.colostate.edu/topics/houseplants/1344-tri-color-wax-plant-hoya-carnosa/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Colorado State University Extension; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Let soil dry out completely between waterings (genus-level)",
+            "moisture_pct": null,
+            "source": "Clemson Cooperative Extension HGIC - Indoor Plants: Waxflowers (Hoya)",
+            "url": "https://hgic.clemson.edu/factsheet/indoor-plants-waxflowers-hoya/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Watering class 2: soil surface should dry before rewatering",
+            "moisture_pct": null,
+            "source": "University of Georgia Extension Bulletin 1318 - Growing Indoor Plants with Success (Table 3, adapted from McConnell 1978)",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/growing-indoor-plants-with-success/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia; all rights reserved, used for facts only"
+          }
+        ],
+        "fertilizer_ec": [
+          {
+            "guidance": "All-purpose fertilizer at 1/2 or 1/4 strength spring-summer; none in winter",
+            "ec_us_cm": null,
+            "source": "Iowa State University Extension - All About Hoyas",
+            "url": "https://yardandgarden.extension.iastate.edu/how-to/all-about-hoyas",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Iowa State University of Science and Technology; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Half-strength all-purpose soluble fertilizer monthly",
+            "ec_us_cm": null,
+            "source": "Colorado State University Extension PlantTalk 1344 - Tri-color Wax Plant (Hoya carnosa)",
+            "url": "https://planttalk.colostate.edu/topics/houseplants/1344-tri-color-wax-plant-hoya-carnosa/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Colorado State University Extension; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Balanced feed every two weeks spring-summer; flush salts every few months",
+            "ec_us_cm": null,
+            "source": "RHS Growing Guide - How to grow hoya",
+            "url": "https://www.rhs.org.uk/plants/hoya/how-to-grow",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) The Royal Horticultural Society; all rights reserved, used for facts only (terms page not retrievable)"
+          },
+          {
+            "guidance": "Liquid fertilizer with 2:1:2 or 3:1:2 NPK ratio (genus-level)",
+            "ec_us_cm": null,
+            "source": "Clemson Cooperative Extension HGIC - Indoor Plants: Waxflowers (Hoya)",
+            "url": "https://hgic.clemson.edu/factsheet/indoor-plants-waxflowers-hoya/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) Clemson University; all rights reserved, used for facts only"
+          }
+        ]
+      },
+      "discrepancies": [
+        "Temperature max: OPB 32 C vs Iowa State 26.7 C (-5.3 C), RHS 24 C (-8 C), Colorado State day 23.9 C (-8.1 C). No source supports an upper limit above 27 C.",
+        "Temperature min: OPB 10 C vs Colorado State 4.4 C when not actively growing (-5.6 C) and RHS hardiness band H2 1-5 C. RHS growing guide and MBG (both 10 C) agree with OPB.",
+        "Light min: OPB 2000 lux vs UGA medium-light class floor 75 ft-c = 807 lux (factor ~2.5 lower). OPB max 25000 lux has no numeric counterpart.",
+        "Watering guidance conflicts between sources: Colorado State says evenly moist; Iowa State, MBG and Clemson say nearly or fully dry between waterings."
+      ],
+      "confidence": "medium",
+      "notes": "Min 10 C confirmed by RHS and MBG; max not confirmed at OPB level. The RHS growing guide contains an internal C/F mismatch for its bring-indoors threshold (16 C given as 50 F), so only the carnosa-specific 10 C (50 F) figure is used. A UF/IFAS wax plant production note (search snippet: 1500-2000 foot-candles, 68-75 F) returned HTTP 404 and UF EDIS FP257 returned HTTP 410, so neither is recorded as a datum. No volumetric soil moisture % and no EC number found."
+    }
+  ]
+}

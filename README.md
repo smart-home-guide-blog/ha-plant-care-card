@@ -188,7 +188,13 @@ makes it available, or open an issue here to ask for it to be built in.
 Every range this card shows is the record [Open Plantbook](https://open.plantbook.io/) holds for
 that species, and the card names it ("Source: Open Plantbook (species)"). The built-in list is
 those records copied once, by value, from the Open Plantbook API (read on 2026-12-14), and each
-entry names its record. The card invents no numbers: a reading with no range is shown as "no
+entry names its record. Temperature was also checked against independent university extension
+services and botanical gardens ([method and raw findings](docs/source-check/README.md)). A bound is
+replaced only when at least three institutions agree with each other within 6 °C and their median
+differs from Open Plantbook by more than 3 °C. That has happened twice (hoya maximum 24 °C,
+heartleaf philodendron minimum 16 °C), and both entries list their sources. Soil moisture and
+conductivity stay as Open Plantbook has them: no independent source states soil moisture in
+percent, and conductivity appears only in single commercial-production sources. The card invents no numbers: a reading with no range is shown as "no
 species data" instead of being judged against a number somebody made up. 🙅
 
 Ranges describe typical conditions for a species. They are a very good starting point, but a

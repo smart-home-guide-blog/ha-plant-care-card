@@ -11,6 +11,11 @@
   philodendron, rubber plant, weeping fig, fiddle-leaf fig, dragon tree, Boston fern, yucca,
   dwarf umbrella tree and peace lily. Every entry names the Open Plantbook record its numbers were
   copied from (read on 2026-12-14). The choice is editorial, not a popularity measurement.
+- Temperature was cross-checked against independent extension and botanical sources for the 20 new
+  plants (`docs/source-check/`). Two bounds changed, each backed by 3 or more agreeing institutions
+  and listed under `temperature_sources`: hoya maximum 32 to 24 degrees C, heartleaf philodendron
+  minimum 8 to 16 degrees C. Everywhere else the sources disagreed with each other (comfort and
+  survival figures are mixed) or were too few, so the Open Plantbook value stayed.
 - The built-in list answers first, by key (`monstera`) or by Open Plantbook name (`monstera deliciosa`).
   Any other species still goes to the Open Plantbook integration when it is installed. Without it, the
   card says what to install, only for those species.

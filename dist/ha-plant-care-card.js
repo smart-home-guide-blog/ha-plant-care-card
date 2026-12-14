@@ -1341,7 +1341,7 @@
 
   // data/species.json
   var species_default = {
-    _note: "Ranges come from Open Plantbook (https://open.plantbook.io/); the source field names the record used. A parameter with no range is left out on purpose. Every entry needs a source. Values read from the Open Plantbook API on 2026-12-14.",
+    _note: "Ranges come from Open Plantbook (https://open.plantbook.io/); the source field names the record used. A parameter with no range is left out on purpose. Every entry needs a source. Values read from the Open Plantbook API on 2026-12-14. Temperature was cross-checked against independent extension and botanical sources (docs/source-check/): a bound is replaced only when at least 3 institutions agree within 6 C and their median differs from Open Plantbook by more than 3 C. Entries where that happened list their sources in temperature_sources.",
     pothos: {
       name: "Pothos (Epipremnum aureum)",
       pid: "epipremnum aureum",
@@ -1520,7 +1520,7 @@
     hoya_carnosa: {
       name: "Wax plant (Hoya carnosa)",
       pid: "hoya carnosa",
-      source: "Open Plantbook (hoya carnosa)",
+      source: "Open Plantbook (hoya carnosa); temperature max: independent extension sources",
       moisture: {
         min: 15,
         max: 60,
@@ -1528,7 +1528,7 @@
       },
       temperature: {
         min: 10,
-        max: 32,
+        max: 24,
         unit: "°C"
       },
       illuminance: {
@@ -1540,7 +1540,33 @@
         min: 350,
         max: 2e3,
         unit: "µS/cm"
-      }
+      },
+      temperature_sources: [
+        {
+          institution: "iastate.edu",
+          bound: "max",
+          value_c: 26.7,
+          name: "Iowa State University Extension - All About Hoyas",
+          url: "https://yardandgarden.extension.iastate.edu/how-to/all-about-hoyas",
+          licence: "(c) Iowa State University of Science and Technology; all rights reserved, used for facts only"
+        },
+        {
+          institution: "colostate.edu",
+          bound: "max",
+          value_c: 23.9,
+          name: "Colorado State University Extension PlantTalk 1344 - Tri-color Wax Plant (Hoya carnosa)",
+          url: "https://planttalk.colostate.edu/topics/houseplants/1344-tri-color-wax-plant-hoya-carnosa/",
+          licence: "(c) Colorado State University Extension; all rights reserved, used for facts only"
+        },
+        {
+          institution: "UGA/UT",
+          bound: "max",
+          value_c: 23.9,
+          name: "University of Georgia Extension Bulletin 1318 - Growing Indoor Plants with Success (Table 3, adapted from McConnell 1978)",
+          url: "https://fieldreport.caes.uga.edu/publications/B1318/growing-indoor-plants-with-success/",
+          licence: "(c) University of Georgia; all rights reserved, used for facts only"
+        }
+      ]
     },
     spider_plant: {
       name: "Spider plant (Chlorophytum comosum)",
@@ -1695,14 +1721,14 @@
     heartleaf_philodendron: {
       name: "Heartleaf philodendron (Philodendron hederaceum)",
       pid: "philodendron hederaceum",
-      source: "Open Plantbook (philodendron hederaceum)",
+      source: "Open Plantbook (philodendron hederaceum); temperature min: independent extension sources",
       moisture: {
         min: 15,
         max: 60,
         unit: "%"
       },
       temperature: {
-        min: 8,
+        min: 16,
         max: 32,
         unit: "°C"
       },
@@ -1715,7 +1741,41 @@
         min: 350,
         max: 2e3,
         unit: "µS/cm"
-      }
+      },
+      temperature_sources: [
+        {
+          institution: "UF/IFAS",
+          bound: "min",
+          value_c: 14.2,
+          name: "UF/IFAS EDIS ENH893 (EP150), McConnell, Chen, Henny, Everitt - Cultural Guidelines for Commercial Production of Interiorscape Philodendron (genus-level; lists P. scandens oxycardium)",
+          url: "https://ask.ifas.ufl.edu/publication/EP150/pdf",
+          licence: "CC BY-NC-ND 4.0 per https://ask.ifas.ufl.edu/copyright (images excluded); facts only, no text reused"
+        },
+        {
+          institution: "UGA/UT",
+          bound: "min",
+          value_c: 12.8,
+          name: "University of Tennessee Extension W 1128-A, Selecting Indoor Plants for the Home or Office (Table 2, Philodendron scandens)",
+          url: "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/W1128A.pdf",
+          licence: "terms unclear (no copyright statement in document); facts only"
+        },
+        {
+          institution: "clemson.edu",
+          bound: "min",
+          value_c: 18.3,
+          name: "Clemson Cooperative Extension HGIC - Philodendron factsheet",
+          url: "https://hgic.clemson.edu/factsheet/philodendron/",
+          licence: "(c) Clemson University; all rights reserved, used for facts only (no separate terms page found)"
+        },
+        {
+          institution: "iastate.edu",
+          bound: "min",
+          value_c: 18.3,
+          name: "Iowa State University Extension, Yard and Garden - Growing Philodendrons at Home",
+          url: "https://yardandgarden.extension.iastate.edu/how-to/growing-philodendrons-home",
+          licence: "(c) Iowa State University of Science and Technology; all rights reserved, used for facts only"
+        }
+      ]
     },
     rubber_plant: {
       name: "Rubber plant (Ficus elastica)",

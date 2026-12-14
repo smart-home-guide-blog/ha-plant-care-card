@@ -30,7 +30,10 @@ for (const [key, entry] of entries) {
     assert.ok(entry.name.length > 0);
     assert.equal(typeof entry.pid, "string");
     assert.equal(entry.pid, entry.pid.toLowerCase(), "pid is the Latin name in lower case");
-    assert.equal(entry.source, `Open Plantbook (${entry.pid})`, "every entry needs a source that matches its pid");
+    assert.ok(
+      entry.source.startsWith(`Open Plantbook (${entry.pid})`),
+      "every entry needs a source that starts with its Open Plantbook record",
+    );
   });
 
   test(`${key}: is not marked as a placeholder`, () => {
@@ -55,3 +58,36 @@ for (const [key, entry] of entries) {
     });
   }
 }
+
+test("a temperature bound that differs from Open Plantbook is backed by 3 or more institutions", () => {
+  const adjusted = entries.filter(([, entry]) => entry.temperature_sources);
+  assert.ok(adjusted.length > 0);
+  for (const [key, entry] of adjusted) {
+    for (const bound of ["min", "max"]) {
+      const used = entry.temperature_sources.filter((source) => source.bound === bound);
+      if (used.length === 0) {
+        continue;
+      }
+      assert.ok(used.length >= 3, `${key} ${bound}: needs 3 or more institutions`);
+      assert.equal(
+        new Set(used.map((source) => source.institution)).size,
+        used.length,
+        `${key} ${bound}: one per institution`,
+      );
+      const values = used.map((source) => source.value_c);
+      assert.ok(Math.max(...values) - Math.min(...values) <= 6, `${key} ${bound}: the sources must agree within 6 C`);
+      for (const source of used) {
+        assert.match(source.url, /^https:\/\//, `${key}: a source needs a URL`);
+        assert.ok(source.licence.length > 0, `${key}: a source needs a licence note`);
+      }
+    }
+  }
+});
+
+test("no source from a site whose terms forbid automated access is used", () => {
+  for (const [key, entry] of entries) {
+    for (const source of entry.temperature_sources ?? []) {
+      assert.doesNotMatch(source.url, /aos\.org|rhs\.org\.uk/, `${key}: excluded source used`);
+    }
+  }
+});
