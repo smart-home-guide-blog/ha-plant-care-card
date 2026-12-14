@@ -24,19 +24,26 @@ actually needs and says it in plain English:
 
 One glance, one card, one plant. Green means leave it alone. Orange means it needs you.
 
+**Who it is for:** you own a plant sensor, you can see its numbers in Home Assistant, and you
+want the dashboard to tell you whether the plant is fine.
+
 ## ✨ Why you'll like it
 
-- 🧠 **It knows your plant.** Ideal ranges for moisture, temperature, light and nutrients, drawn
-  right under every value, with a marker showing where your plant is today. 23 popular houseplants
-  are built in and work straight away. For anything else, the optional
+- 🧩 **Nothing else to install.** Add the card, pick your plant, pick your sensors. There is no
+  plant integration to set up, no device to create and no restart. The 23 built-in species need
+  nothing else. The [Open Plantbook integration](https://github.com/Olen/home-assistant-openplantbook)
+  is optional, for species outside the built-in list.
+- 🔌 **Works with the sensors you already own.** Bluetooth plant sensors (Xiaomi and friends),
+  Zigbee, ESPHome, anything that shows up as a sensor entity in Home Assistant.
+- 🧠 **It knows your plant from the first second.** Ideal ranges for moisture, temperature, light
+  and nutrients, drawn right under every value, with a marker showing where your plant is today.
+  23 popular houseplants are built in and work straight away. For anything else, the optional
   [Open Plantbook](https://open.plantbook.io/) integration adds thousands more species.
 - 🚦 **Instant verdict.** Every reading is OK, LOW or HIGH. No more squinting at graphs.
 - 💬 **Advice, not just data.** When something is off, the card says what to change.
-- 🔌 **Works with the sensors you already own.** Bluetooth plant sensors (Xiaomi and friends),
-  Zigbee, ESPHome, anything that shows up as a sensor entity in Home Assistant.
-- 🧩 **No plant integration needed.** The card reads plain sensor entities, and the built-in
-  species need nothing else. The [Open Plantbook integration](https://github.com/Olen/home-assistant-openplantbook)
-  is optional, for species outside the built-in list.
+- 🔍 **It shows its working.** The card names where each range came from. When there is no range
+  for a reading, it says "no species data" instead of judging it against a number somebody made
+  up (see [Honest by design](#-honest-by-design)).
 - 🖼️ **Feels like a plant, not a spreadsheet.** Add a photo of your plant, and the card shows
   which room it lives in.
 - 📈 **Tap any row** to open the normal Home Assistant history for that sensor.
@@ -63,23 +70,38 @@ English · 简体中文 · 繁體中文 · हिन्दी · Español · Fra
 Tiếng Việt
 
 Any other language falls back to English. Numbers follow your language too (21,5 °C in Polish,
-12 000 lx). Plant names come from Open Plantbook and stay in Latin.
+12 000 lx). Plant names are not translated: built-in plants show an English name with the Latin
+name in brackets, and species from Open Plantbook show their Latin name.
 
 The translations were written with AI and have **not** been reviewed by native speakers, so some
 wording may be off. Corrections are very welcome: each language is one small file in
 [`src/locales/`](src/locales/), and a missing string will not compile. To add a language, copy
 `en.ts`, translate it and register it in `src/i18n.ts`.
 
+## 🎯 What it does, and what it leaves out
+
+Plant Care Card answers one question well: *is my plant OK right now, and if not, what should I
+change?* It deliberately stays small. It does **not** send notifications, schedule care tasks or
+keep a plant diary, so it cannot alert you while the dashboard is closed.
+
 ## 🚀 Install in a few clicks
 
-**With HACS** (recommended):
+**With the Marketplace** (called HACS before Home Assistant 2026.11, recommended):
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=smart-home-guide-blog&repository=ha-plant-care-card&category=plugin)
+
+1. Select the button above, or open the Marketplace and use **Add from link**
+2. Paste `https://github.com/smart-home-guide-blog/ha-plant-care-card`
+3. Install **Plant Care Card** and reload your browser 🎉
+
+**With HACS before Home Assistant 2026.11:**
 
 1. HACS → ⋮ → **Custom repositories**
 2. Paste `https://github.com/smart-home-guide-blog/ha-plant-care-card`, choose **Dashboard**
    (called "Plugin" in older HACS versions)
 3. Install **Plant Care Card** and reload your browser 🎉
 
-HACS adds the resource for you.
+HACS and the Marketplace add the resource for you.
 
 <details>
 <summary>Prefer to install by hand?</summary>
@@ -210,8 +232,9 @@ behind Smart Home Guide. Code written that way can be confidently wrong, so the 
 ask you to take it on trust. Instead:
 
 - **Every plant range comes from Open Plantbook**, either copied by value into the built-in list
-  with its record named, or read through your own integration. AI is never the source of a
-  number.
+  with its record named, or read through your own integration. The only exceptions are two
+  temperature bounds replaced by what three agreeing institutions publish, each listed with its
+  sources (see [Honest by design](#-honest-by-design)). AI is never the source of a number.
 - **Every change goes through CI:** Biome lint, a strict TypeScript check, unit tests that render
   the shipped bundle, a coverage floor, CodeQL, a dependency review and a check that
   `dist/` is exactly what the source builds to.
