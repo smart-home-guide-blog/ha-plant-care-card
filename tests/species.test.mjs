@@ -87,7 +87,9 @@ test("a temperature bound that differs from Open Plantbook is backed by 3 or mor
 test("no source from a site whose terms forbid automated access is used", () => {
   for (const [key, entry] of entries) {
     for (const source of entry.temperature_sources ?? []) {
-      assert.doesNotMatch(source.url, /aos\.org|rhs\.org\.uk/, `${key}: excluded source used`);
+      const host = new URL(source.url).hostname;
+      const excluded = ["aos.org", "rhs.org.uk"].some((site) => host === site || host.endsWith(`.${site}`));
+      assert.equal(excluded, false, `${key}: excluded source used`);
     }
   }
 });
