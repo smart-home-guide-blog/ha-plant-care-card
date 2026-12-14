@@ -1,0 +1,32 @@
+name: Plant request
+description: A plant is missing from the built-in list and you would like it added
+labels: ["species"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. Every plant added to the built-in list gets its ranges checked against a published source, so a request with a link to one is the fastest to finish.
+  - type: input
+    id: common_name
+    attributes:
+      label: Plant name
+      placeholder: "Calathea orbifolia"
+    validations:
+      required: true
+  - type: input
+    id: latin_name
+    attributes:
+      label: Latin name
+      description: The botanical name, if you know it. It is how the plant is matched.
+      placeholder: "Goeppertia orbifolia"
+  - type: input
+    id: source
+    attributes:
+      label: Link to care ranges (optional)
+      description: A page that gives moisture, light, temperature or conductivity ranges for this plant, for example from a botanical garden or Open Plantbook.
+      placeholder: "https://"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: For example how you grow it, or what the card shows for it today.
