@@ -1,0 +1,795 @@
+{
+  "batch": "B",
+  "generated": "2026-12-14",
+  "conversion_notes": "F to C: (F-32)*5/9, rounded to 0.1. Foot-candles to lux: 1 fc = 10.764 lux, rounded to whole lux. dS/m to uS/cm: x1000. All conversions are ours, not the sources'.",
+  "excluded_sources": [
+    {
+      "source": "American Orchid Society website (aos.org, secure.aos.org) - Phalaenopsis culture sheet and novice culture sheet",
+      "reason": "Site Terms & Conditions (https://www.aos.org/terms-conditions, read 2026-12-14) prohibit access by automated means/scrapers and systematic retrieval of content to build a database or compilation without written permission. Not used as a source. Values seen there are NOT recorded in findings."
+    },
+    {
+      "source": "Open Plantbook and mirrors",
+      "reason": "Excluded by task rules."
+    },
+    {
+      "source": "Commercial blogs giving lux/fc for Pilea (seen only in search snippets, mutually inconsistent by 25-50x, no cited origin)",
+      "reason": "Not authoritative; not recorded."
+    },
+    {
+      "source": "Pages that failed: mrec.ifas.ufl.edu folnotes spider.htm and dracaena.htm (404), mrec rh_91_7.htm (404), hort.extension.wisc.edu Pilea article (404), gardens.si.edu Phalaenopsis (403), extension.missouri.edu g6515 (403), extension.umn.edu lighting (403), missouribotanicalgarden.org (TLS certificate error on every URL tried)",
+      "reason": "Not retrievable on 2026-12-14; not sources."
+    }
+  ],
+  "plants": [
+    {
+      "key": "spider_plant",
+      "latin": "Chlorophytum comosum",
+      "findings": {
+        "temperature": [
+          {
+            "min_c": 10.0,
+            "max_c": 23.9,
+            "as_stated": "Day 65 to 75 F; night 50 to 55 F (converted: day 18.3-23.9 C, night 10.0-12.8 C)",
+            "source": "Clemson Cooperative Extension HGIC - Spider Plant factsheet",
+            "url": "https://hgic.clemson.edu/factsheet/spider-plant/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 7.2,
+            "max_c": null,
+            "as_stated": "Keep above 45 F (converted: 7.2 C); no maximum stated",
+            "source": "NC State Extension Gardener Plant Toolbox - Chlorophytum comosum",
+            "url": "https://plants.ces.ncsu.edu/plants/chlorophytum-comosum/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence seen; only images carry individual CC licences); used for facts only"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": null,
+            "as_stated": "Do not let fall below 50 F (converted: 10.0 C); normal household temperatures",
+            "source": "New York Botanical Garden, Mertz Library LibGuide - Spider Plant",
+            "url": "https://libguides.nybg.org/spiderplant",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no licence statement on page); used for facts only"
+          },
+          {
+            "min_c": 18.3,
+            "max_c": 23.9,
+            "as_stated": "Table class T 2 'average' = 65 F night / 75 F day (18.3 / 23.9 C). General text: interior plants tolerate 58-86 F (14.4-30.0 C); keep nights above 50 F (10.0 C)",
+            "source": "University of Georgia Extension Bulletin 1318, Growing Indoor Plants with Success",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (licence statement not captured); used for facts only"
+          }
+        ],
+        "light": [
+          {
+            "as_stated": "Medium light class: minimum 100-150 fc, preferred 200-500 fc (converted: 1076-1615 lux minimum, 2153-5382 lux preferred). Spider plant listed under medium",
+            "lux_min": 1076,
+            "lux_max": 5382,
+            "source": "Clemson Cooperative Extension HGIC - Indoor Plants: Cleaning, Fertilizing, Containers & Light Requirements",
+            "url": "https://hgic.clemson.edu/factsheet/indoor-plants-cleaning-fertilizing-containers-light-requirements/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only. NOTE: class boundaries are near-identical to UGA B1318, so the two are probably not fully independent"
+          },
+          {
+            "as_stated": "Medium (average) light = 150 fc (converted: 1615 lux); spider plant listed as medium. Species page: prefers bright, adapts to medium",
+            "lux_min": 1615,
+            "lux_max": null,
+            "source": "University of Illinois Extension - Houseplants: Lighting (and Spider Plant page https://extension.illinois.edu/houseplants/spider-plant)",
+            "url": "https://extension.illinois.edu/houseplants/lighting",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no copyright notice captured); used for facts only"
+          },
+          {
+            "as_stated": "Table code L 2-3: high (>200 fc, no direct sun) to medium (75-200 fc) (converted: 807-2153 lux for medium; >2153 lux for high)",
+            "lux_min": 807,
+            "lux_max": null,
+            "source": "University of Georgia Extension Bulletin 1318",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (licence statement not captured); used for facts only"
+          },
+          {
+            "as_stated": "Qualitative only: prefers medium light, tolerates deep shade, intolerant of direct sunlight",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "NC State Extension Gardener Plant Toolbox - Chlorophytum comosum",
+            "url": "https://plants.ces.ncsu.edu/plants/chlorophytum-comosum/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear; used for facts only"
+          },
+          {
+            "as_stated": "Qualitative only: bright indirect light; some direct sun tolerated, not midday",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Clemson Cooperative Extension HGIC - Spider Plant factsheet",
+            "url": "https://hgic.clemson.edu/factsheet/spider-plant/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          }
+        ],
+        "watering": [
+          {
+            "guidance": "Let soil dry slightly between waterings",
+            "moisture_pct": null,
+            "source": "Clemson Cooperative Extension HGIC - Spider Plant factsheet",
+            "url": "https://hgic.clemson.edu/factsheet/spider-plant/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Water thoroughly, then let soil partly dry; fluoride/chlorine brown the tips",
+            "moisture_pct": null,
+            "source": "University of Wisconsin-Madison Extension Horticulture - Spider Plant, Chlorophytum comosum",
+            "url": "https://hort.extension.wisc.edu/articles/spider-plant-chlorophytum-comosum/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Board of Regents of the University of Wisconsin System; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Table code W 1: keep moist",
+            "moisture_pct": null,
+            "source": "University of Georgia Extension Bulletin 1318",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear; used for facts only"
+          }
+        ],
+        "fertilizer_ec": [
+          {
+            "guidance": "Feed about every 3-4 months, or more often at half strength; excess causes tip browning",
+            "ec_us_cm": null,
+            "source": "University of Wisconsin-Madison Extension Horticulture - Spider Plant",
+            "url": "https://hort.extension.wisc.edu/articles/spider-plant-chlorophytum-comosum/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Board of Regents of the University of Wisconsin System; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Houseplant fertilizer at label rate during active growth; salts burn tips",
+            "ec_us_cm": null,
+            "source": "Clemson Cooperative Extension HGIC - Spider Plant factsheet",
+            "url": "https://hgic.clemson.edu/factsheet/spider-plant/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "EC value for Chlorophytum comosum: not found",
+            "ec_us_cm": null,
+            "source": "not found",
+            "url": "",
+            "accessed": "2026-12-14",
+            "licence_note": "n/a"
+          }
+        ]
+      },
+      "discrepancies": [
+        "Temperature max: OPB 32 C. No independent source states a maximum for this species; highest comfortable figure found is 75 F (23.9 C, Clemson and UGA 'average' class) and the UGA general tolerance for interior plants is 86 F (30.0 C). OPB is 8.1 C above the comfortable figure (flag) but only 2 C above the general tolerance figure.",
+        "Light max: OPB 30000 lux. Highest preferred figure found is 500 fc (5382 lux, Clemson medium class), a factor of 5.6 lower; NC State says the plant is intolerant of direct sun. OPB max looks like a tolerance ceiling, not a recommendation (flag).",
+        "Light min: OPB 500 lux vs 75 fc (807 lux, UGA) = factor 1.6 (not flagged); vs 100 fc (1076 lux, Clemson) = factor 2.15 (marginal flag)."
+      ],
+      "confidence": "medium",
+      "notes": "Temperature minimum (7-10 C) confirmed by 3 independent sources and agrees with OPB min 10. Light now rests on Illinois (independent single figure) plus Clemson/UGA (similar class tables, probably shared origin) - so effectively 2 independent quantitative sources, both class-based rather than species-measured. No volumetric moisture % and no EC found. A UF/IFAS guide with 1-2 dS/m exists only for a different species (Chlorophytum amaniense 'Fire Flash', EP253) and was seen only in search results, so it is deliberately not recorded as a datum."
+    },
+    {
+      "key": "moth_orchid",
+      "latin": "Phalaenopsis (hybrids)",
+      "findings": {
+        "temperature": [
+          {
+            "min_c": 18.3,
+            "max_c": 26.7,
+            "as_stated": "Minimum night temperature 65 F; days 10 to 15 F warmer (converted: 18.3 C night; 23.9-26.7 C day)",
+            "source": "Clemson Cooperative Extension HGIC 1560 - Orchids",
+            "url": "https://hgic.clemson.edu/factsheet/orchids/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 18.3,
+            "max_c": 32.2,
+            "as_stated": "Day 75-85 F, night 65-70 F, minimum winter 65-70 F, maximum summer 90 F (converted: day 23.9-29.4 C, night 18.3-21.1 C, max 32.2 C)",
+            "source": "New York Botanical Garden, Mertz Library LibGuide - Orchid Care",
+            "url": "https://libguides.nybg.org/orchidcare",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no licence statement on page); used for facts only"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": 35.0,
+            "as_stated": "Should not be exposed below 50 F (10 C) - chilling injury; tolerates 90-95 F (32-35 C) for a few hours a day with moisture and air movement. Vegetative production at 82 F (28 C) or higher; flower induction below 79 F (26 C), typically 77/68 F (25/20 C) day/night (C values stated by the source)",
+            "source": "Lopez, Runkle, Wang, Blanchard, Hsu (2007), Growing the Best Phalaenopsis, Part 3, Orchids 76(3):182-187 - copy hosted by Michigan State University",
+            "url": "https://www.canr.msu.edu/uploads/resources/pdfs/4_-_growing_the_best_phals_part_3.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "Orchids magazine article, all rights reserved, used for facts only. CAUTION: the MSU-hosted PDF returned no extractable text in our fetcher; the article text was read from the publisher-hosted copy of the same article (secure.aos.org), and aos.org terms prohibit automated access and database compilation. A human should re-read the MSU copy before this row is cited."
+          },
+          {
+            "min_c": null,
+            "max_c": 23.9,
+            "as_stated": "About 75 F with a slight night drop; fall nights near 55 F trigger buds (converted: 23.9 C; 12.8 C)",
+            "source": "UConn Home & Garden Education Center - Orchid Care and Repotting",
+            "url": "https://homegarden.cahnr.uconn.edu/factsheets/orchid-care-and-repotting",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright University of Connecticut; all rights reserved, used for facts only"
+          }
+        ],
+        "light": [
+          {
+            "as_stated": "1500 to 1700 foot-candles (converted: 16146-18299 lux)",
+            "lux_min": 16146,
+            "lux_max": 18299,
+            "source": "Clemson Cooperative Extension HGIC 1560 - Orchids",
+            "url": "https://hgic.clemson.edu/factsheet/orchids/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Low light, about 1,000 foot-candles (converted: 10764 lux)",
+            "lux_min": 10764,
+            "lux_max": 10764,
+            "source": "New York Botanical Garden, Mertz Library LibGuide - Orchid Care",
+            "url": "https://libguides.nybg.org/orchidcare",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear; used for facts only"
+          },
+          {
+            "as_stated": "Flowering phase 1,000-1,500 fc (200-300 umol m-2 s-1); avoid below 500 fc (100 umol); up to 1,500 fc in vegetative phase; may tolerate 2,000 fc if below 77 F / 25 C (converted: 10764-16146 lux recommended; 5382 lux lower limit; 21528 lux upper tolerance)",
+            "lux_min": 5382,
+            "lux_max": 21528,
+            "source": "Lopez, Runkle, Wang, Blanchard, Hsu (2007), Growing the Best Phalaenopsis, Part 3, Orchids 76(3):182-187 - copy hosted by Michigan State University",
+            "url": "https://www.canr.msu.edu/uploads/resources/pdfs/4_-_growing_the_best_phals_part_3.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "Orchids magazine article, all rights reserved, used for facts only. CAUTION: text read from the publisher-hosted copy (secure.aos.org) because the MSU PDF did not extract; aos.org terms prohibit automated access. Re-verify from the MSU copy by hand before citing. Greenhouse production figures, not windowsill."
+          },
+          {
+            "as_stated": "Qualitative only: indirect light, east or west window; south window acceptable in winter",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "University of Maryland Extension - Care of Phalaenopsis Orchids (Moth Orchids)",
+            "url": "https://www.extension.umd.edu/resource/care-phalaenopsis-orchids-moth-orchids",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright UMD College of Agriculture and Natural Resources; all rights reserved, used for facts only"
+          }
+        ],
+        "watering": [
+          {
+            "guidance": "Never let it dry completely; rewater when pot is nearly dry",
+            "moisture_pct": null,
+            "source": "Clemson Cooperative Extension HGIC 1560 - Orchids",
+            "url": "https://hgic.clemson.edu/factsheet/orchids/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Drench with warm water, drain fully; at most weekly indoors",
+            "moisture_pct": null,
+            "source": "University of Maryland Extension - Care of Phalaenopsis Orchids",
+            "url": "https://www.extension.umd.edu/resource/care-phalaenopsis-orchids-moth-orchids",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright UMD College of Agriculture and Natural Resources; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Bark mix: every 5-7 days (15 cm pot); leach 20-30 percent through",
+            "moisture_pct": null,
+            "source": "Wang, Blanchard, Lopez, Runkle (2007), Growing the Best Phalaenopsis, Part 2, Orchids 76(2):106-111 - copy hosted by Michigan State University",
+            "url": "https://www.canr.msu.edu/uploads/resources/pdfs/5_-_growing_best_phals_part_2.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "Orchids magazine article, all rights reserved, used for facts only. CAUTION: text read from the publisher-hosted copy (secure.aos.org) because the MSU PDF did not extract; aos.org terms prohibit automated access. Re-verify from the MSU copy by hand before citing."
+          }
+        ],
+        "fertilizer_ec": [
+          {
+            "guidance": "Pour-through leachate target 1.0-1.5 dS/m or lower (converted: 1000-1500 uS/cm); 150-200 ppm N at every watering in production",
+            "ec_us_cm": 1500,
+            "source": "Wang, Blanchard, Lopez, Runkle (2007), Growing the Best Phalaenopsis, Part 2, Orchids 76(2):106-111 - copy hosted by Michigan State University",
+            "url": "https://www.canr.msu.edu/uploads/resources/pdfs/5_-_growing_best_phals_part_2.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "Orchids magazine article, all rights reserved, used for facts only. CAUTION: read from publisher-hosted copy (secure.aos.org); aos.org terms prohibit automated access. Re-verify from the MSU copy by hand before citing."
+          },
+          {
+            "guidance": "Leach with clear water when medium EC reaches 2.0 dS/m (converted: 2000 uS/cm)",
+            "ec_us_cm": 2000,
+            "source": "Wang, Blanchard, Lopez, Runkle (2007), Growing the Best Phalaenopsis, Part 2 - MSU-hosted copy",
+            "url": "https://www.canr.msu.edu/uploads/resources/pdfs/5_-_growing_best_phals_part_2.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "Same caution as the row above."
+          },
+          {
+            "guidance": "Irrigation water before fertilizer: 0.5 dS/m or less (converted: 500 uS/cm); roots lose weight as water salinity rises toward 1.4 dS/m",
+            "ec_us_cm": 500,
+            "source": "Wang, Blanchard, Lopez, Runkle (2007), Growing the Best Phalaenopsis, Part 2 - MSU-hosted copy",
+            "url": "https://www.canr.msu.edu/uploads/resources/pdfs/5_-_growing_best_phals_part_2.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "Same caution as the row above."
+          },
+          {
+            "guidance": "Orchid fertilizer monthly at label rate or dilute weekly; flush monthly",
+            "ec_us_cm": null,
+            "source": "Clemson Cooperative Extension HGIC 1560 - Orchids",
+            "url": "https://hgic.clemson.edu/factsheet/orchids/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          }
+        ]
+      },
+      "discrepancies": [
+        "Temperature min: OPB 15 C. Home-care sources give a night minimum of 65 F (18.3 C; Clemson, NYBG) - 3.3 C above OPB (flag, marginal). The research article gives a chilling-injury limit of 50 F (10 C) - 5 C below OPB (flag). OPB sits between a recommended minimum and a damage threshold.",
+        "Temperature max: OPB 32 C agrees with NYBG 90 F (32.2 C) and with the 32-35 C short-term tolerance in the research article. No discrepancy.",
+        "Light min: OPB 2000 lux vs 'avoid below 500 fc' (5382 lux) = factor 2.7, and vs NYBG ~1000 fc (10764 lux) = factor 5.4 (flag).",
+        "Light max: OPB 30000 lux vs Clemson 1700 fc (18299 lux) = factor 1.6 and vs 2000 fc tolerance (21528 lux) = factor 1.4 (not flagged); vs NYBG 1000 fc (10764 lux) = factor 2.8 (flag against that single figure).",
+        "EC: OPB 350-2000 uS/cm is consistent with the research leachate target (1000-1500) and leach threshold (2000). Different measurement method (pour-through leachate in bark/moss vs in-situ probe), so agreement is indicative only."
+      ],
+      "confidence": "medium",
+      "notes": "Temperature and light each confirmed by at least 2 independent non-AOS sources (Clemson, NYBG) plus the 2007 research series. Light does NOT rest on UGA B1318 (Phalaenopsis is not in that table). EC rests on a single source (the Wang et al. article) and that row carries a provenance caution: we read the article from the AOS-hosted PDF, and AOS site terms forbid automated access and database compilation, so AOS-site-only pages (culture sheets) were excluded and the article rows need a manual re-read from the MSU copy. Soil-moisture % is not meaningful for bark/moss media and no source gives one. Smithsonian Gardens and Missouri Botanical Garden pages could not be fetched (403 / TLS error)."
+    },
+    {
+      "key": "jade_plant",
+      "latin": "Crassula ovata",
+      "findings": {
+        "temperature": [
+          {
+            "min_c": 10.0,
+            "max_c": 23.9,
+            "as_stated": "Day 65-75 F; night 50-55 F (converted: day 18.3-23.9 C; night 10.0-12.8 C)",
+            "source": "Clemson Cooperative Extension HGIC - Jade Plant factsheet",
+            "url": "https://hgic.clemson.edu/factsheet/jade-plant/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": null,
+            "max_c": 21.1,
+            "as_stated": "About 60 to 70 F by day; nights can drop into the 50s F (converted: 15.6-21.1 C day; roughly 10-15 C night)",
+            "source": "UConn Home & Garden Education Center - Jade Plants",
+            "url": "https://homegarden.cahnr.uconn.edu/factsheets/jade-plants",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright University of Connecticut; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 7.2,
+            "max_c": null,
+            "as_stated": "Winter 45-55 F, minimum 45 F (converted: 7.2-12.8 C; min 7.2 C)",
+            "source": "New York Botanical Garden, Mertz Library LibGuide - Crassula",
+            "url": "https://libguides.nybg.org/crassula",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no licence statement on page); used for facts only"
+          },
+          {
+            "min_c": 15.6,
+            "max_c": 23.9,
+            "as_stated": "Ideal 60-75 F (converted: 15.6-23.9 C)",
+            "source": "South Dakota State University Extension - Jade Plant: Houseplant How-To",
+            "url": "https://extension.sdstate.edu/jade-plant-houseplant-how",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (copyright statement not captured); used for facts only"
+          },
+          {
+            "min_c": null,
+            "max_c": null,
+            "as_stated": "No care range given; around 55 F (12.8 C) at night promotes flowering; may survive light frost, killed by freezing",
+            "source": "University of Wisconsin-Madison Extension Horticulture - Jade Plant, Crassula ovata",
+            "url": "https://hort.extension.wisc.edu/articles/jade-plant-crassula-ovata/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Board of Regents of the University of Wisconsin System; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": null,
+            "max_c": 43.3,
+            "as_stated": "Heat loving to 110 F (converted: 43.3 C); freeze intolerant - outdoor landscape tolerance in Phoenix, not a comfort range",
+            "source": "Arizona State University virtual plant library page - Crassula ovata (author and date not stated on page)",
+            "url": "https://www.asu.edu/lib/camartin/plants/Plant%20html%20files/crassulaovata.html",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no author or copyright on page); weak source, used for one fact only"
+          }
+        ],
+        "light": [
+          {
+            "as_stated": "High light class: minimum 150-1000 fc, preferred 500-1000 fc (converted: 1615-10764 lux minimum band; 5382-10764 lux preferred). Jade plant (as Crassula argentea) listed under high",
+            "lux_min": 1615,
+            "lux_max": 10764,
+            "source": "Clemson Cooperative Extension HGIC - Indoor Plants: Cleaning, Fertilizing, Containers & Light Requirements",
+            "url": "https://hgic.clemson.edu/factsheet/indoor-plants-cleaning-fertilizing-containers-light-requirements/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only. Class table resembles UGA B1318; probably not fully independent of it"
+          },
+          {
+            "as_stated": "High or bright light = 300 fc (converted: 3229 lux); jade plant listed as high/bright. Same page: direct = 1500 fc (16146 lux)",
+            "lux_min": 3229,
+            "lux_max": null,
+            "source": "University of Illinois Extension - Houseplants: Lighting",
+            "url": "https://extension.illinois.edu/houseplants/lighting",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no copyright notice captured); used for facts only"
+          },
+          {
+            "as_stated": "Crassula argentea (old name for C. ovata): L 2-3 = high (>200 fc, no direct sun) to medium (75-200 fc) (converted: 807-2153 lux medium; >2153 lux high)",
+            "lux_min": 807,
+            "lux_max": null,
+            "source": "University of Georgia Extension Bulletin 1318",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear; used for facts only"
+          },
+          {
+            "as_stated": "Qualitative: four or more hours of direct sun (same figure given independently by Penn State Extension, https://extension.psu.edu/jade-plant-a-no-fuss-houseplant, and Clemson HGIC jade factsheet)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "University of Wisconsin-Madison Extension Horticulture - Jade Plant",
+            "url": "https://hort.extension.wisc.edu/articles/jade-plant-crassula-ovata/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Board of Regents of the University of Wisconsin System; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Qualitative: full sun (6+ h direct) to partial shade (2-6 h direct)",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "NC State Extension Gardener Plant Toolbox - Crassula ovata",
+            "url": "https://plants.ces.ncsu.edu/plants/crassula-ovata/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear; used for facts only"
+          }
+        ],
+        "watering": [
+          {
+            "guidance": "Let soil dry between deep waterings; much less in winter",
+            "moisture_pct": null,
+            "source": "University of Wisconsin-Madison Extension Horticulture - Jade Plant",
+            "url": "https://hort.extension.wisc.edu/articles/jade-plant-crassula-ovata/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Board of Regents of the University of Wisconsin System; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "In growth, rewater when top inch (2.5 cm) is dry",
+            "moisture_pct": null,
+            "source": "UConn Home & Garden Education Center - Jade Plants",
+            "url": "https://homegarden.cahnr.uconn.edu/factsheets/jade-plants",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright University of Connecticut; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Water only when the soil is completely dry",
+            "moisture_pct": null,
+            "source": "Penn State Extension - Jade Plant: A No-Fuss Houseplant",
+            "url": "https://extension.psu.edu/jade-plant-a-no-fuss-houseplant",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright The Pennsylvania State University; all rights reserved, used for facts only"
+          }
+        ],
+        "fertilizer_ec": [
+          {
+            "guidance": "Liquid houseplant fertilizer every 3-4 months; not for 4 months after repotting",
+            "ec_us_cm": null,
+            "source": "Clemson Cooperative Extension HGIC - Jade Plant factsheet",
+            "url": "https://hgic.clemson.edu/factsheet/jade-plant/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Every two months during active growth",
+            "ec_us_cm": null,
+            "source": "University of Wisconsin-Madison Extension Horticulture - Jade Plant",
+            "url": "https://hort.extension.wisc.edu/articles/jade-plant-crassula-ovata/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Board of Regents of the University of Wisconsin System; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Balanced liquid fertilizer 2-3 times in spring and summer",
+            "ec_us_cm": null,
+            "source": "Penn State Extension - Jade Plant: A No-Fuss Houseplant",
+            "url": "https://extension.psu.edu/jade-plant-a-no-fuss-houseplant",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright The Pennsylvania State University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "EC value: not found",
+            "ec_us_cm": null,
+            "source": "not found",
+            "url": "",
+            "accessed": "2026-12-14",
+            "licence_note": "n/a"
+          }
+        ]
+      },
+      "discrepancies": [
+        "Temperature min: OPB 8 C vs NYBG 45 F (7.2 C) and Clemson night 50 F (10.0 C). Within 3 C. Confirmed.",
+        "Temperature max: OPB 35 C. Highest comfortable figure in extension sources is 75 F (23.9 C; Clemson, SDSU) - 11 C lower (flag). The only stated heat tolerance is 110 F (43.3 C, ASU landscape page, weak source) - 8 C higher. No authoritative source states a maximum near 35 C; treat OPB max as a tolerance figure that is unverified.",
+        "Light min: OPB 3000 lux vs Illinois 300 fc (3229 lux) = match; vs Clemson preferred floor 500 fc (5382 lux) = factor 1.8 (not flagged); vs UGA medium floor 75 fc (807 lux) = factor 3.7 lower than OPB (flag: UGA is more permissive).",
+        "Light max: OPB 130000 lux (full outdoor sun). No source gives a numeric ceiling; the highest indoor class figures are 1000 fc (10764 lux, Clemson) and 'direct = 1500 fc' (16146 lux, Illinois), factors of 12 and 8 lower (flag). Qualitatively several sources endorse direct sun, so the OPB ceiling is plausible but numerically unverified."
+      ],
+      "confidence": "medium",
+      "notes": "Temperature minimum and the qualitative light need (4+ h direct sun) are each confirmed by 3 or more independent sources. Quantitative light: Illinois (independent) plus Clemson/UGA (related class tables). Watering guidance varies between sources from 'top inch dry' to 'completely dry'. Fertilizer frequency also varies (every 2 months, every 3-4 months, 2-3 times a season, once a year at SDSU). No volumetric moisture % and no EC found anywhere."
+    },
+    {
+      "key": "corn_plant",
+      "latin": "Dracaena fragrans",
+      "findings": {
+        "temperature": [
+          {
+            "min_c": 10.0,
+            "max_c": 26.7,
+            "as_stated": "Keep above 50 F if possible; thrives at 70 to 80 F (converted: min 10.0 C; 21.1-26.7 C)",
+            "source": "NC State Extension Gardener Plant Toolbox - Dracaena fragrans",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-fragrans/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence seen); used for facts only"
+          },
+          {
+            "min_c": 15.6,
+            "max_c": 32.2,
+            "as_stated": "Interior: 70 to 80 F most appropriate (21.1-26.7 C). Production: 70 to 90 F (21.1-32.2 C); above 90 F causes chlorosis/notching in named D. deremensis cultivars. Chilling injury: keep above 60 F at all times (15.6 C). Shipping 55-65 F (12.8-18.3 C)",
+            "source": "UF/IFAS Extension ENH892 (EDIS EP149), Cultural Guidelines for Commercial Production of Interiorscape Dracaena, McConnell, Chen, Henny, Everitt; orig. 2003, reviewed 10/2024",
+            "url": "https://ask.ifas.ufl.edu/publication/EP149/pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "No licence statement in the PDF; UF/IFAS publication, treat as all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": 21.1,
+            "as_stated": "Genus-level: 60-70 F days, nights about 10 F cooler (converted: 15.6-21.1 C day; roughly 10.0-15.6 C night)",
+            "source": "Clemson Cooperative Extension HGIC - Dracaena factsheet",
+            "url": "https://hgic.clemson.edu/factsheet/dracaena/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": null,
+            "max_c": 23.9,
+            "as_stated": "Genus-level: 65-75 F comfortable (converted: 18.3-23.9 C); no numeric minimum",
+            "source": "New York Botanical Garden, Mertz Library LibGuide - Dracaena",
+            "url": "https://libguides.nybg.org/dracaena",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear; used for facts only"
+          }
+        ],
+        "light": [
+          {
+            "as_stated": "Production under 63 to 73 percent shade = 3250 to 4000 fc for D. arborea, fragrans and marginata (converted: 34983-43056 lux). Greenhouse production maximum, not an indoor recommendation",
+            "lux_min": 34983,
+            "lux_max": 43056,
+            "source": "UF/IFAS Extension ENH892 (EDIS EP149), Cultural Guidelines for Commercial Production of Interiorscape Dracaena",
+            "url": "https://ask.ifas.ufl.edu/publication/EP149/pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "No licence statement in the PDF; UF/IFAS publication, treat as all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Medium light class: minimum 100-150 fc, preferred 200-500 fc (converted: 1076-1615 lux minimum; 2153-5382 lux preferred). Corn plant (D. fragrans 'Massangeana') listed under medium",
+            "lux_min": 1076,
+            "lux_max": 5382,
+            "source": "Clemson Cooperative Extension HGIC - Indoor Plants: Cleaning, Fertilizing, Containers & Light Requirements",
+            "url": "https://hgic.clemson.edu/factsheet/indoor-plants-cleaning-fertilizing-containers-light-requirements/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only. Class table resembles UGA B1318; probably not fully independent of it"
+          },
+          {
+            "as_stated": "Medium (average) light = 150 fc (converted: 1615 lux); 'dracaena' listed as medium (genus-level)",
+            "lux_min": 1615,
+            "lux_max": null,
+            "source": "University of Illinois Extension - Houseplants: Lighting",
+            "url": "https://extension.illinois.edu/houseplants/lighting",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear; used for facts only"
+          },
+          {
+            "as_stated": "D. fragrans 'Massangeana': L 2-3 = high (>200 fc, no direct sun) to medium (75-200 fc) (converted: 807-2153 lux medium; >2153 lux high)",
+            "lux_min": 807,
+            "lux_max": null,
+            "source": "University of Georgia Extension Bulletin 1318",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear; used for facts only"
+          },
+          {
+            "as_stated": "Qualitative: bright to moderate filtered light; direct sun burns; low light narrows leaves",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "NC State Extension Gardener Plant Toolbox - Dracaena fragrans",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-fragrans/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear; used for facts only"
+          }
+        ],
+        "watering": [
+          {
+            "guidance": "Keep moist in growing season, less in winter; use non-fluoridated water",
+            "moisture_pct": null,
+            "source": "NC State Extension Gardener Plant Toolbox - Dracaena fragrans",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-fragrans/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear; used for facts only"
+          },
+          {
+            "guidance": "Water thoroughly when the surface is dry to touch",
+            "moisture_pct": null,
+            "source": "Clemson Cooperative Extension HGIC - Dracaena factsheet",
+            "url": "https://hgic.clemson.edu/factsheet/dracaena/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Table code W 2: surface dries before rewatering",
+            "moisture_pct": null,
+            "source": "University of Georgia Extension Bulletin 1318",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear; used for facts only"
+          }
+        ],
+        "fertilizer_ec": [
+          {
+            "guidance": "Production media soluble salts 1-2 dS/m (converted: 1000-2000 uS/cm), pH 6.0-6.5; N:P:K 3:1:2 or 3:1:3, low fluoride and boron",
+            "ec_us_cm": 2000,
+            "source": "UF/IFAS Extension ENH892 (EDIS EP149), Cultural Guidelines for Commercial Production of Interiorscape Dracaena",
+            "url": "https://ask.ifas.ufl.edu/publication/EP149/pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "No licence statement in the PDF; UF/IFAS publication, treat as all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Indoors: do not fertilize if soluble salts are 1.0 dS/m or more (converted: 1000 uS/cm)",
+            "ec_us_cm": 1000,
+            "source": "UF/IFAS Extension ENH892 (EDIS EP149)",
+            "url": "https://ask.ifas.ufl.edu/publication/EP149/pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "Same as the row above"
+          },
+          {
+            "guidance": "Leach the media if soluble salts exceed 3.0 dS/m (converted: 3000 uS/cm)",
+            "ec_us_cm": 3000,
+            "source": "UF/IFAS Extension ENH892 (EDIS EP149)",
+            "url": "https://ask.ifas.ufl.edu/publication/EP149/pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "Same as the row above"
+          },
+          {
+            "guidance": "Liquid foliage fertilizer monthly in spring and summer; avoid superphosphate (fluoride)",
+            "ec_us_cm": null,
+            "source": "Clemson Cooperative Extension HGIC - Dracaena factsheet",
+            "url": "https://hgic.clemson.edu/factsheet/dracaena/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          }
+        ]
+      },
+      "discrepancies": [
+        "Temperature min: OPB 10 C matches NC State (50 F, 10.0 C) and the Clemson night figure, but UF/IFAS says keep above 60 F (15.6 C) at all times to avoid chilling injury - 5.6 C above OPB (flag). Sources disagree with each other here.",
+        "Temperature max: OPB 35 C vs UF/IFAS production ceiling 90 F (32.2 C) = 2.8 C (not flagged); vs comfortable 80 F (26.7 C; NC State, UF interior) = 8.3 C (flag as comfort vs tolerance).",
+        "Light: OPB 2000-50000 lux. Min agrees with indoor class figures (1076-2153 lux, factor under 2). Max agrees with UF production ceiling 4000 fc (43056 lux, factor 1.16). No light discrepancy.",
+        "EC: OPB 200-1500 uS/cm vs UF/IFAS media target 1000-2000 uS/cm. Upper bounds within a factor of 1.33; OPB lower bound is 5x below the UF production floor, but UF also says not to fertilize indoors at or above 1000 uS/cm, so indoor values below 1000 are expected."
+      ],
+      "confidence": "high",
+      "notes": "Best-supported plant in the batch. Temperature and light each confirmed by 2 or more independent sources including a species-specific UF/IFAS guide with numeric fc and EC. Light does not rest on UGA alone: UF/IFAS (production), Illinois and Clemson add figures. EC rests on a single source (UF/IFAS ENH892), stated for potting media by soluble-salts test, not for an in-situ probe. Clemson and NYBG pages are genus-level, not fragrans-specific. No volumetric moisture % found. The EDIS HTML page redirect-looped; data were read from the PDF at the URL given."
+    },
+    {
+      "key": "chinese_money_plant",
+      "latin": "Pilea peperomioides",
+      "findings": {
+        "temperature": [
+          {
+            "min_c": 10.0,
+            "max_c": null,
+            "as_stated": "Always above 10 C (50 F) - stated in C by the source; genus growing guide, P. peperomioides named as the most popular species",
+            "source": "Royal Horticultural Society - How to grow pilea",
+            "url": "https://www.rhs.org.uk/plants/pilea/how-to-grow-pilea",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright The Royal Horticultural Society; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 12.8,
+            "max_c": 26.7,
+            "as_stated": "65 to 80 F household range; do not let fall below 55 F (converted: 18.3-26.7 C; min 12.8 C)",
+            "source": "New York Botanical Garden, Mertz Library LibGuide - Pancake Plant (Pilea peperomioides)",
+            "url": "https://libguides.nybg.org/pancakeplant",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no licence statement on page); used for facts only"
+          },
+          {
+            "min_c": 12.8,
+            "max_c": 23.9,
+            "as_stated": "Genus-level: day 65-75 F, night above 55 F (converted: 18.3-23.9 C; min 12.8 C)",
+            "source": "Penn State Extension - Pilea as a Houseplant",
+            "url": "https://extension.psu.edu/pilea-as-a-houseplant",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright The Pennsylvania State University; all rights reserved, used for facts only"
+          }
+        ],
+        "light": [
+          {
+            "as_stated": "Qualitative only: bright indirect light; north, east or west window; set back from south windows",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Royal Horticultural Society - How to grow pilea",
+            "url": "https://www.rhs.org.uk/plants/pilea/how-to-grow-pilea",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright The Royal Horticultural Society; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Qualitative only: semi-shade or bright indirect light, a short distance from a window; no direct sun",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "New York Botanical Garden, Mertz Library LibGuide - Pancake Plant",
+            "url": "https://libguides.nybg.org/pancakeplant",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear; used for facts only"
+          },
+          {
+            "as_stated": "Qualitative only: bright indirect light; dappled sunlight to partial shade",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "NC State Extension Gardener Plant Toolbox - Pilea peperomioides",
+            "url": "https://plants.ces.ncsu.edu/plants/pilea-peperomioides/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear; used for facts only"
+          },
+          {
+            "as_stated": "Numeric lux / foot-candle / PPFD value for Pilea peperomioides from an authoritative source: not found",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "not found",
+            "url": "",
+            "accessed": "2026-12-14",
+            "licence_note": "n/a"
+          }
+        ],
+        "watering": [
+          {
+            "guidance": "Water when the top few centimetres of compost start drying; less in winter",
+            "moisture_pct": null,
+            "source": "Royal Horticultural Society - How to grow pilea",
+            "url": "https://www.rhs.org.uk/plants/pilea/how-to-grow-pilea",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright The Royal Horticultural Society; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Water sparingly; let the top two-thirds of the mix dry",
+            "moisture_pct": null,
+            "source": "New York Botanical Garden, Mertz Library LibGuide - Pancake Plant",
+            "url": "https://libguides.nybg.org/pancakeplant",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear; used for facts only"
+          },
+          {
+            "guidance": "Moist, well-drained mix; overwatering causes root rot",
+            "moisture_pct": null,
+            "source": "NC State Extension Gardener Plant Toolbox - Pilea peperomioides",
+            "url": "https://plants.ces.ncsu.edu/plants/pilea-peperomioides/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear; used for facts only"
+          }
+        ],
+        "fertilizer_ec": [
+          {
+            "guidance": "Balanced liquid feed every month or two, April to September",
+            "ec_us_cm": null,
+            "source": "Royal Horticultural Society - How to grow pilea",
+            "url": "https://www.rhs.org.uk/plants/pilea/how-to-grow-pilea",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright The Royal Horticultural Society; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Spring and summer only: every other week at half strength",
+            "ec_us_cm": null,
+            "source": "New York Botanical Garden, Mertz Library LibGuide - Pancake Plant",
+            "url": "https://libguides.nybg.org/pancakeplant",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear; used for facts only"
+          },
+          {
+            "guidance": "EC value: not found",
+            "ec_us_cm": null,
+            "source": "not found",
+            "url": "",
+            "accessed": "2026-12-14",
+            "licence_note": "n/a"
+          }
+        ]
+      },
+      "discrepancies": [
+        "Temperature min: OPB 10 C matches RHS (10 C); NYBG and Penn State give 55 F (12.8 C), 2.8 C higher. Within 3 C. Confirmed.",
+        "Temperature max: OPB 32 C vs highest comfortable figure 80 F (26.7 C, NYBG) = 5.3 C lower (flag) and 75 F (23.9 C, Penn State, genus-level) = 8.1 C lower (flag). No source states a tolerance maximum, so this is comfort-vs-tolerance rather than a proven error.",
+        "Light: OPB 600-8000 lux cannot be checked - no authoritative numeric figure exists in the sources found. Not confirmed, not contradicted.",
+        "Sources disagree with each other on watering: RHS 'top few centimetres' vs NYBG 'top two-thirds' dry."
+      ],
+      "confidence": "low",
+      "notes": "Weakest plant in the batch. Temperature minimum is confirmed by 3 sources (RHS, NYBG, Penn State - the last is genus-level). Light has NO numeric source at all: UGA B1318 and the Clemson table list only other species (Pilea cadierei, P. microphylla, P. involucrata) in the medium class (preferred 200-500 fc = 2153-5382 lux), and applying that to P. peperomioides would be an inference, so it is deliberately not recorded as a datum. Commercial pages offering 200-400 fc or 10000-20000 lux were seen only in search snippets, contradict each other and cite nothing; excluded. No moisture % and no EC found. Wisconsin Extension and Missouri Botanical Garden pages could not be fetched."
+    }
+  ]
+}

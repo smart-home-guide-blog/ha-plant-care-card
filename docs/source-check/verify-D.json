@@ -1,0 +1,919 @@
+{
+  "batch": "D",
+  "plants": [
+    {
+      "key": "dragon_tree",
+      "latin": "Dracaena marginata",
+      "findings": {
+        "temperature": [
+          {
+            "min_c": 15.6,
+            "max_c": 32.2,
+            "as_stated": "Production 70-90 F (21.1-32.2 C); above 90 F causes chlorosis (stated for other cultivars). Interior: 70-80 F (21.1-26.7 C) most appropriate. Keep above 60 F (15.6 C) at all times to avoid chilling injury. D. marginata chlorotic banding after several hours at 32-37 F (0-2.8 C). Shipping 55-65 F (12.8-18.3 C). F converted to C.",
+            "source": "UF/IFAS EDIS ENH892/EP149, Cultural Guidelines for Commercial Production of Interiorscape Dracaena",
+            "url": "https://ask.ifas.ufl.edu/publication/EP149",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": 21.1,
+            "as_stated": "Dracaena genus: day 60-70 F (15.6-21.1 C), night about 10 F cooler (approx 50-60 F = 10.0-15.6 C). No explicit minimum. F converted to C.",
+            "source": "Clemson HGIC 1504, Dracaena",
+            "url": "https://hgic.clemson.edu/factsheet/dracaena/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": null,
+            "max_c": null,
+            "as_stated": "Tolerates a wide range of indoor temperatures; no numbers given.",
+            "source": "Missouri Botanical Garden Plant Finder, Dracaena marginata",
+            "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b592",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Missouri Botanical Garden, all rights reserved, used for facts only (terms read: no automated-access ban found)"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": 30.0,
+            "as_stated": "General (all interior plants, not species-specific): tolerate 58-86 F (14.4-30.0 C); best 70-80 F day / 65-70 F night; avoid below 50 F (10.0 C). Species table T class 2 (middle class; legend mapping to 'average 65 F night / 75 F day' is presumed, verify). F converted to C.",
+            "source": "University of Georgia Extension Bulletin 1318, Growing Indoor Plants with Success",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia, no licence stated; all rights reserved, used for facts only"
+          }
+        ],
+        "light": [
+          {
+            "as_stated": "Table light class 2-4 (high down to low). Class definitions: low min 25-75 fc, medium min 75-150 fc (200-500 preferred), high min 150-1000 fc (500-1000 preferred). Range recorded = lowest class minimum 25 fc (269 lux) to high-class preferred top 1000 fc (10764 lux); 1 fc = 10.764 lux.",
+            "lux_min": 269,
+            "lux_max": 10764,
+            "source": "University of Georgia Extension Bulletin 1318, Growing Indoor Plants with Success",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia, no licence stated; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Medium light list, 75-150 fc (807-1615 lux); footnote: may also be conditioned to low light, 25-75 fc (269-807 lux). 1 fc = 10.764 lux.",
+            "lux_min": 269,
+            "lux_max": 1615,
+            "source": "University of Arizona Cooperative Extension AZ1025, Interior Plants: Selection and Care",
+            "url": "https://extension.arizona.edu/sites/extension.arizona.edu/files/pubs/az1025.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (University of Arizona Cooperative Extension, 1998; no licence in PDF)"
+          },
+          {
+            "as_stated": "PRODUCTION (shadehouse, not indoor): D. marginata under 63-73% shade, 3250-4000 fc (34983-43056 lux).",
+            "lux_min": 34983,
+            "lux_max": 43056,
+            "source": "UF/IFAS EDIS ENH892/EP149, Cultural Guidelines for Commercial Production of Interiorscape Dracaena",
+            "url": "https://ask.ifas.ufl.edu/publication/EP149",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          },
+          {
+            "as_stated": "Dracaena marginata listed in 'medium' class: minimum 100-150 fc (1076-1615 lux), 200-500 fc preferred (2153-5382 lux). NOTE: class scheme is the same lineage as UGA B1318; count with UGA as one source.",
+            "lux_min": 1076,
+            "lux_max": 5382,
+            "source": "Clemson HGIC, Indoor Plants - Cleaning, Fertilizing, Containers & Light Requirements",
+            "url": "https://hgic.clemson.edu/factsheet/indoor-plants-cleaning-fertilizing-containers-light-requirements/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Bright, indirect light ideal (qualitative only).",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "NC State Extension Gardener Plant Toolbox, Dracaena marginata",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-marginata/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence shown; photos individually CC-licensed)"
+          },
+          {
+            "as_stated": "Bright indirect light; tolerates low light with poorer colour (qualitative only).",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Missouri Botanical Garden Plant Finder, Dracaena marginata",
+            "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b592",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Missouri Botanical Garden, all rights reserved, used for facts only (terms read: no automated-access ban found)"
+          }
+        ],
+        "watering": [
+          {
+            "guidance": "Interior: keep media moist.",
+            "moisture_pct": null,
+            "source": "UF/IFAS EDIS ENH892/EP149, Cultural Guidelines for Commercial Production of Interiorscape Dracaena",
+            "url": "https://ask.ifas.ufl.edu/publication/EP149",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          },
+          {
+            "guidance": "Let soil surface dry, then water thoroughly.",
+            "moisture_pct": null,
+            "source": "Clemson HGIC 1504, Dracaena",
+            "url": "https://hgic.clemson.edu/factsheet/dracaena/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Let soil dry between waterings; never severely dry.",
+            "moisture_pct": null,
+            "source": "NC State Extension Gardener Plant Toolbox, Dracaena marginata",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-marginata/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence shown; photos individually CC-licensed)"
+          },
+          {
+            "guidance": "Evenly moist in growing season; reduce fall to late winter.",
+            "moisture_pct": null,
+            "source": "Missouri Botanical Garden Plant Finder, Dracaena marginata",
+            "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b592",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Missouri Botanical Garden, all rights reserved, used for facts only (terms read: no automated-access ban found)"
+          },
+          {
+            "guidance": "Water class 2: soil surface should dry before re-watering.",
+            "moisture_pct": null,
+            "source": "University of Georgia Extension Bulletin 1318, Growing Indoor Plants with Success",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia, no licence stated; all rights reserved, used for facts only"
+          }
+        ],
+        "fertilizer_ec": [
+          {
+            "guidance": "Production media soluble salts 1-2 dS/m (=1000-2000 uS/cm, x1000); pH 6.0-6.5. Extraction method not stated on page.",
+            "ec_us_cm": 2000,
+            "source": "UF/IFAS EDIS ENH892/EP149, Cultural Guidelines for Commercial Production of Interiorscape Dracaena",
+            "url": "https://ask.ifas.ufl.edu/publication/EP149",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          },
+          {
+            "guidance": "Interior: do not fertilize if soluble salts are 1.0 dS/m (1000 uS/cm) or more; above 3.0 dS/m (3000 uS/cm) leach the media. Low-fluoride, low-boron fertilizer, 3:1:2 ratio.",
+            "ec_us_cm": 1000,
+            "source": "UF/IFAS EDIS ENH892/EP149, Cultural Guidelines for Commercial Production of Interiorscape Dracaena",
+            "url": "https://ask.ifas.ufl.edu/publication/EP149",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          },
+          {
+            "guidance": "Monthly liquid feed spring-summer; avoid superphosphate (fluoride); pH 6.0-6.5.",
+            "ec_us_cm": null,
+            "source": "Clemson HGIC 1504, Dracaena",
+            "url": "https://hgic.clemson.edu/factsheet/dracaena/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Low fertilizer need; controlled-release in spring, summer, fall.",
+            "ec_us_cm": null,
+            "source": "NC State Extension Gardener Plant Toolbox, Dracaena marginata",
+            "url": "https://plants.ces.ncsu.edu/plants/dracaena-marginata/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence shown; photos individually CC-licensed)"
+          }
+        ]
+      },
+      "discrepancies": [
+        "Temperature min: OPB 10 C vs UF/IFAS 'keep above 60 F' = 15.6 C (difference 5.6 C, >3 C). Clemson's implied night low (~10 C) agrees with OPB; UF figure is a no-chill-risk threshold, not survival.",
+        "Light min: OPB 1500 lux vs UGA low-class minimum 25 fc = 269 lux (factor 5.6) and Arizona 'conditionable to low light' 269-807 lux. Arizona medium-class floor 807 lux is within factor 2 of OPB.",
+        "Light max: OPB 6000 lux is within factor 2 of UGA high-class top (10764 lux); UF production light 34983-43056 lux is 6-7x higher but is nursery shadehouse light, not an indoor target."
+      ],
+      "confidence": "medium",
+      "notes": "Temperature max (32 C) confirmed by UF (90 F). Interior light classes rest on UGA plus Arizona (Clemson uses the UGA-lineage scheme, counted as one with UGA). EC: only UF/IFAS gives numbers (single source); 1000-2000 uS/cm supports OPB max 2000, OPB min 350 not supported by any source found. Lab extraction EC is not the same measurement as an in-pot probe reading. No volumetric soil moisture % found."
+    },
+    {
+      "key": "boston_fern",
+      "latin": "Nephrolepis exaltata 'Bostoniensis'",
+      "findings": {
+        "temperature": [
+          {
+            "min_c": 18.3,
+            "max_c": 30.0,
+            "as_stated": "Production air temperature 65-86 F (18.3-30.0 C), best growth near 75 F (23.9 C) daily average; interior 68-75 F (20.0-23.9 C) most appropriate; ship at 60-65 F. F converted to C.",
+            "source": "UF/IFAS EDIS ENH1286/EP550, Cultural Guidelines for Commercial Production of Boston Fern",
+            "url": "https://ask.ifas.ufl.edu/publication/EP550",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": 22.2,
+            "as_stated": "Boston fern: night 50-55 F (10.0-12.8 C), day 68-72 F (20.0-22.2 C). No explicit minimum. F converted to C.",
+            "source": "Clemson HGIC, Indoor Ferns",
+            "url": "https://hgic.clemson.edu/factsheet/indoor-ferns/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 15.6,
+            "max_c": 21.1,
+            "as_stated": "Bright indirect light and warmth, 60-70 F (15.6-21.1 C). F converted to C.",
+            "source": "NC State Extension Gardener Plant Toolbox, Nephrolepis exaltata",
+            "url": "https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence shown; photos individually CC-licensed)"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": 21.1,
+            "as_stated": "Class 'cool': about 60 F, varying 50-70 F (10.0-21.1 C); night 50-60 F (10.0-15.6 C). F converted to C.",
+            "source": "Cornell Cooperative Extension Suffolk County, Growing Conditions for Indoor Plants (after R.C. Mott, Cornell, 1982; rev. 11/2025)",
+            "url": "https://s3.amazonaws.com/assets.cce.cornell.edu/attachments/75539/Growing_Conditions_for_Indoor_Plants.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no copyright notice in PDF; Cornell Cooperative Extension Suffolk County)"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": 30.0,
+            "as_stated": "General (all interior plants, not species-specific): tolerate 58-86 F (14.4-30.0 C); best 70-80 F day / 65-70 F night; avoid below 50 F (10.0 C). Species table T class 2 (middle class; legend mapping to 'average 65 F night / 75 F day' is presumed, verify). F converted to C. Also states ferns grow better at about 72 F (22.2 C).",
+            "source": "University of Georgia Extension Bulletin 1318, Growing Indoor Plants with Success",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia, no licence stated; all rights reserved, used for facts only"
+          }
+        ],
+        "light": [
+          {
+            "as_stated": "Interior placement 50-200 foot-candles (538-2153 lux). 1 fc = 10.764 lux.",
+            "lux_min": 538,
+            "lux_max": 2153,
+            "source": "UF/IFAS EDIS ENH1286/EP550, Cultural Guidelines for Commercial Production of Boston Fern",
+            "url": "https://ask.ifas.ufl.edu/publication/EP550",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          },
+          {
+            "as_stated": "PRODUCTION (greenhouse, not indoor): 1500-3000 ft-c (16146-32292 lux), best near 2000 ft-c (21528 lux).",
+            "lux_min": 16146,
+            "lux_max": 32292,
+            "source": "UF/IFAS EDIS ENH1286/EP550, Cultural Guidelines for Commercial Production of Boston Fern",
+            "url": "https://ask.ifas.ufl.edu/publication/EP550",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          },
+          {
+            "as_stated": "Minimum-light class 'medium': bright indirect, 100-300 footcandles (1076-3229 lux).",
+            "lux_min": 1076,
+            "lux_max": 3229,
+            "source": "Cornell Cooperative Extension Suffolk County, Growing Conditions for Indoor Plants (after R.C. Mott, Cornell, 1982; rev. 11/2025)",
+            "url": "https://s3.amazonaws.com/assets.cce.cornell.edu/attachments/75539/Growing_Conditions_for_Indoor_Plants.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no copyright notice in PDF; Cornell Cooperative Extension Suffolk County)"
+          },
+          {
+            "as_stated": "Table light class 2-3 (high to medium). Class definitions: low min 25-75 fc, medium min 75-150 fc (200-500 preferred), high min 150-1000 fc (500-1000 preferred). Range recorded = lowest class minimum 75 fc (807 lux) to high-class preferred top 1000 fc (10764 lux); 1 fc = 10.764 lux.",
+            "lux_min": 807,
+            "lux_max": 10764,
+            "source": "University of Georgia Extension Bulletin 1318, Growing Indoor Plants with Success",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia, no licence stated; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Medium light list, 75-150 fc (807-1615 lux); Boston fern has no 'conditionable to low' footnote.",
+            "lux_min": 807,
+            "lux_max": 1615,
+            "source": "University of Arizona Cooperative Extension AZ1025, Interior Plants: Selection and Care",
+            "url": "https://extension.arizona.edu/sites/extension.arizona.edu/files/pubs/az1025.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (University of Arizona Cooperative Extension, 1998; no licence in PDF)"
+          },
+          {
+            "as_stated": "Boston fern listed in 'medium' class: minimum 100-150 fc (1076-1615 lux), 200-500 fc preferred (2153-5382 lux). NOTE: class scheme is the same lineage as UGA B1318; count with UGA as one source.",
+            "lux_min": 1076,
+            "lux_max": 5382,
+            "source": "Clemson HGIC, Indoor Plants - Cleaning, Fertilizing, Containers & Light Requirements",
+            "url": "https://hgic.clemson.edu/factsheet/indoor-plants-cleaning-fertilizing-containers-light-requirements/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Bright indirect light, no direct sun; tolerates some shade (qualitative only).",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Missouri Botanical Garden Plant Finder, Nephrolepis exaltata",
+            "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?isprofile=0&taxonid=285753",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Missouri Botanical Garden, all rights reserved, used for facts only (terms read: no automated-access ban found)"
+          }
+        ],
+        "watering": [
+          {
+            "guidance": "Interior: keep media slightly moist; production: evenly moist, never saturated long.",
+            "moisture_pct": null,
+            "source": "UF/IFAS EDIS ENH1286/EP550, Cultural Guidelines for Commercial Production of Boston Fern",
+            "url": "https://ask.ifas.ufl.edu/publication/EP550",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          },
+          {
+            "guidance": "Keep soil barely moist at all times.",
+            "moisture_pct": null,
+            "source": "Clemson HGIC, Indoor Ferns",
+            "url": "https://hgic.clemson.edu/factsheet/indoor-ferns/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Keep moist, never let dry out; reduce in winter.",
+            "moisture_pct": null,
+            "source": "NC State Extension Gardener Plant Toolbox, Nephrolepis exaltata",
+            "url": "https://plants.ces.ncsu.edu/plants/nephrolepis-exaltata/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence shown; photos individually CC-licensed)"
+          },
+          {
+            "guidance": "Consistently moist; only slight reduction fall to late winter.",
+            "moisture_pct": null,
+            "source": "Missouri Botanical Garden Plant Finder, Nephrolepis exaltata",
+            "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?isprofile=0&taxonid=285753",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Missouri Botanical Garden, all rights reserved, used for facts only (terms read: no automated-access ban found)"
+          },
+          {
+            "guidance": "Class 'moist': frequent watering, soil surface should not dry.",
+            "moisture_pct": null,
+            "source": "Cornell Cooperative Extension Suffolk County, Growing Conditions for Indoor Plants (after R.C. Mott, Cornell, 1982; rev. 11/2025)",
+            "url": "https://s3.amazonaws.com/assets.cce.cornell.edu/attachments/75539/Growing_Conditions_for_Indoor_Plants.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no copyright notice in PDF; Cornell Cooperative Extension Suffolk County)"
+          },
+          {
+            "guidance": "Production potting mix example had 73% water-holding capacity by volume (a substrate property at container capacity, NOT a target moisture reading; moisture_pct left null).",
+            "moisture_pct": null,
+            "source": "UF/IFAS EDIS ENH1286/EP550, Cultural Guidelines for Commercial Production of Boston Fern",
+            "url": "https://ask.ifas.ufl.edu/publication/EP550",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          }
+        ],
+        "fertilizer_ec": [
+          {
+            "guidance": "PRODUCTION, pour-through method: 1 dS/m (1000 uS/cm) = deficient without more feed; 2 dS/m (2000 uS/cm) = adequate; 3 dS/m (3000 uS/cm) or above = reduce fertilizer. x1000 conversion. Media pH 5.0-5.5. Liquid feed 150-200 ppm N.",
+            "ec_us_cm": 2000,
+            "source": "UF/IFAS EDIS ENH1286/EP550, Cultural Guidelines for Commercial Production of Boston Fern",
+            "url": "https://ask.ifas.ufl.edu/publication/EP550",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          },
+          {
+            "guidance": "Feed lightly monthly April-September at half rate; none in winter.",
+            "ec_us_cm": null,
+            "source": "Clemson HGIC, Indoor Ferns",
+            "url": "https://hgic.clemson.edu/factsheet/indoor-ferns/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Weak fertilizer monthly, spring to early fall.",
+            "ec_us_cm": null,
+            "source": "Missouri Botanical Garden Plant Finder, Nephrolepis exaltata",
+            "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?isprofile=0&taxonid=285753",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Missouri Botanical Garden, all rights reserved, used for facts only (terms read: no automated-access ban found)"
+          }
+        ]
+      },
+      "discrepancies": [
+        "Light: OPB 300-4000 lux is within factor 2 of UF interior (538-2153 lux) and Cornell (1076-3229 lux) on both ends; no flag against those. Against the UGA high-class preferred top (10764 lux) OPB max is 2.7x lower; UF production light (16146-32292 lux) is 4-8x above OPB max but is greenhouse production, not indoor.",
+        "Temperature: no >3 C discrepancy on tolerated limits. OPB min 10 C matches Clemson night and Cornell cool-class floor (10 C); UF's 18.3 C lower bound is a production optimum, not a tolerance. OPB max 32 C vs UF 30 C (86 F), within 3 C.",
+        "EC (not a flagged category, informational): OPB max 1500 uS/cm is below UF's pour-through 'adequate' level of 2000 uS/cm; methods differ."
+      ],
+      "confidence": "high",
+      "notes": "Temperature and interior light each confirmed by 3+ independent sources (UF, Cornell, Clemson/NCSU; UGA and Arizona for light classes). EC rests on UF/IFAS only and is a production pour-through value. No volumetric soil moisture % target found. No source gives a hard minimum survival temperature for indoor plants; 10 C is the lowest recommended night value."
+    },
+    {
+      "key": "yucca",
+      "latin": "Yucca elephantipes (syn. Yucca gigantea, Yucca guatemalensis)",
+      "findings": {
+        "temperature": [
+          {
+            "min_c": 10.0,
+            "max_c": 32.2,
+            "as_stated": "Thrives outdoors at 70-90 F (21.1-32.2 C); bring indoors when below 50 F (10.0 C); cold/freezing causes dieback. F converted to C.",
+            "source": "NC State Extension Gardener Plant Toolbox, Yucca gigantea",
+            "url": "https://plants.ces.ncsu.edu/plants/yucca-gigantea/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence shown; photos individually CC-licensed)"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": 21.1,
+            "as_stated": "Class 'cool': about 60 F, varying 50-70 F (10.0-21.1 C); night 50-60 F (10.0-15.6 C). F converted to C.",
+            "source": "Cornell Cooperative Extension Suffolk County, Growing Conditions for Indoor Plants (after R.C. Mott, Cornell, 1982; rev. 11/2025)",
+            "url": "https://s3.amazonaws.com/assets.cce.cornell.edu/attachments/75539/Growing_Conditions_for_Indoor_Plants.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no copyright notice in PDF; Cornell Cooperative Extension Suffolk County)"
+          },
+          {
+            "min_c": null,
+            "max_c": null,
+            "as_stated": "Hardy USDA zones 9-10; bring indoors before first fall frost; no temperature numbers.",
+            "source": "Missouri Botanical Garden Plant Finder, Yucca elephantipes",
+            "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=282249&isprofile=0",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Missouri Botanical Garden, all rights reserved, used for facts only (terms read: no automated-access ban found)"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": 30.0,
+            "as_stated": "General (all interior plants, not species-specific): tolerate 58-86 F (14.4-30.0 C); best 70-80 F day / 65-70 F night; avoid below 50 F (10.0 C). Species table T class 2 (middle class; legend mapping to 'average 65 F night / 75 F day' is presumed, verify). F converted to C.",
+            "source": "University of Georgia Extension Bulletin 1318, Growing Indoor Plants with Success",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia, no licence stated; all rights reserved, used for facts only"
+          }
+        ],
+        "light": [
+          {
+            "as_stated": "Table light class 2 (high). Class definitions: low min 25-75 fc, medium min 75-150 fc (200-500 preferred), high min 150-1000 fc (500-1000 preferred). Range recorded = lowest class minimum 150 fc (1615 lux) to high-class preferred top 1000 fc (10764 lux); 1 fc = 10.764 lux.",
+            "lux_min": 1615,
+            "lux_max": 10764,
+            "source": "University of Georgia Extension Bulletin 1318, Growing Indoor Plants with Success",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia, no licence stated; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Minimum-light class 'high': bright direct light or sun within 4 ft of window, 300 footcandles or greater (3229 lux or more).",
+            "lux_min": 3229,
+            "lux_max": null,
+            "source": "Cornell Cooperative Extension Suffolk County, Growing Conditions for Indoor Plants (after R.C. Mott, Cornell, 1982; rev. 11/2025)",
+            "url": "https://s3.amazonaws.com/assets.cce.cornell.edu/attachments/75539/Growing_Conditions_for_Indoor_Plants.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no copyright notice in PDF; Cornell Cooperative Extension Suffolk County)"
+          },
+          {
+            "as_stated": "Prefers full sun; partial shade (2-6 h direct sun) also listed (qualitative only).",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "NC State Extension Gardener Plant Toolbox, Yucca gigantea",
+            "url": "https://plants.ces.ncsu.edu/plants/yucca-gigantea/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence shown; photos individually CC-licensed)"
+          },
+          {
+            "as_stated": "Full sun to part shade (qualitative only).",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Missouri Botanical Garden Plant Finder, Yucca elephantipes",
+            "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=282249&isprofile=0",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Missouri Botanical Garden, all rights reserved, used for facts only (terms read: no automated-access ban found)"
+          }
+        ],
+        "watering": [
+          {
+            "guidance": "Drought tolerant; overwatering causes root rot; very free-draining mix.",
+            "moisture_pct": null,
+            "source": "NC State Extension Gardener Plant Toolbox, Yucca gigantea",
+            "url": "https://plants.ces.ncsu.edu/plants/yucca-gigantea/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence shown; photos individually CC-licensed)"
+          },
+          {
+            "guidance": "Let soil dry between waterings; minimal water in winter.",
+            "moisture_pct": null,
+            "source": "Missouri Botanical Garden Plant Finder, Yucca elephantipes",
+            "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=282249&isprofile=0",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Missouri Botanical Garden, all rights reserved, used for facts only (terms read: no automated-access ban found)"
+          },
+          {
+            "guidance": "Class 'dry': surface (or top 1-2 inches in large pots) dry before rewatering.",
+            "moisture_pct": null,
+            "source": "Cornell Cooperative Extension Suffolk County, Growing Conditions for Indoor Plants (after R.C. Mott, Cornell, 1982; rev. 11/2025)",
+            "url": "https://s3.amazonaws.com/assets.cce.cornell.edu/attachments/75539/Growing_Conditions_for_Indoor_Plants.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no copyright notice in PDF; Cornell Cooperative Extension Suffolk County)"
+          },
+          {
+            "guidance": "Water class 2: soil surface should dry before re-watering.",
+            "moisture_pct": null,
+            "source": "University of Georgia Extension Bulletin 1318, Growing Indoor Plants with Success",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia, no licence stated; all rights reserved, used for facts only"
+          }
+        ],
+        "fertilizer_ec": [
+          {
+            "guidance": "not found (no yucca-specific fertilizer guidance or EC in NCSU, MoBot or Cornell). General only: General: start about one-quarter label rate monthly; leach monthly; no EC number given",
+            "ec_us_cm": null,
+            "source": "University of Georgia Extension Bulletin 1318, Growing Indoor Plants with Success",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia, no licence stated; all rights reserved, used for facts only"
+          }
+        ]
+      },
+      "discrepancies": [
+        "Light min: OPB 1500 lux vs Cornell minimum 300 fc = 3229 lux (factor 2.15, just over the factor-2 threshold). UGA high-class minimum 150 fc = 1615 lux agrees with OPB.",
+        "Temperature: none >3 C. OPB min 8 C vs 10 C (NCSU, Cornell); OPB max 32 C vs 32.2 C (NCSU)."
+      ],
+      "confidence": "medium",
+      "notes": "Temperature limits confirmed by 2 independent sources (NCSU, Cornell). Numeric light rests on UGA and Cornell; both agree it is a high-light plant and NCSU/MoBot confirm full sun qualitatively, supporting a high OPB max (20000 lux) though no source states a numeric indoor maximum. Arizona AZ1025 and Clemson light lists do not include yucca. EC: not found. Yucca-specific fertilizer guidance: not found. No volumetric soil moisture %. UF/IFAS MREC yucca production note returned 404 and was not used."
+    },
+    {
+      "key": "umbrella_plant",
+      "latin": "Schefflera arboricola (syn. Heptapleurum arboricola, Brassaia arboricola)",
+      "findings": {
+        "temperature": [
+          {
+            "min_c": 10.0,
+            "max_c": 23.9,
+            "as_stated": "Schefflera genus: day 65-75 F (18.3-23.9 C), night above 60 F (15.6 C); keep above 50 F (10.0 C) to avoid cold damage. F converted to C.",
+            "source": "Clemson HGIC, Schefflera",
+            "url": "https://hgic.clemson.edu/factsheet/schefflera/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 15.6,
+            "max_c": null,
+            "as_stated": "Indoor temperatures should not dip below 60 F (15.6 C) in winter. F converted to C.",
+            "source": "Missouri Botanical Garden Plant Finder, Schefflera arboricola",
+            "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=276622",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Missouri Botanical Garden, all rights reserved, used for facts only (terms read: no automated-access ban found)"
+          },
+          {
+            "min_c": 15.6,
+            "max_c": null,
+            "as_stated": "May go outdoors when temperatures will not dip below 60 degrees (unit not stated, presumed F = 15.6 C).",
+            "source": "NC State Extension Gardener Plant Toolbox, Schefflera arboricola",
+            "url": "https://plants.ces.ncsu.edu/plants/schefflera-arboricola/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence shown; photos individually CC-licensed)"
+          },
+          {
+            "min_c": 18.3,
+            "max_c": 29.4,
+            "as_stated": "Class 'warm': about 75 F, varying 65-85 F (18.3-29.4 C); night 65-75 F. F converted to C.",
+            "source": "Cornell Cooperative Extension Suffolk County, Growing Conditions for Indoor Plants (after R.C. Mott, Cornell, 1982; rev. 11/2025)",
+            "url": "https://s3.amazonaws.com/assets.cce.cornell.edu/attachments/75539/Growing_Conditions_for_Indoor_Plants.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no copyright notice in PDF; Cornell Cooperative Extension Suffolk County)"
+          },
+          {
+            "min_c": 10.0,
+            "max_c": 30.0,
+            "as_stated": "General (all interior plants, not species-specific): tolerate 58-86 F (14.4-30.0 C); best 70-80 F day / 65-70 F night; avoid below 50 F (10.0 C). Species table T class 2 (middle class; legend mapping to 'average 65 F night / 75 F day' is presumed, verify). F converted to C.",
+            "source": "University of Georgia Extension Bulletin 1318, Growing Indoor Plants with Success",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia, no licence stated; all rights reserved, used for facts only"
+          }
+        ],
+        "light": [
+          {
+            "as_stated": "Table light class 2-3 (high to medium; listed as Brassaia arboricola). Class definitions: low min 25-75 fc, medium min 75-150 fc (200-500 preferred), high min 150-1000 fc (500-1000 preferred). Range recorded = lowest class minimum 75 fc (807 lux) to high-class preferred top 1000 fc (10764 lux); 1 fc = 10.764 lux.",
+            "lux_min": 807,
+            "lux_max": 10764,
+            "source": "University of Georgia Extension Bulletin 1318, Growing Indoor Plants with Success",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia, no licence stated; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Minimum-light class 'medium': bright indirect, 100-300 footcandles (1076-3229 lux).",
+            "lux_min": 1076,
+            "lux_max": 3229,
+            "source": "Cornell Cooperative Extension Suffolk County, Growing Conditions for Indoor Plants (after R.C. Mott, Cornell, 1982; rev. 11/2025)",
+            "url": "https://s3.amazonaws.com/assets.cce.cornell.edu/attachments/75539/Growing_Conditions_for_Indoor_Plants.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no copyright notice in PDF; Cornell Cooperative Extension Suffolk County)"
+          },
+          {
+            "as_stated": "Medium light list (as Brassaia arboricola), 75-150 fc (807-1615 lux); footnote: may be conditioned to low light, 25-75 fc (269-807 lux).",
+            "lux_min": 269,
+            "lux_max": 1615,
+            "source": "University of Arizona Cooperative Extension AZ1025, Interior Plants: Selection and Care",
+            "url": "https://extension.arizona.edu/sites/extension.arizona.edu/files/pubs/az1025.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (University of Arizona Cooperative Extension, 1998; no licence in PDF)"
+          },
+          {
+            "as_stated": "Schefflera listed in 'medium' class: minimum 100-150 fc (1076-1615 lux), 200-500 fc preferred (2153-5382 lux). NOTE: class scheme is the same lineage as UGA B1318; count with UGA as one source.",
+            "lux_min": 1076,
+            "lux_max": 5382,
+            "source": "Clemson HGIC, Indoor Plants - Cleaning, Fertilizing, Containers & Light Requirements",
+            "url": "https://hgic.clemson.edu/factsheet/indoor-plants-cleaning-fertilizing-containers-light-requirements/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Filtered light at S/W/E window 3-4 h daily; direct indoor sun burns leaves (qualitative).",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "NC State Extension Gardener Plant Toolbox, Schefflera arboricola",
+            "url": "https://plants.ces.ncsu.edu/plants/schefflera-arboricola/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence shown; photos individually CC-licensed)"
+          },
+          {
+            "as_stated": "Bright light, curtain-filtered sun 3-4 h per day; avoid direct sun (qualitative; similar wording to NCSU, likely shared origin).",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Missouri Botanical Garden Plant Finder, Schefflera arboricola",
+            "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=276622",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Missouri Botanical Garden, all rights reserved, used for facts only (terms read: no automated-access ban found)"
+          }
+        ],
+        "watering": [
+          {
+            "guidance": "Water thoroughly, then let top half inch (about 1.3 cm) dry.",
+            "moisture_pct": null,
+            "source": "Clemson HGIC, Schefflera",
+            "url": "https://hgic.clemson.edu/factsheet/schefflera/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Water deeply, let soil nearly dry; reduce fall to winter.",
+            "moisture_pct": null,
+            "source": "Missouri Botanical Garden Plant Finder, Schefflera arboricola",
+            "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?taxonid=276622",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Missouri Botanical Garden, all rights reserved, used for facts only (terms read: no automated-access ban found)"
+          },
+          {
+            "guidance": "Let soil dry out, then soak; leaves drop if too wet or dry.",
+            "moisture_pct": null,
+            "source": "NC State Extension Gardener Plant Toolbox, Schefflera arboricola",
+            "url": "https://plants.ces.ncsu.edu/plants/schefflera-arboricola/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence shown; photos individually CC-licensed)"
+          },
+          {
+            "guidance": "Class 'dry': surface (or top 1-2 inches in large pots) dry before rewatering.",
+            "moisture_pct": null,
+            "source": "Cornell Cooperative Extension Suffolk County, Growing Conditions for Indoor Plants (after R.C. Mott, Cornell, 1982; rev. 11/2025)",
+            "url": "https://s3.amazonaws.com/assets.cce.cornell.edu/attachments/75539/Growing_Conditions_for_Indoor_Plants.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no copyright notice in PDF; Cornell Cooperative Extension Suffolk County)"
+          },
+          {
+            "guidance": "Water class 2: soil surface should dry before re-watering.",
+            "moisture_pct": null,
+            "source": "University of Georgia Extension Bulletin 1318, Growing Indoor Plants with Success",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia, no licence stated; all rights reserved, used for facts only"
+          }
+        ],
+        "fertilizer_ec": [
+          {
+            "guidance": "EC: not found. Regular water-soluble or time-release houseplant feed per label; less in low light.",
+            "ec_us_cm": null,
+            "source": "Clemson HGIC, Schefflera",
+            "url": "https://hgic.clemson.edu/factsheet/schefflera/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "General: General: start about one-quarter label rate monthly; leach monthly; no EC number given",
+            "ec_us_cm": null,
+            "source": "University of Georgia Extension Bulletin 1318, Growing Indoor Plants with Success",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia, no licence stated; all rights reserved, used for facts only"
+          }
+        ]
+      },
+      "discrepancies": [
+        "Light min: OPB 3700 lux is 3.4-4.6x higher than independent minimums (UGA/Arizona medium class 75 fc = 807 lux; Cornell 100 fc = 1076 lux). Three independent extension sources place it in the medium class; OPB minimum looks too high.",
+        "Light max: OPB 20000 lux vs UGA high-class preferred top 10764 lux (factor 1.86, under threshold). No source states a numeric indoor maximum; NCSU and MoBot warn against direct indoor sun.",
+        "Temperature min: OPB 10 C vs MoBot/NCSU 60 F = 15.6 C (difference 5.6 C, >3 C). Clemson gives 50 F = 10 C as the cold-damage floor, which matches OPB; 15.6 C is the recommended winter minimum, 10 C the damage threshold.",
+        "Temperature max: OPB 32 C vs Cornell warm-class top 85 F = 29.4 C (2.6 C, within threshold)."
+      ],
+      "confidence": "medium",
+      "notes": "Temperature confirmed by 3+ sources (Clemson, MoBot, Cornell; NCSU and MoBot text look related, counted as one). Interior light confirmed by UGA, Cornell and Arizona. EC: not found in any source. No volumetric soil moisture %. UF/IFAS MREC schefflera production note returned 404 and was not used (a search snippet mentioned 5000-7000 fc production light; unverified, not recorded as a finding)."
+    },
+    {
+      "key": "peace_lily",
+      "latin": "Spathiphyllum (cultivar 'Green Giant')",
+      "findings": {
+        "temperature": [
+          {
+            "min_c": 11.1,
+            "max_c": 32.2,
+            "as_stated": "Production preferred 70-90 F (21.1-32.2 C); reduce to 90 F or lower if leaves burn. Exposure to 45 F (7.2 C) can cause chilling injury in some cultivars; 52 F (11.1 C) for five days delayed or reduced growth without visible injury. Ship at 55-60 F. F converted to C.",
+            "source": "UF/IFAS EDIS ENH958/EP161, Cultural Guidelines for Commercial Production of Interiorscape Spathiphyllum",
+            "url": "https://ask.ifas.ufl.edu/publication/EP161",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          },
+          {
+            "min_c": 7.2,
+            "max_c": null,
+            "as_stated": "Chilling study, 15 cultivars: visible injury at 38 F (3.3 C) and 45 F (7.2 C); none visible at 52 F (11.1 C) but growth reduced. F converted to C.",
+            "source": "UF/IFAS EDIS EP101, Spathiphyllum cultivar response to chilling temperatures",
+            "url": "https://ask.ifas.ufl.edu/publication/EP101",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          },
+          {
+            "min_c": 15.6,
+            "max_c": 29.4,
+            "as_stated": "Day 68-85 F (20.0-29.4 C), night about 10 F cooler; avoid below 60 F (15.6 C). F converted to C.",
+            "source": "Clemson HGIC, Peace Lily",
+            "url": "https://hgic.clemson.edu/factsheet/peace-lily/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "min_c": 4.4,
+            "max_c": 29.4,
+            "as_stated": "Day 68-85 F (20.0-29.4 C), max 10 F night drop; 40-60 F (4.4-15.6 C) slows growth considerably; extended below 40 F (4.4 C) damages plant. F converted to C.",
+            "source": "NC State Extension Gardener Plant Toolbox, Spathiphyllum",
+            "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence shown; photos individually CC-licensed)"
+          },
+          {
+            "min_c": 4.4,
+            "max_c": 29.4,
+            "as_stated": "Same figures as NCSU (68-85 F day; 55-40 F slows growth; below 40 F damage): near-identical text, count NCSU and MoBot as ONE source.",
+            "source": "Missouri Botanical Garden Plant Finder, Spathiphyllum (group)",
+            "url": "https://www.missouribotanicalgarden.org/PlantFinder/PlantFinderDetails.aspx?kempercode=b568",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Missouri Botanical Garden, all rights reserved, used for facts only (terms read: no automated-access ban found)"
+          },
+          {
+            "min_c": 18.3,
+            "max_c": 29.4,
+            "as_stated": "Class 'warm': about 75 F, varying 65-85 F (18.3-29.4 C); night 65-75 F. F converted to C.",
+            "source": "Cornell Cooperative Extension Suffolk County, Growing Conditions for Indoor Plants (after R.C. Mott, Cornell, 1982; rev. 11/2025)",
+            "url": "https://s3.amazonaws.com/assets.cce.cornell.edu/attachments/75539/Growing_Conditions_for_Indoor_Plants.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no copyright notice in PDF; Cornell Cooperative Extension Suffolk County)"
+          }
+        ],
+        "light": [
+          {
+            "as_stated": "PRODUCTION: 1500-2500 fc (16146-26910 lux), about 75-80% shade; if leaves bleach reduce to 2500 fc (26910 lux) or below. 1 fc = 10.764 lux.",
+            "lux_min": 16146,
+            "lux_max": 26910,
+            "source": "UF/IFAS EDIS ENH958/EP161, Cultural Guidelines for Commercial Production of Interiorscape Spathiphyllum",
+            "url": "https://ask.ifas.ufl.edu/publication/EP161",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          },
+          {
+            "as_stated": "Minimum-light class 'low': 25-100 footcandles (269-1076 lux).",
+            "lux_min": 269,
+            "lux_max": 1076,
+            "source": "Cornell Cooperative Extension Suffolk County, Growing Conditions for Indoor Plants (after R.C. Mott, Cornell, 1982; rev. 11/2025)",
+            "url": "https://s3.amazonaws.com/assets.cce.cornell.edu/attachments/75539/Growing_Conditions_for_Indoor_Plants.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no copyright notice in PDF; Cornell Cooperative Extension Suffolk County)"
+          },
+          {
+            "as_stated": "Table light class 2-3 (high to medium; listed for 'Clevelandii' and 'Mauna Loa'). Class definitions: low min 25-75 fc, medium min 75-150 fc (200-500 preferred), high min 150-1000 fc (500-1000 preferred). Range recorded = lowest class minimum 75 fc (807 lux) to high-class preferred top 1000 fc (10764 lux); 1 fc = 10.764 lux.",
+            "lux_min": 807,
+            "lux_max": 10764,
+            "source": "University of Georgia Extension Bulletin 1318, Growing Indoor Plants with Success",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia, no licence stated; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Medium light list ('Clevelandii', 'Mauna Loa'), 75-150 fc (807-1615 lux); no low-light footnote.",
+            "lux_min": 807,
+            "lux_max": 1615,
+            "source": "University of Arizona Cooperative Extension AZ1025, Interior Plants: Selection and Care",
+            "url": "https://extension.arizona.edu/sites/extension.arizona.edu/files/pubs/az1025.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (University of Arizona Cooperative Extension, 1998; no licence in PDF)"
+          },
+          {
+            "as_stated": "Spathiphyllum listed in 'medium' class: minimum 100-150 fc (1076-1615 lux), 200-500 fc preferred (2153-5382 lux). NOTE: class scheme is the same lineage as UGA B1318; count with UGA as one source.",
+            "lux_min": 1076,
+            "lux_max": 5382,
+            "source": "Clemson HGIC, Indoor Plants - Cleaning, Fertilizing, Containers & Light Requirements",
+            "url": "https://hgic.clemson.edu/factsheet/indoor-plants-cleaning-fertilizing-containers-light-requirements/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "as_stated": "Partial to deep shade; no direct sun (qualitative).",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "NC State Extension Gardener Plant Toolbox, Spathiphyllum",
+            "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence shown; photos individually CC-licensed)"
+          },
+          {
+            "as_stated": "Tolerates low light, best in bright indirect light; no direct sun (qualitative).",
+            "lux_min": null,
+            "lux_max": null,
+            "source": "Clemson HGIC, Peace Lily",
+            "url": "https://hgic.clemson.edu/factsheet/peace-lily/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          }
+        ],
+        "watering": [
+          {
+            "guidance": "Keep substrate moist, especially above 80 F; underwatering causes collapse.",
+            "moisture_pct": null,
+            "source": "UF/IFAS EDIS ENH958/EP161, Cultural Guidelines for Commercial Production of Interiorscape Spathiphyllum",
+            "url": "https://ask.ifas.ufl.edu/publication/EP161",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          },
+          {
+            "guidance": "Moist but not soggy; let dry slightly between waterings.",
+            "moisture_pct": null,
+            "source": "Clemson HGIC, Peace Lily",
+            "url": "https://hgic.clemson.edu/factsheet/peace-lily/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Moist, not soggy; dry between waterings; sub-irrigation works well (NCSU/MoBot same text).",
+            "moisture_pct": null,
+            "source": "NC State Extension Gardener Plant Toolbox, Spathiphyllum",
+            "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence shown; photos individually CC-licensed)"
+          },
+          {
+            "guidance": "Class 'moist': frequent watering, soil surface should not dry.",
+            "moisture_pct": null,
+            "source": "Cornell Cooperative Extension Suffolk County, Growing Conditions for Indoor Plants (after R.C. Mott, Cornell, 1982; rev. 11/2025)",
+            "url": "https://s3.amazonaws.com/assets.cce.cornell.edu/attachments/75539/Growing_Conditions_for_Indoor_Plants.pdf",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no copyright notice in PDF; Cornell Cooperative Extension Suffolk County)"
+          },
+          {
+            "guidance": "Water class 1: keep soil mix moist.",
+            "moisture_pct": null,
+            "source": "University of Georgia Extension Bulletin 1318, Growing Indoor Plants with Success",
+            "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+            "accessed": "2026-12-14",
+            "licence_note": "(c) University of Georgia, no licence stated; all rights reserved, used for facts only"
+          }
+        ],
+        "fertilizer_ec": [
+          {
+            "guidance": "INTERIOR: maintain soluble salts 0.8-1.2 dS/m (=800-1200 uS/cm, x1000), or 20-20-20 at 50 ppm N monthly. ec_us_cm records the upper interior value.",
+            "ec_us_cm": 1200,
+            "source": "UF/IFAS EDIS ENH958/EP161, Cultural Guidelines for Commercial Production of Interiorscape Spathiphyllum",
+            "url": "https://ask.ifas.ufl.edu/publication/EP161",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          },
+          {
+            "guidance": "PRODUCTION, pour-through method: 1 dS/m (1000 uS/cm) = deficient without feed; 2 dS/m (2000 uS/cm) = adequate; 3 dS/m (3000 uS/cm) or above = reduce fertilizer.",
+            "ec_us_cm": 2000,
+            "source": "UF/IFAS EDIS ENH958/EP161, Cultural Guidelines for Commercial Production of Interiorscape Spathiphyllum",
+            "url": "https://ask.ifas.ufl.edu/publication/EP161",
+            "accessed": "2026-12-14",
+            "licence_note": "CC BY-NC-ND 4.0 per UF/IFAS EDIS copyright page; used for facts only"
+          },
+          {
+            "guidance": "Quarter-strength balanced liquid feed every 6-8 weeks, spring-summer.",
+            "ec_us_cm": null,
+            "source": "Clemson HGIC, Peace Lily",
+            "url": "https://hgic.clemson.edu/factsheet/peace-lily/",
+            "accessed": "2026-12-14",
+            "licence_note": "Copyright Clemson University; all rights reserved, used for facts only"
+          },
+          {
+            "guidance": "Quarter-strength fertilizer; flush soil between applications.",
+            "ec_us_cm": null,
+            "source": "NC State Extension Gardener Plant Toolbox, Spathiphyllum",
+            "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
+            "accessed": "2026-12-14",
+            "licence_note": "terms unclear (no site-wide licence shown; photos individually CC-licensed)"
+          }
+        ]
+      },
+      "discrepancies": [
+        "Light min: OPB 1000 lux vs Cornell low-class floor 25 fc = 269 lux (factor 3.7). UGA and Arizona medium-class floor (807 lux) is within factor 2 of OPB.",
+        "Light max: OPB 22500 lux agrees with UF production ceiling 2500 fc = 26910 lux (factor 1.2), but that is greenhouse production light; indoor class tops are 1076-10764 lux (OPB max is 2.1x the UGA high-class top and far above Cornell/Arizona class ranges).",
+        "Temperature: no >3 C discrepancy on recommended limits. OPB min 15 C matches Clemson 'avoid below 60 F' (15.6 C); OPB max 32 C matches UF 90 F (32.2 C). Damage thresholds are lower (UF injury at 7.2 C, NCSU/MoBot damage below 4.4 C) and are not the same quantity as OPB's minimum.",
+        "EC (informational): UF interior target 800-1200 uS/cm is narrower than OPB 350-2000; OPB max equals UF production 'adequate' level (2000 uS/cm)."
+      ],
+      "confidence": "high",
+      "notes": "Temperature confirmed by 3 independent lineages (UF/IFAS, Clemson, NCSU+MoBot counted as one) plus Cornell class. Light confirmed by UF (production), Cornell, UGA, Arizona. EC rests on UF/IFAS only (single source) but is the only plant in this batch with an explicit INTERIOR EC target. Cultivar 'Green Giant': not found in any source; all figures are genus-level or for other cultivars. No volumetric soil moisture % found."
+    }
+  ],
+  "excluded_sources": [
+    "Open Plantbook and mirrors: not used, per brief.",
+    "aos.org: not fetched or used, per brief (terms forbid automated access).",
+    "rhs.org.uk: plant pages not fetched and not cited. General website terms could not be located; RHS Heritage Catalogue and Digital Collections terms forbid data-mining/scraping, so the site was treated as off-limits out of caution. A search snippet (yucca min night 7 C) was seen but is NOT recorded as a finding.",
+    "mrec.ifas.ufl.edu/foliage/folnotes/ (yucca.htm, scheffle.htm, dracaena.htm, spathiph.htm, bostonF.htm): all returned HTTP 404 on 2026-12-14; not sources.",
+    "hort.ifas.ufl.edu/trees/YUCELEA.pdf and SCHARBA.pdf: URLs returned an HTML placeholder instead of the fact sheets; not used.",
+    "hort.extension.wisc.edu/articles/peace-lily-spathiphyllum-spp/: HTTP 404; not used.",
+    "Commercial pages surfaced by search (bobvila.com and similar): not read, not used.",
+    "Counted as one source, not excluded: (a) NCSU and Missouri Botanical Garden Spathiphyllum pages carry near-identical temperature text; (b) Clemson light-class table follows the same scheme as UGA B1318."
+  ]
+}

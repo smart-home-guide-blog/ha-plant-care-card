@@ -1,9 +1,10 @@
 import type { Param } from "./i18n.ts";
 
 /**
- * Species ranges come from the Open Plantbook integration that runs inside the user's Home Assistant
- * (https://github.com/Olen/home-assistant-openplantbook). The card never talks to Open Plantbook
- * itself and bundles no plant data, so it needs no account, key or outside request of its own.
+ * Species outside the built-in list (src/species.ts) come from the Open Plantbook integration that runs
+ * inside the user's Home Assistant (https://github.com/Olen/home-assistant-openplantbook). It is
+ * optional. The card never talks to Open Plantbook itself, so it needs no account, key or outside
+ * request of its own.
  */
 
 export interface Range {
@@ -31,8 +32,8 @@ const FIELDS: Record<Param, { min: string; max: string; unit: string }> = {
 const PARAMS = Object.keys(FIELDS) as Param[];
 
 /**
- * Configs written for 0.6 and older named three bundled plants. They keep working by mapping to the
- * Open Plantbook name they were taken from. This is a name table, not data.
+ * Configs written for 0.6 and older named three plants. They are in the built-in list again; this maps
+ * them to the Open Plantbook name for the case where the built-in list is bypassed. A name table, not data.
  */
 export const LEGACY_SPECIES: Readonly<Record<string, string>> = {
   pothos: "epipremnum aureum",
