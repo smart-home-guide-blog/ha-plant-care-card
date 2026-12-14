@@ -1339,15 +1339,631 @@
     return Object.entries(response).filter(([, name]) => typeof name === "string").map(([pid, name]) => ({ value: pid, label: String(name) }));
   }
 
+  // data/species.json
+  var species_default = {
+    _note: "Ranges come from Open Plantbook (https://open.plantbook.io/); the source field names the record used. A parameter with no range is left out on purpose. Every entry needs a source. Values read from the Open Plantbook API on 2026-12-14.",
+    pothos: {
+      name: "Pothos (Epipremnum aureum)",
+      pid: "epipremnum aureum",
+      source: "Open Plantbook (epipremnum aureum)",
+      moisture: {
+        min: 15,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 10,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 500,
+        max: 12e3,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    },
+    christmas_cactus: {
+      name: "Christmas cactus (Schlumbergera bridgesii)",
+      pid: "schlumbergera bridgesii",
+      source: "Open Plantbook (schlumbergera bridgesii)",
+      moisture: {
+        min: 20,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 10,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 1200,
+        max: 3e4,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 200,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    },
+    flaming_katy: {
+      name: "Flaming Katy (Kalanchoe blossfeldiana)",
+      pid: "kalanchoe blossfeldiana",
+      source: "Open Plantbook (kalanchoe blossfeldiana)",
+      moisture: {
+        min: 7,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 10,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 3e3,
+        max: 6e4,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    },
+    monstera: {
+      name: "Monstera (Monstera deliciosa)",
+      pid: "monstera deliciosa",
+      source: "Open Plantbook (monstera deliciosa)",
+      moisture: {
+        min: 15,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 12,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 800,
+        max: 15e3,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    },
+    snake_plant: {
+      name: "Snake plant (Sansevieria trifasciata)",
+      pid: "sansevieria trifasciata",
+      source: "Open Plantbook (sansevieria trifasciata)",
+      moisture: {
+        min: 7,
+        max: 50,
+        unit: "%"
+      },
+      temperature: {
+        min: 10,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 1500,
+        max: 6e4,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 300,
+        max: 1e3,
+        unit: "µS/cm"
+      }
+    },
+    zz_plant: {
+      name: "ZZ plant (Zamioculcas zamiifolia)",
+      pid: "zamioculcas zamiifolia",
+      source: "Open Plantbook (zamioculcas zamiifolia)",
+      moisture: {
+        min: 15,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 10,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 600,
+        max: 2e4,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    },
+    aloe_vera: {
+      name: "Aloe vera (Aloe vera)",
+      pid: "aloe vera",
+      source: "Open Plantbook (aloe vera)",
+      moisture: {
+        min: 7,
+        max: 50,
+        unit: "%"
+      },
+      temperature: {
+        min: 8,
+        max: 35,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 3e3,
+        max: 7e4,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 300,
+        max: 1e3,
+        unit: "µS/cm"
+      }
+    },
+    hoya_carnosa: {
+      name: "Wax plant (Hoya carnosa)",
+      pid: "hoya carnosa",
+      source: "Open Plantbook (hoya carnosa)",
+      moisture: {
+        min: 15,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 10,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 2e3,
+        max: 25e3,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    },
+    spider_plant: {
+      name: "Spider plant (Chlorophytum comosum)",
+      pid: "chlorophytum comosum",
+      source: "Open Plantbook (chlorophytum comosum)",
+      moisture: {
+        min: 15,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 10,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 500,
+        max: 3e4,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 200,
+        max: 1300,
+        unit: "µS/cm"
+      }
+    },
+    moth_orchid: {
+      name: "Moth orchid (Phalaenopsis)",
+      pid: "phalaenopsis",
+      source: "Open Plantbook (phalaenopsis)",
+      moisture: {
+        min: 15,
+        max: 65,
+        unit: "%"
+      },
+      temperature: {
+        min: 15,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 2e3,
+        max: 3e4,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    },
+    jade_plant: {
+      name: "Jade plant (Crassula ovata)",
+      pid: "crassula ovata",
+      source: "Open Plantbook (crassula ovata)",
+      moisture: {
+        min: 7,
+        max: 50,
+        unit: "%"
+      },
+      temperature: {
+        min: 8,
+        max: 35,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 3e3,
+        max: 13e4,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 50,
+        max: 1e3,
+        unit: "µS/cm"
+      }
+    },
+    corn_plant: {
+      name: "Corn plant (Dracaena fragrans)",
+      pid: "dracaena fragrans",
+      source: "Open Plantbook (dracaena fragrans)",
+      moisture: {
+        min: 15,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 10,
+        max: 35,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 2e3,
+        max: 5e4,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 200,
+        max: 1500,
+        unit: "µS/cm"
+      }
+    },
+    chinese_money_plant: {
+      name: "Chinese money plant (Pilea peperomioides)",
+      pid: "pilea peperomioides",
+      source: "Open Plantbook (pilea peperomioides)",
+      moisture: {
+        min: 15,
+        max: 65,
+        unit: "%"
+      },
+      temperature: {
+        min: 10,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 600,
+        max: 8e3,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    },
+    money_tree: {
+      name: "Money tree (Pachira macrocarpa)",
+      pid: "pachira macrocarpa",
+      source: "Open Plantbook (pachira macrocarpa)",
+      moisture: {
+        min: 15,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 10,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 1200,
+        max: 4e4,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    },
+    heartleaf_philodendron: {
+      name: "Heartleaf philodendron (Philodendron hederaceum)",
+      pid: "philodendron hederaceum",
+      source: "Open Plantbook (philodendron hederaceum)",
+      moisture: {
+        min: 15,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 8,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 1e3,
+        max: 15e3,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    },
+    rubber_plant: {
+      name: "Rubber plant (Ficus elastica)",
+      pid: "ficus elastica",
+      source: "Open Plantbook (ficus elastica)",
+      moisture: {
+        min: 15,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 10,
+        max: 35,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 1e3,
+        max: 3e4,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    },
+    weeping_fig: {
+      name: "Weeping fig (Ficus benjamina)",
+      pid: "ficus benjamina",
+      source: "Open Plantbook (ficus benjamina)",
+      moisture: {
+        min: 20,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 8,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 2500,
+        max: 35e3,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    },
+    fiddle_leaf_fig: {
+      name: "Fiddle-leaf fig (Ficus lyrata)",
+      pid: "ficus lyrata",
+      source: "Open Plantbook (ficus lyrata)",
+      moisture: {
+        min: 15,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 12,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 1500,
+        max: 45e3,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    },
+    dragon_tree: {
+      name: "Dragon tree (Dracaena marginata)",
+      pid: "dracaena marginata",
+      source: "Open Plantbook (dracaena marginata)",
+      moisture: {
+        min: 15,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 10,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 1500,
+        max: 6e3,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    },
+    boston_fern: {
+      name: "Boston fern (Nephrolepis exaltata 'Bostoniensis')",
+      pid: "nephrolepis exaltata 'bostoniensis'",
+      source: "Open Plantbook (nephrolepis exaltata 'bostoniensis')",
+      moisture: {
+        min: 15,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 10,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 300,
+        max: 4e3,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 1500,
+        unit: "µS/cm"
+      }
+    },
+    yucca: {
+      name: "Yucca (Yucca elephantipes)",
+      pid: "yucca elephantipes",
+      source: "Open Plantbook (yucca elephantipes)",
+      moisture: {
+        min: 15,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 8,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 1500,
+        max: 2e4,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    },
+    umbrella_plant: {
+      name: "Dwarf umbrella tree (Schefflera arboricola)",
+      pid: "schefflera arboricola",
+      source: "Open Plantbook (schefflera arboricola)",
+      moisture: {
+        min: 15,
+        max: 60,
+        unit: "%"
+      },
+      temperature: {
+        min: 10,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 3700,
+        max: 2e4,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    },
+    peace_lily: {
+      name: "Peace lily (Spathiphyllum 'Green Giant')",
+      pid: "spathiphyllum 'green giant'",
+      source: "Open Plantbook (spathiphyllum 'green giant')",
+      moisture: {
+        min: 15,
+        max: 65,
+        unit: "%"
+      },
+      temperature: {
+        min: 15,
+        max: 32,
+        unit: "°C"
+      },
+      illuminance: {
+        min: 1e3,
+        max: 22500,
+        unit: "lx"
+      },
+      conductivity: {
+        min: 350,
+        max: 2e3,
+        unit: "µS/cm"
+      }
+    }
+  };
+
+  // src/species.ts
+  var PARAMS2 = ["moisture", "temperature", "illuminance", "conductivity"];
+  var BUNDLED = Object.fromEntries(
+    Object.entries(species_default).filter(
+      (pair) => !pair[0].startsWith("_") && typeof pair[1] === "object"
+    )
+  );
+  var BY_PID = new Map(
+    Object.entries(BUNDLED).flatMap(([key, entry]) => entry.pid ? [[entry.pid.toLowerCase(), key]] : [])
+  );
+  function clean(raw) {
+    return typeof raw === "string" ? raw.trim().replace(/\s+/g, " ").toLowerCase() : "";
+  }
+  function bundledSpecies(raw) {
+    const text = clean(raw);
+    if (!text) {
+      return null;
+    }
+    const key = Object.hasOwn(BUNDLED, text) ? text : BY_PID.get(text) ?? text.replace(/[\s-]+/g, "_");
+    const entry = Object.hasOwn(BUNDLED, key) ? BUNDLED[key] : void 0;
+    if (!entry) {
+      return null;
+    }
+    const ranges = {};
+    for (const param of PARAMS2) {
+      const range = entry[param];
+      if (range) {
+        ranges[param] = { ...range };
+      }
+    }
+    return { name: entry.name, source: entry.source, ranges };
+  }
+  function bundledOptions() {
+    return Object.entries(BUNDLED).map(([value, entry]) => ({ value, label: entry.name })).sort((a, b) => a.label.localeCompare(b.label));
+  }
+
   // src/ha-plant-care-card.ts
   var CARD_TAG = "ha-plant-care-card";
   var EDITOR_TAG = "ha-plant-care-card-editor";
-  var CARD_VERSION = "0.7.0";
+  var CARD_VERSION = "0.7.1";
   var LOOKUP_RETRY_MS = 5 * 60 * 1e3;
   var SEARCH_DEBOUNCE_MS = 500;
   var SEARCH_MIN_LENGTH = 2;
-  var PARAMS2 = ["moisture", "temperature", "illuminance", "conductivity"];
-  var SENSOR_KEYS = [...PARAMS2, "battery"];
+  var PARAMS3 = ["moisture", "temperature", "illuminance", "conductivity"];
+  var SENSOR_KEYS = [...PARAMS3, "battery"];
   var UNAVAILABLE_STATES = ["unavailable", "unknown", "none", ""];
   var STATUS_OK = "ok";
   var STATUS_LOW = "low";
@@ -1568,7 +2184,7 @@
       );
       return {
         name: "My plant",
-        species: "epipremnum aureum",
+        species: "pothos",
         moisture: find("moisture") ?? "",
         temperature: find("temperature") ?? "",
         illuminance: find("illuminance") ?? ""
@@ -1672,14 +2288,20 @@
       };
     }
     /**
-     * Ranges come from the Open Plantbook integration in the user's Home Assistant. If it already
-     * holds the species, the entity it created is read synchronously. Otherwise it is asked once
-     * through the `openplantbook.get` action, which creates that entity for the next render.
+     * The built-in list answers first: it is instant and needs nothing installed. For any other
+     * species the Open Plantbook integration in the user's Home Assistant is the optional second
+     * source. If it already holds the species, the entity it created is read synchronously. Otherwise
+     * it is asked once through the `openplantbook.get` action, which creates that entity for the next
+     * render.
      */
     _speciesState() {
       const pid = normalizePid(this._config.species);
       if (!pid) {
         return { status: "none" };
+      }
+      const bundled = bundledSpecies(this._config.species);
+      if (bundled) {
+        return { status: "ready", species: bundled };
       }
       const entity = this._hass.states[entityIdFor(pid)];
       const known = entity ? speciesFromData(entity.attributes, pid) : null;
@@ -1781,7 +2403,7 @@
       const t = STRINGS[language];
       const speciesState = this._speciesState();
       const species = speciesState.status === "ready" ? speciesState.species : void 0;
-      const rows = PARAMS2.filter((param) => config[param]).map((param) => {
+      const rows = PARAMS3.filter((param) => config[param]).map((param) => {
         const { value, unit } = this._readSensor(param);
         const range = species?.ranges[param];
         return { param, value, unit, range, status: evaluate(value, range) };
@@ -1863,12 +2485,17 @@
     _strings() {
       return STRINGS[resolveLanguage(this._hass?.language)];
     }
-    /** Search results, plus the species already chosen so the dropdown can always show it. */
+    /** The built-in list, then search results, plus the species already chosen so the dropdown can show it. */
     _speciesOptions() {
-      const options = [...this._results];
-      const current = normalizePid(this._config?.species);
-      if (current && !options.some((option) => option.value === current)) {
-        options.unshift({ value: current, label: current });
+      const options = bundledOptions();
+      for (const result of this._results) {
+        if (!options.some((option) => option.value === result.value)) {
+          options.push(result);
+        }
+      }
+      const configured = typeof this._config?.species === "string" ? this._config.species.trim() : "";
+      if (configured && !options.some((option) => option.value === configured)) {
+        options.unshift({ value: configured, label: configured });
       }
       return options;
     }
@@ -1971,7 +2598,7 @@
   window.customCards.push({
     type: CARD_TAG,
     name: "Plant Care Card",
-    description: "Compares plant sensor readings with the requirements of the chosen species, from Open Plantbook.",
+    description: "Compares plant sensor readings with the requirements of the chosen species: a built-in list, plus Open Plantbook when installed.",
     preview: false
   });
   console.info(

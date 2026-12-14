@@ -147,7 +147,7 @@ test("getStubConfig picks sensors by device class and a starter species", () => 
   assert.equal(stub.moisture, "sensor.soil");
   assert.equal(stub.temperature, "sensor.temp");
   assert.equal(stub.illuminance, "sensor.lux");
-  assert.equal(stub.species, "epipremnum aureum");
+  assert.equal(stub.species, "pothos");
 
   const empty = Card.getStubConfig({ states: {} });
   assert.equal(empty.moisture, "");
@@ -172,7 +172,7 @@ test("the editor builds one form, feeds it the config and reports changes", () =
   );
 
   const speciesField = form.schema.find((field) => field.name === "species");
-  assert.ok(speciesField.selector.select.options.some((option) => option.value === "epipremnum aureum"));
+  assert.ok(speciesField.selector.select.options.some((option) => option.value === "pothos"));
   assert.equal(speciesField.selector.select.custom_value, true, "a species typed by hand must be accepted");
   assert.equal(form.schema.find((field) => field.name === "moisture").selector.entity.device_class, "moisture");
   assert.equal(form.schema.find((field) => field.name === "conductivity").selector.entity.device_class, undefined);

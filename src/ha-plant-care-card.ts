@@ -18,6 +18,7 @@ import {
   searchOptions,
   speciesFromData,
 } from "./plantbook.ts";
+import { bundledOptions, bundledSpecies } from "./species.ts";
 
 type Status = "ok" | "low" | "high" | "unknown";
 
@@ -78,7 +79,7 @@ declare global {
 
 const CARD_TAG = "ha-plant-care-card";
 const EDITOR_TAG = "ha-plant-care-card-editor";
-const CARD_VERSION = "0.7.0";
+const CARD_VERSION = "0.7.1";
 
 // A failed lookup is tried again after this long, so installing the integration needs no page reload.
 const LOOKUP_RETRY_MS = 5 * 60 * 1000;
@@ -344,7 +345,7 @@ class PlantCareCard extends HTMLElement {
       );
     return {
       name: "My plant",
-      species: "epipremnum aureum",
+      species: "pothos",
       moisture: find("moisture") ?? "",
       temperature: find("temperature") ?? "",
       illuminance: find("illuminance") ?? "",
@@ -461,14 +462,20 @@ class PlantCareCard extends HTMLElement {
   }
 
   /**
-   * Ranges come from the Open Plantbook integration in the user's Home Assistant. If it already
-   * holds the species, the entity it created is read synchronously. Otherwise it is asked once
-   * through the `openplantbook.get` action, which creates that entity for the next render.
+   * The built-in list answers first: it is instant and needs nothing installed. For any other
+   * species the Open Plantbook integration in the user's Home Assistant is the optional second
+   * source. If it already holds the species, the entity it created is read synchronously. Otherwise
+   * it is asked once through the `openplantbook.get` action, which creates that entity for the next
+   * render.
    */
   _speciesState(): SpeciesState {
     const pid = normalizePid(this._config.species);
     if (!pid) {
       return { status: "none" };
+    }
+    const bundled = bundledSpecies(this._config.species);
+    if (bundled) {
+      return { status: "ready", species: bundled };
     }
     const entity = this._hass.states[entityIdFor(pid)];
     const known = entity ? speciesFromData(entity.attributes, pid) : null;
@@ -692,12 +699,17 @@ class PlantCareCardEditor extends HTMLElement {
     return STRINGS[resolveLanguage(this._hass?.language)];
   }
 
-  /** Search results, plus the species already chosen so the dropdown can always show it. */
+  /** The built-in list, then search results, plus the species already chosen so the dropdown can show it. */
   _speciesOptions(): { value: string; label: string }[] {
-    const options = [...this._results];
-    const current = normalizePid(this._config?.species);
-    if (current && !options.some((option) => option.value === current)) {
-      options.unshift({ value: current, label: current });
+    const options = bundledOptions();
+    for (const result of this._results) {
+      if (!options.some((option) => option.value === result.value)) {
+        options.push(result);
+      }
+    }
+    const configured = typeof this._config?.species === "string" ? this._config.species.trim() : "";
+    if (configured && !options.some((option) => option.value === configured)) {
+      options.unshift({ value: configured, label: configured });
     }
     return options;
   }
@@ -807,7 +819,8 @@ window.customCards = window.customCards ?? [];
 window.customCards.push({
   type: CARD_TAG,
   name: "Plant Care Card",
-  description: "Compares plant sensor readings with the requirements of the chosen species, from Open Plantbook.",
+  description:
+    "Compares plant sensor readings with the requirements of the chosen species: a built-in list, plus Open Plantbook when installed.",
   preview: false,
 });
 

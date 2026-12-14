@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.7.1 - 2026-12-14
+
+**Open Plantbook is optional again, and 23 plants are built in.**
+
+- The three original plants (`pothos`, `christmas_cactus`, `flaming_katy`) are back, so existing
+  cards work with no integration.
+- 20 more common houseplants are built in: monstera, snake plant, ZZ plant, aloe vera, wax plant,
+  spider plant, moth orchid, jade plant, corn plant, Chinese money plant, money tree, heartleaf
+  philodendron, rubber plant, weeping fig, fiddle-leaf fig, dragon tree, Boston fern, yucca,
+  dwarf umbrella tree and peace lily. Every entry names the Open Plantbook record its numbers were
+  copied from (read on 2026-12-14). The choice is editorial, not a popularity measurement.
+- The built-in list answers first, by key (`monstera`) or by Open Plantbook name (`monstera deliciosa`).
+  Any other species still goes to the Open Plantbook integration when it is installed. Without it, the
+  card says what to install, only for those species.
+- The editor's species list starts with the built-in plants. Search Open Plantbook adds to it.
+- New tests for the data (each entry needs a source and sane ranges) and for the card without the
+  integration.
+
 ## 0.7.0 - 2026-12-14
 
 **Plant data now comes from Open Plantbook, through its Home Assistant integration.**

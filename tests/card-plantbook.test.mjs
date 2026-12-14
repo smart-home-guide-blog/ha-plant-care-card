@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { loadCard, sensor } from "./helpers/load-card.mjs";
 import { PLANTBOOK_STATES, POTHOS, plantbookState } from "./helpers/plantbook.mjs";
@@ -7,10 +8,10 @@ const flush = () => new Promise((resolve) => setImmediate(resolve));
 const SENSORS = { "sensor.m": sensor(40, "%"), "sensor.t": sensor(21, "°C") };
 const config = (species) => ({ name: "Fern", species, moisture: "sensor.m", temperature: "sensor.t" });
 
-const MONSTERA = {
+const ROSA = {
   ...POTHOS,
-  pid: "monstera deliciosa",
-  display_pid: "Monstera deliciosa",
+  pid: "rosa chinensis",
+  display_pid: "Rosa chinensis",
   min_soil_moist: 20,
   max_soil_moist: 65,
 };
@@ -48,10 +49,10 @@ test("a species the integration already holds is read from its entity, with no s
 });
 
 test("a species the integration does not hold yet is requested once, then shown", async () => {
-  const hass = fakeHass(SENSORS, () => Promise.resolve({ response: MONSTERA }));
-  const card = makeCard(config("Monstera Deliciosa"), hass);
+  const hass = fakeHass(SENSORS, () => Promise.resolve({ response: ROSA }));
+  const card = makeCard(config("Rosa Chinensis"), hass);
   assert.match(html(card), /Loading species data from Open Plantbook/);
-  assert.match(html(card), /monstera deliciosa/, "the requested name is shown while loading");
+  assert.match(html(card), /rosa chinensis/, "the requested name is shown while loading");
 
   // Another update while the first answer is still on its way must not ask a second time.
   card.hass = { ...hass, states: { ...SENSORS, "sensor.other": sensor(1) } };
@@ -64,19 +65,19 @@ test("a species the integration does not hold yet is requested once, then shown"
         type: "call_service",
         domain: "openplantbook",
         service: "get",
-        service_data: { species: "monstera deliciosa" },
+        service_data: { species: "rosa chinensis" },
         return_response: true,
       },
     ],
   );
-  assert.match(html(card), /Source: Open Plantbook \(monstera deliciosa\)/);
+  assert.match(html(card), /Source: Open Plantbook \(rosa chinensis\)/);
   assert.match(html(card), /20–65 %/);
   assert.doesNotMatch(html(card), /Loading species data/);
 });
 
 test("many updates while loading still make one call", async () => {
   const hass = fakeHass(SENSORS, () => new Promise(() => {}));
-  const card = makeCard(config("monstera deliciosa"), hass);
+  const card = makeCard(config("rosa chinensis"), hass);
   for (let i = 0; i < 5; i++) {
     card.hass = { ...hass, states: { ...SENSORS, [`sensor.other${i}`]: sensor(i) } };
   }
@@ -87,7 +88,7 @@ test("many updates while loading still make one call", async () => {
 test("without the integration the card says what to install", async () => {
   const error = { code: "not_found", message: "Service openplantbook.get not found." };
   const hass = fakeHass(SENSORS, () => Promise.reject(error));
-  const card = makeCard(config("monstera deliciosa"), hass);
+  const card = makeCard(config("rosa chinensis"), hass);
   await flush();
   assert.match(html(card), /Install the Open Plantbook integration/);
   const calls = hass.calls.length;
@@ -98,7 +99,7 @@ test("without the integration the card says what to install", async () => {
 
 test("another failure is reported, and its message is escaped", async () => {
   const hass = fakeHass(SENSORS, () => Promise.reject({ code: "home_assistant_error", message: "<b>Rate limit</b>" }));
-  const card = makeCard(config("monstera deliciosa"), hass);
+  const card = makeCard(config("rosa chinensis"), hass);
   await flush();
   assert.match(html(card), /Could not load this species from Open Plantbook/);
   assert.match(html(card), /&lt;b&gt;Rate limit&lt;\/b&gt;/);
@@ -113,7 +114,7 @@ test("an answer with no ranges is a failure, not a species", async () => {
 });
 
 test("a throwing or missing callWS does not break rendering", async () => {
-  const card = makeCard(config("monstera deliciosa"), { states: SENSORS });
+  const card = makeCard(config("rosa chinensis"), { states: SENSORS });
   await flush();
   assert.match(html(card), /Could not load this species/);
 });
@@ -121,20 +122,20 @@ test("a throwing or missing callWS does not break rendering", async () => {
 test("a late answer for an earlier species is ignored", async () => {
   let resolveFirst;
   const hass = fakeHass(SENSORS, (message) =>
-    message.service_data.species === "monstera deliciosa"
+    message.service_data.species === "rosa chinensis"
       ? new Promise((resolve) => {
           resolveFirst = resolve;
         })
-      : Promise.resolve({ response: { ...POTHOS, pid: "ficus elastica", display_pid: "Ficus elastica" } }),
+      : Promise.resolve({ response: { ...POTHOS, pid: "mentha spicata", display_pid: "Mentha spicata" } }),
   );
-  const card = makeCard(config("monstera deliciosa"), hass);
-  card.setConfig(config("ficus elastica"));
+  const card = makeCard(config("rosa chinensis"), hass);
+  card.setConfig(config("mentha spicata"));
   card.hass = hass;
   await flush();
-  resolveFirst({ response: MONSTERA });
+  resolveFirst({ response: ROSA });
   await flush();
-  assert.match(html(card), /Open Plantbook \(ficus elastica\)/);
-  assert.doesNotMatch(html(card), /monstera/i);
+  assert.match(html(card), /Open Plantbook \(mentha spicata\)/);
+  assert.doesNotMatch(html(card), /rosa/i);
 });
 
 test("an old config that names a bundled plant keeps working", () => {
@@ -166,19 +167,27 @@ function makeEditor(reply, language = "en") {
 }
 
 // Array.from: arrays made inside the vm context have another prototype than the test's own.
-const speciesValues = (form) =>
+const allValues = (form) =>
   Array.from(form.schema.find((field) => field.name === "species").selector.select.options, (option) => option.value);
+
+// The dropdown always starts with the built-in list. These tests are about what a search adds to it.
+const BUILT_IN = new Set(
+  Object.keys(JSON.parse(readFileSync(new URL("../data/species.json", import.meta.url), "utf8"))).filter(
+    (key) => !key.startsWith("_"),
+  ),
+);
+const speciesValues = (form) => allValues(form).filter((value) => !BUILT_IN.has(value));
 
 test("searching Open Plantbook fills the species dropdown and keeps the chosen species", async () => {
   const { editor, hass, form } = makeEditor(() =>
     Promise.resolve({
-      response: { "monstera deliciosa": "Monstera deliciosa", "monstera adansonii": "Monstera adansonii" },
+      response: { "rosa chinensis": "Rosa chinensis", "monstera adansonii": "Monstera adansonii" },
     }),
   );
   await editor._runSearch("monstera");
   assert.deepEqual({ ...hass.calls[0].service_data }, { alias: "monstera" });
   assert.equal(hass.calls[0].service, "search");
-  assert.deepEqual(speciesValues(form), ["epipremnum aureum", "monstera deliciosa", "monstera adansonii"]);
+  assert.deepEqual(speciesValues(form), ["epipremnum aureum", "rosa chinensis", "monstera adansonii"]);
   assert.equal(form.computeHelper({ name: "search" }), "");
 });
 
@@ -212,16 +221,16 @@ test("only the newest search wins", async () => {
   );
   const first = editor._runSearch("mon");
   const second = editor._runSearch("monstera");
-  resolvers[1]({ response: { "monstera deliciosa": "Monstera deliciosa" } });
+  resolvers[1]({ response: { "rosa chinensis": "Rosa chinensis" } });
   await second;
   resolvers[0]({ response: { mint: "Mint" } });
   await first;
-  assert.deepEqual(speciesValues(form), ["epipremnum aureum", "monstera deliciosa"]);
+  assert.deepEqual(speciesValues(form), ["epipremnum aureum", "rosa chinensis"]);
 });
 
 test("typing in the search box searches after a pause, and short text clears the results", async () => {
   const { editor, hass, form } = makeEditor(() =>
-    Promise.resolve({ response: { "ficus elastica": "Ficus elastica" } }),
+    Promise.resolve({ response: { "mentha spicata": "Mentha spicata" } }),
   );
   form.listeners["value-changed"]({ detail: { value: { ...config("epipremnum aureum"), search: "f" } } });
   assert.equal(hass.calls.length, 0, "one letter is too short to search");
@@ -230,7 +239,7 @@ test("typing in the search box searches after a pause, and short text clears the
   assert.equal(hass.calls.length, 0, "the search waits for the typing to pause");
   await new Promise((resolve) => setTimeout(resolve, 700));
   assert.equal(hass.calls.length, 1);
-  assert.ok(speciesValues(form).includes("ficus elastica"));
+  assert.ok(speciesValues(form).includes("mentha spicata"));
 
   form.listeners["value-changed"]({ detail: { value: { ...config("epipremnum aureum"), search: "" } } });
   assert.deepEqual(speciesValues(form), ["epipremnum aureum"]);
@@ -242,7 +251,7 @@ test("typing in the search box searches after a pause, and short text clears the
 
 test("while a species loads, the rows do not claim there is no species data", async () => {
   const hass = fakeHass(SENSORS, () => new Promise(() => {}));
-  const card = makeCard(config("monstera deliciosa"), hass);
+  const card = makeCard(config("rosa chinensis"), hass);
   assert.match(html(card), /Loading species data/);
   assert.doesNotMatch(html(card), /no species data/);
 });

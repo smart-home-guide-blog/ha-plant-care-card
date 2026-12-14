@@ -71,7 +71,11 @@ test("a missing reading and a missing species range are told apart", () => {
   assert.match(html(noReading), /no reading/);
   // A species record that has no moisture range: that row has nothing to compare against.
   const partial = plantbookState({ ...POTHOS, min_soil_moist: undefined, max_soil_moist: undefined });
-  const noData = makeCard(CONFIG, { states: { ...STATES, "openplantbook.epipremnum_aureum": partial } });
+  // Not a built-in species, so the Open Plantbook record is what the card reads.
+  const noData = makeCard(
+    { ...CONFIG, species: "rosa chinensis" },
+    { states: { ...STATES, "openplantbook.rosa_chinensis": partial } },
+  );
   assert.match(html(noData), /no data/);
   assert.match(html(noData), /no species data/);
 });

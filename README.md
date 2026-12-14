@@ -27,15 +27,16 @@ One glance, one card, one plant. Green means leave it alone. Orange means it nee
 ## ✨ Why you'll like it
 
 - 🧠 **It knows your plant.** Ideal ranges for moisture, temperature, light and nutrients, drawn
-  right under every value, with a marker showing where your plant is today. The ranges come from
-  [Open Plantbook](https://open.plantbook.io/), an open plant database, through its Home Assistant
-  integration, so you can pick from thousands of species instead of a short built-in list.
+  right under every value, with a marker showing where your plant is today. 23 popular houseplants
+  are built in and work straight away. For anything else, the optional
+  [Open Plantbook](https://open.plantbook.io/) integration adds thousands more species.
 - 🚦 **Instant verdict.** Every reading is OK, LOW or HIGH. No more squinting at graphs.
 - 💬 **Advice, not just data.** When something is off, the card says what to change.
 - 🔌 **Works with the sensors you already own.** Bluetooth plant sensors (Xiaomi and friends),
   Zigbee, ESPHome, anything that shows up as a sensor entity in Home Assistant.
-- 🧩 **No plant integration needed for your sensors.** The card reads plain sensor entities. Only
-  the species ranges need the [Open Plantbook integration](https://github.com/Olen/home-assistant-openplantbook).
+- 🧩 **No plant integration needed.** The card reads plain sensor entities, and the built-in
+  species need nothing else. The [Open Plantbook integration](https://github.com/Olen/home-assistant-openplantbook)
+  is optional, for species outside the built-in list.
 - 🖼️ **Feels like a plant, not a spreadsheet.** Add a photo of your plant, and the card shows
   which room it lives in.
 - 📈 **Tap any row** to open the normal Home Assistant history for that sensor.
@@ -44,8 +45,8 @@ One glance, one card, one plant. Green means leave it alone. Orange means it nee
 - 🎛️ **Visual editor.** Pick sensors from a list. No YAML required (YAML works too).
 - 🔋 **Battery included.** Know when the sensor itself needs a new coin cell.
 - 🔒 **Private by design.** The card itself makes no network requests and ships no tracking.
-  Species ranges are fetched by the Open Plantbook integration that runs in your Home Assistant
-  (free account), and your sensor readings never leave it.
+  If you use the optional Open Plantbook integration, it runs in your Home Assistant (free
+  account) and your sensor readings never leave it.
 
 ### 🌗 Light or dark, every plant
 
@@ -91,16 +92,16 @@ as a **JavaScript module** under Settings → Dashboards → Resources.
 
 ## 🪴 Add your first plant
 
-First set up species data once (see [Requirements](#-requirements)). Then: Dashboard → **Add card** →
-**Plant Care Card**, type a few letters of your plant in **Search Open Plantbook**, pick it from
-the species list, choose your sensors. Done.
+Dashboard → **Add card** → **Plant Care Card**, pick your plant from the species list, choose your
+sensors. Done. Your plant is not in the list? Type a few letters in **Search Open Plantbook** (needs
+the optional integration, see [Requirements](#-requirements)).
 
 Rather write YAML?
 
 ```yaml
 type: custom:ha-plant-care-card
 name: Living room pothos
-species: epipremnum aureum
+species: pothos
 moisture: sensor.living_room_plant_moisture
 temperature: sensor.living_room_plant_temperature
 illuminance: sensor.living_room_plant_illuminance
@@ -111,7 +112,7 @@ image: /local/plants/pothos.jpg
 
 | Option | Required | What it does |
 | --- | --- | --- |
-| `species` | recommended | The plant's Open Plantbook name: its Latin name in lower case, for example `monstera deliciosa`. Find it with the search box in the editor. Without it, every row shows the reading and "no species data" |
+| `species` | recommended | A built-in plant (`monstera`, `snake_plant`, ... see [Plants](#-plants)), or any Open Plantbook name: its Latin name in lower case, for example `capsicum annuum` (needs the optional integration). The Latin name of a built-in plant works too. Without it, every row shows the reading and "no species data" |
 | `name` | no | Title of the card (defaults to "Plant") |
 | `moisture`, `temperature`, `illuminance`, `conductivity`, `battery` | at least one | Your sensor entities. Skip what your sensor does not measure |
 | `image` | no | A URL, or a photo picked in the media selector |
@@ -121,11 +122,11 @@ One card per plant. Got five plants? Add five cards and put them in a grid. 🪴
 ## 📋 Requirements
 
 - Home Assistant with dashboards (Lovelace), in the UI editor or in YAML mode.
-- The **[Open Plantbook integration](https://github.com/Olen/home-assistant-openplantbook)** with a
-  free [Open Plantbook](https://open.plantbook.io/) account (Settings → Devices & services → Add
-  integration → OpenPlantbook, then paste your client ID and secret). The card asks it for the
-  ranges of the species you chose. Without it the card still shows your readings and says what to
-  install.
+- Optional: the **[Open Plantbook integration](https://github.com/Olen/home-assistant-openplantbook)**
+  with a free [Open Plantbook](https://open.plantbook.io/) account (Settings → Devices & services →
+  Add integration → OpenPlantbook, then paste your client ID and secret). The 23 built-in plants
+  work without it. With it, the card can also look up any other species. Without it, a species that
+  is not built in shows your readings and says what to install.
 - At least one numeric sensor entity per plant (soil moisture, temperature, light, conductivity
   or battery).
 - Tested on **Home Assistant 2026.12.2** in desktop Chrome. Other versions and the mobile apps
@@ -137,7 +138,7 @@ One card per plant. Got five plants? Add five cards and put them in a grid. 🪴
 | --- | --- |
 | **Custom element doesn't exist: ha-plant-care-card** | The resource is not loaded. Check Settings → Dashboards → Resources for `ha-plant-care-card.js` (type: JavaScript module), then hard-refresh the browser (Ctrl/Cmd + Shift + R). In the mobile app, clear the app cache |
 | **Select at least one sensor entity** | The card needs at least one of `moisture`, `temperature`, `illuminance`, `conductivity` or `battery` |
-| **Install the Open Plantbook integration** | The card could not find that integration in Home Assistant. Install and set it up (see Requirements), then wait up to five minutes or reload the dashboard |
+| **Install the Open Plantbook integration** | That species is not in the built-in list, and the card could not find the integration in Home Assistant. Pick a built-in plant, or install and set up the integration (see Requirements), then wait up to five minutes or reload the dashboard |
 | **Could not load this species from Open Plantbook** | The name is not in Open Plantbook (use the editor's search to find the exact name), the account hit its rate limit, or the service was unreachable. The line under the message says what Home Assistant answered. The card tries again after five minutes |
 | A row says **no species data** | No species is chosen, or Open Plantbook has no range for that reading for this species |
 | Photo does not show | Use a URL, or pick the image in the media selector. Files from `/config/www/` are served at `/local/...` |
@@ -145,22 +146,50 @@ One card per plant. Got five plants? Add five cards and put them in a grid. 🪴
 
 ## 🌱 Plants
 
-Any species in [Open Plantbook](https://open.plantbook.io/). Use **Search Open Plantbook** in the
-card editor, or write the name yourself: the Latin name in lower case, for example
-`epipremnum aureum` or `capsicum annuum`.
+23 plants are built in. Pick one in the editor, or write its key in YAML (`species: monstera`). The
+Latin name in lower case works as well (`species: monstera deliciosa`).
 
-Cards written for 0.6 and older (`pothos`, `christmas_cactus`, `flaming_katy`) keep working: those
-three names map to the Open Plantbook species they came from.
+| Key | Plant |
+| --- | --- |
+| `pothos` | Pothos (Epipremnum aureum) |
+| `christmas_cactus` | Christmas cactus (Schlumbergera bridgesii) |
+| `flaming_katy` | Flaming Katy (Kalanchoe blossfeldiana) |
+| `monstera` | Monstera (Monstera deliciosa) |
+| `snake_plant` | Snake plant (Sansevieria trifasciata) |
+| `zz_plant` | ZZ plant (Zamioculcas zamiifolia) |
+| `aloe_vera` | Aloe vera (Aloe vera) |
+| `hoya_carnosa` | Wax plant (Hoya carnosa) |
+| `spider_plant` | Spider plant (Chlorophytum comosum) |
+| `moth_orchid` | Moth orchid (Phalaenopsis) |
+| `jade_plant` | Jade plant (Crassula ovata) |
+| `corn_plant` | Corn plant (Dracaena fragrans) |
+| `chinese_money_plant` | Chinese money plant (Pilea peperomioides) |
+| `money_tree` | Money tree (Pachira macrocarpa) |
+| `heartleaf_philodendron` | Heartleaf philodendron (Philodendron hederaceum) |
+| `rubber_plant` | Rubber plant (Ficus elastica) |
+| `weeping_fig` | Weeping fig (Ficus benjamina) |
+| `fiddle_leaf_fig` | Fiddle-leaf fig (Ficus lyrata) |
+| `dragon_tree` | Dragon tree (Dracaena marginata) |
+| `boston_fern` | Boston fern (Nephrolepis exaltata 'Bostoniensis') |
+| `yucca` | Yucca (Yucca elephantipes) |
+| `umbrella_plant` | Dwarf umbrella tree (Schefflera arboricola) |
+| `peace_lily` | Peace lily (Spathiphyllum 'Green Giant') |
 
-A plant is missing? Add it, or request it, on [Open Plantbook](https://open.plantbook.io/). The
-card can use it as soon as it exists there.
+Every other species in [Open Plantbook](https://open.plantbook.io/) works through the optional
+integration: use **Search Open Plantbook** in the card editor, or write the name yourself, the Latin
+name in lower case, for example `capsicum annuum`.
+
+The list is a start, chosen by hand among common houseplants, not a measure of popularity. A plant
+is missing from it? Add it on [Open Plantbook](https://open.plantbook.io/) and the integration
+makes it available, or open an issue here to ask for it to be built in.
 
 ## 🔍 Honest by design
 
 Every range this card shows is the record [Open Plantbook](https://open.plantbook.io/) holds for
-that species, and the card names it ("Source: Open Plantbook (species)"). The card bundles no
-plant data of its own and invents no numbers: a reading with no range is shown as "no species
-data" instead of being judged against a number somebody made up. 🙅
+that species, and the card names it ("Source: Open Plantbook (species)"). The built-in list is
+those records copied once, by value, from the Open Plantbook API (read on 2026-12-14), and each
+entry names its record. The card invents no numbers: a reading with no range is shown as "no
+species data" instead of being judged against a number somebody made up. 🙅
 
 Ranges describe typical conditions for a species. They are a very good starting point, but a
 plant on a bright, dry windowsill may want something different.
@@ -174,8 +203,9 @@ This card is written with AI assistance (Claude, through Claude Code), directed 
 behind Smart Home Guide. Code written that way can be confidently wrong, so the project does not
 ask you to take it on trust. Instead:
 
-- **Every plant range comes from Open Plantbook, through your own integration.** AI is never the
-  source of a number, and the card ships none.
+- **Every plant range comes from Open Plantbook**, either copied by value into the built-in list
+  with its record named, or read through your own integration. AI is never the source of a
+  number.
 - **Every change goes through CI:** Biome lint, a strict TypeScript check, unit tests that render
   the shipped bundle, a coverage floor, CodeQL, a dependency review and a check that
   `dist/` is exactly what the source builds to.

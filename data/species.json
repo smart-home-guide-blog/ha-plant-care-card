@@ -1,0 +1,578 @@
+{
+  "_note": "Ranges come from Open Plantbook (https://open.plantbook.io/); the source field names the record used. A parameter with no range is left out on purpose. Every entry needs a source. Values read from the Open Plantbook API on 2026-12-14.",
+  "pothos": {
+    "name": "Pothos (Epipremnum aureum)",
+    "pid": "epipremnum aureum",
+    "source": "Open Plantbook (epipremnum aureum)",
+    "moisture": {
+      "min": 15,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 10,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 500,
+      "max": 12000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  },
+  "christmas_cactus": {
+    "name": "Christmas cactus (Schlumbergera bridgesii)",
+    "pid": "schlumbergera bridgesii",
+    "source": "Open Plantbook (schlumbergera bridgesii)",
+    "moisture": {
+      "min": 20,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 10,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 1200,
+      "max": 30000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 200,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  },
+  "flaming_katy": {
+    "name": "Flaming Katy (Kalanchoe blossfeldiana)",
+    "pid": "kalanchoe blossfeldiana",
+    "source": "Open Plantbook (kalanchoe blossfeldiana)",
+    "moisture": {
+      "min": 7,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 10,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 3000,
+      "max": 60000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  },
+  "monstera": {
+    "name": "Monstera (Monstera deliciosa)",
+    "pid": "monstera deliciosa",
+    "source": "Open Plantbook (monstera deliciosa)",
+    "moisture": {
+      "min": 15,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 12,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 800,
+      "max": 15000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  },
+  "snake_plant": {
+    "name": "Snake plant (Sansevieria trifasciata)",
+    "pid": "sansevieria trifasciata",
+    "source": "Open Plantbook (sansevieria trifasciata)",
+    "moisture": {
+      "min": 7,
+      "max": 50,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 10,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 1500,
+      "max": 60000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 300,
+      "max": 1000,
+      "unit": "µS/cm"
+    }
+  },
+  "zz_plant": {
+    "name": "ZZ plant (Zamioculcas zamiifolia)",
+    "pid": "zamioculcas zamiifolia",
+    "source": "Open Plantbook (zamioculcas zamiifolia)",
+    "moisture": {
+      "min": 15,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 10,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 600,
+      "max": 20000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  },
+  "aloe_vera": {
+    "name": "Aloe vera (Aloe vera)",
+    "pid": "aloe vera",
+    "source": "Open Plantbook (aloe vera)",
+    "moisture": {
+      "min": 7,
+      "max": 50,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 8,
+      "max": 35,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 3000,
+      "max": 70000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 300,
+      "max": 1000,
+      "unit": "µS/cm"
+    }
+  },
+  "hoya_carnosa": {
+    "name": "Wax plant (Hoya carnosa)",
+    "pid": "hoya carnosa",
+    "source": "Open Plantbook (hoya carnosa)",
+    "moisture": {
+      "min": 15,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 10,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 2000,
+      "max": 25000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  },
+  "spider_plant": {
+    "name": "Spider plant (Chlorophytum comosum)",
+    "pid": "chlorophytum comosum",
+    "source": "Open Plantbook (chlorophytum comosum)",
+    "moisture": {
+      "min": 15,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 10,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 500,
+      "max": 30000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 200,
+      "max": 1300,
+      "unit": "µS/cm"
+    }
+  },
+  "moth_orchid": {
+    "name": "Moth orchid (Phalaenopsis)",
+    "pid": "phalaenopsis",
+    "source": "Open Plantbook (phalaenopsis)",
+    "moisture": {
+      "min": 15,
+      "max": 65,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 15,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 2000,
+      "max": 30000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  },
+  "jade_plant": {
+    "name": "Jade plant (Crassula ovata)",
+    "pid": "crassula ovata",
+    "source": "Open Plantbook (crassula ovata)",
+    "moisture": {
+      "min": 7,
+      "max": 50,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 8,
+      "max": 35,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 3000,
+      "max": 130000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 50,
+      "max": 1000,
+      "unit": "µS/cm"
+    }
+  },
+  "corn_plant": {
+    "name": "Corn plant (Dracaena fragrans)",
+    "pid": "dracaena fragrans",
+    "source": "Open Plantbook (dracaena fragrans)",
+    "moisture": {
+      "min": 15,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 10,
+      "max": 35,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 2000,
+      "max": 50000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 200,
+      "max": 1500,
+      "unit": "µS/cm"
+    }
+  },
+  "chinese_money_plant": {
+    "name": "Chinese money plant (Pilea peperomioides)",
+    "pid": "pilea peperomioides",
+    "source": "Open Plantbook (pilea peperomioides)",
+    "moisture": {
+      "min": 15,
+      "max": 65,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 10,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 600,
+      "max": 8000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  },
+  "money_tree": {
+    "name": "Money tree (Pachira macrocarpa)",
+    "pid": "pachira macrocarpa",
+    "source": "Open Plantbook (pachira macrocarpa)",
+    "moisture": {
+      "min": 15,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 10,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 1200,
+      "max": 40000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  },
+  "heartleaf_philodendron": {
+    "name": "Heartleaf philodendron (Philodendron hederaceum)",
+    "pid": "philodendron hederaceum",
+    "source": "Open Plantbook (philodendron hederaceum)",
+    "moisture": {
+      "min": 15,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 8,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 1000,
+      "max": 15000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  },
+  "rubber_plant": {
+    "name": "Rubber plant (Ficus elastica)",
+    "pid": "ficus elastica",
+    "source": "Open Plantbook (ficus elastica)",
+    "moisture": {
+      "min": 15,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 10,
+      "max": 35,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 1000,
+      "max": 30000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  },
+  "weeping_fig": {
+    "name": "Weeping fig (Ficus benjamina)",
+    "pid": "ficus benjamina",
+    "source": "Open Plantbook (ficus benjamina)",
+    "moisture": {
+      "min": 20,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 8,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 2500,
+      "max": 35000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  },
+  "fiddle_leaf_fig": {
+    "name": "Fiddle-leaf fig (Ficus lyrata)",
+    "pid": "ficus lyrata",
+    "source": "Open Plantbook (ficus lyrata)",
+    "moisture": {
+      "min": 15,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 12,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 1500,
+      "max": 45000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  },
+  "dragon_tree": {
+    "name": "Dragon tree (Dracaena marginata)",
+    "pid": "dracaena marginata",
+    "source": "Open Plantbook (dracaena marginata)",
+    "moisture": {
+      "min": 15,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 10,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 1500,
+      "max": 6000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  },
+  "boston_fern": {
+    "name": "Boston fern (Nephrolepis exaltata 'Bostoniensis')",
+    "pid": "nephrolepis exaltata 'bostoniensis'",
+    "source": "Open Plantbook (nephrolepis exaltata 'bostoniensis')",
+    "moisture": {
+      "min": 15,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 10,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 300,
+      "max": 4000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 1500,
+      "unit": "µS/cm"
+    }
+  },
+  "yucca": {
+    "name": "Yucca (Yucca elephantipes)",
+    "pid": "yucca elephantipes",
+    "source": "Open Plantbook (yucca elephantipes)",
+    "moisture": {
+      "min": 15,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 8,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 1500,
+      "max": 20000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  },
+  "umbrella_plant": {
+    "name": "Dwarf umbrella tree (Schefflera arboricola)",
+    "pid": "schefflera arboricola",
+    "source": "Open Plantbook (schefflera arboricola)",
+    "moisture": {
+      "min": 15,
+      "max": 60,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 10,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 3700,
+      "max": 20000,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  },
+  "peace_lily": {
+    "name": "Peace lily (Spathiphyllum 'Green Giant')",
+    "pid": "spathiphyllum 'green giant'",
+    "source": "Open Plantbook (spathiphyllum 'green giant')",
+    "moisture": {
+      "min": 15,
+      "max": 65,
+      "unit": "%"
+    },
+    "temperature": {
+      "min": 15,
+      "max": 32,
+      "unit": "°C"
+    },
+    "illuminance": {
+      "min": 1000,
+      "max": 22500,
+      "unit": "lx"
+    },
+    "conductivity": {
+      "min": 350,
+      "max": 2000,
+      "unit": "µS/cm"
+    }
+  }
+}

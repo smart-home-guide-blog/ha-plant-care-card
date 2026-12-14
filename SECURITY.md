@@ -1,6 +1,6 @@
 # Security policy
 
-The card runs inside a Home Assistant dashboard, so it can see entity states and the user's session. It makes no network requests of its own and bundles no plant data: species ranges are read from the Open Plantbook integration running in the same Home Assistant, through Home Assistant's own API.
+The card runs inside a Home Assistant dashboard, so it can see entity states and the user's session. It makes no network requests of its own. A short species list is bundled as plain data (`data/species.json`); for any other species, ranges are read from the optional Open Plantbook integration running in the same Home Assistant, through Home Assistant's own API.
 
 ## Reporting a vulnerability
 

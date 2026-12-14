@@ -1,8 +1,9 @@
 import { build } from "esbuild";
 
 // One readable file, no minification: HACS users and reviewers can read what they install.
-// The card bundles no plant data and makes no request of its own: species ranges come from the
-// Open Plantbook integration in the user's Home Assistant.
+// The built-in species list (data/species.json) is bundled, so the card works with no integration.
+// It makes no request of its own: a species outside the list is looked up through the Open Plantbook
+// integration in the user's Home Assistant, when that is installed.
 await build({
   entryPoints: ["src/ha-plant-care-card.ts"],
   outfile: "dist/ha-plant-care-card.js",
