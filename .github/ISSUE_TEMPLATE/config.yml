@@ -3,6 +3,3 @@ contact_links:
   - name: Ask a question or show your dashboard
     url: https://github.com/smart-home-guide-blog/ha-plant-care-card/discussions
     about: Questions, ideas and screenshots of your plants are welcome in Discussions.
-  - name: A plant is missing from the species list
-    url: https://open.plantbook.io/
-    about: Species ranges come from Open Plantbook, not from this repository. Add or request the plant there and the card can use it.

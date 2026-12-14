@@ -201,9 +201,12 @@ Every other species in [Open Plantbook](https://open.plantbook.io/) works throug
 integration: use **Search Open Plantbook** in the card editor, or write the name yourself, the Latin
 name in lower case, for example `capsicum annuum`.
 
-The list is a start, chosen by hand among common houseplants, not a measure of popularity. A plant
-is missing from it? Add it on [Open Plantbook](https://open.plantbook.io/) and the integration
-makes it available, or open an issue here to ask for it to be built in.
+The list is a start, chosen by hand among common houseplants, not a measure of popularity.
+
+**Is your plant missing?** [Open an issue](https://github.com/smart-home-guide-blog/ha-plant-care-card/issues/new)
+with its name (the Latin name is best) and we will add it to the built-in list. Every added plant
+gets its ranges checked against a published source, so it can take a little while. In the
+meantime, the optional Open Plantbook integration can already look it up.
 
 ## 🔍 Honest by design
 
