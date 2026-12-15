@@ -28,6 +28,9 @@ export const nl: Strings = {
   noIntegration: "Installeer de Open Plantbook-integratie om de bereiken van de soort te krijgen.",
   lookupFailed: "Deze soort kon niet uit Open Plantbook worden geladen.",
   noResults: "Geen overeenkomende soort in Open Plantbook.",
+  lightAverage: "Daglichtgemiddelde",
+  lightNoStats:
+    "Licht wordt beoordeeld op dag-, week- en maandgemiddelden. Deze sensor heeft nog geen langetermijnstatistieken.",
   advice: {
     moisture: {
       low: { title: "Geef de plant water", detail: "De grond is droger dan deze soort fijn vindt." },

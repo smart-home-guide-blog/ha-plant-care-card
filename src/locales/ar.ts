@@ -33,6 +33,9 @@ export const ar: Strings = {
   noIntegration: "ثبّت تكامل Open Plantbook للحصول على نطاقات النوع.",
   lookupFailed: "تعذّر تحميل هذا النوع من Open Plantbook.",
   noResults: "لا يوجد نوع مطابق في Open Plantbook.",
+  lightAverage: "متوسط ضوء النهار",
+  lightNoStats:
+    "يُقيَّم الضوء بحسب المتوسطات اليومية والأسبوعية والشهرية. لا تتوفر لهذا المستشعر إحصاءات طويلة الأمد بعد.",
   advice: {
     moisture: {
       low: { title: "اسقِ النبتة", detail: "التربة أجفّ مما يفضّله هذا النوع." },

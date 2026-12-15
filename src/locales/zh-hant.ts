@@ -28,6 +28,8 @@ export const zhHant: Strings = {
   noIntegration: "請安裝 Open Plantbook 整合以取得品種範圍。",
   lookupFailed: "無法從 Open Plantbook 載入此品種。",
   noResults: "Open Plantbook 中沒有符合的品種。",
+  lightAverage: "白天平均光照",
+  lightNoStats: "光照依日、週、月平均值判斷。此感測器目前沒有長期統計資料。",
   advice: {
     moisture: {
       low: { title: "幫植物澆水", detail: "土壤比該品種喜歡的更乾。" },

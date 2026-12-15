@@ -28,6 +28,8 @@ export const ja: Strings = {
   noIntegration: "品種の範囲を取得するには Open Plantbook 連携をインストールしてください。",
   lookupFailed: "この品種を Open Plantbook から読み込めませんでした。",
   noResults: "Open Plantbook に該当する品種がありません。",
+  lightAverage: "日中の平均照度",
+  lightNoStats: "光は日・週・月ごとの平均で判定します。このセンサーにはまだ長期統計がありません。",
   advice: {
     moisture: {
       low: { title: "水をあげましょう", detail: "土がこの品種の好みより乾いています。" },

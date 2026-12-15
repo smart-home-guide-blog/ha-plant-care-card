@@ -28,6 +28,9 @@ export const it: Strings = {
   noIntegration: "Installa l'integrazione Open Plantbook per ottenere gli intervalli della specie.",
   lookupFailed: "Impossibile caricare questa specie da Open Plantbook.",
   noResults: "Nessuna specie corrispondente in Open Plantbook.",
+  lightAverage: "Media della luce diurna",
+  lightNoStats:
+    "La luce viene valutata sulle medie giornaliere, settimanali e mensili. Questo sensore non ha ancora statistiche a lungo termine.",
   advice: {
     moisture: {
       low: { title: "Innaffia la pianta", detail: "Il terreno è più asciutto di quanto piaccia a questa specie." },

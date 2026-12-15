@@ -32,6 +32,9 @@ export const uk: Strings = {
   noIntegration: "Встановіть інтеграцію Open Plantbook, щоб отримати діапазони для виду.",
   lookupFailed: "Не вдалося завантажити цей вид з Open Plantbook.",
   noResults: "В Open Plantbook немає відповідного виду.",
+  lightAverage: "Середнє денне освітлення",
+  lightNoStats:
+    "Світло оцінюється за середніми значеннями за добу, тиждень і місяць. Цей датчик ще не має довготривалої статистики.",
   advice: {
     moisture: {
       low: { title: "Полийте рослину", detail: "Ґрунт сухіший, ніж подобається цьому виду." },

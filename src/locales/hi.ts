@@ -28,6 +28,8 @@ export const hi: Strings = {
   noIntegration: "प्रजाति की सीमाएँ पाने के लिए Open Plantbook इंटीग्रेशन इंस्टॉल करें।",
   lookupFailed: "यह प्रजाति Open Plantbook से लोड नहीं हो सकी।",
   noResults: "Open Plantbook में कोई मेल खाती प्रजाति नहीं मिली।",
+  lightAverage: "दिन के उजाले का औसत",
+  lightNoStats: "रोशनी का आकलन दैनिक, साप्ताहिक और मासिक औसत से होता है। इस सेंसर के पास अभी दीर्घकालिक आँकड़े नहीं हैं।",
   advice: {
     moisture: {
       low: { title: "पौधे को पानी दें", detail: "मिट्टी इस प्रजाति की पसंद से ज़्यादा सूखी है।" },

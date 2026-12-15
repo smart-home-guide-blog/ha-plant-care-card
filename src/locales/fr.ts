@@ -28,6 +28,9 @@ export const fr: Strings = {
   noIntegration: "Installez l'intégration Open Plantbook pour obtenir les plages de l'espèce.",
   lookupFailed: "Impossible de charger cette espèce depuis Open Plantbook.",
   noResults: "Aucune espèce correspondante dans Open Plantbook.",
+  lightAverage: "Moyenne de lumière du jour",
+  lightNoStats:
+    "La lumière est jugée sur des moyennes quotidiennes, hebdomadaires et mensuelles. Ce capteur n'a pas encore de statistiques à long terme.",
   advice: {
     moisture: {
       low: { title: "Arrosez la plante", detail: "Le sol est plus sec que ce que cette espèce apprécie." },

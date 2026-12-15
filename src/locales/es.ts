@@ -28,6 +28,9 @@ export const es: Strings = {
   noIntegration: "Instala la integración Open Plantbook para obtener los rangos de la especie.",
   lookupFailed: "No se pudo cargar esta especie desde Open Plantbook.",
   noResults: "No hay ninguna especie que coincida en Open Plantbook.",
+  lightAverage: "Promedio de luz diurna",
+  lightNoStats:
+    "La luz se juzga por promedios diarios, semanales y mensuales. Este sensor aún no tiene estadísticas a largo plazo.",
   advice: {
     moisture: {
       low: { title: "Riega la planta", detail: "El suelo está más seco de lo que le gusta a esta especie." },

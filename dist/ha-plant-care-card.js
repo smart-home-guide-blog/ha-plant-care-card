@@ -34,6 +34,8 @@
     noIntegration: "ثبّت تكامل Open Plantbook للحصول على نطاقات النوع.",
     lookupFailed: "تعذّر تحميل هذا النوع من Open Plantbook.",
     noResults: "لا يوجد نوع مطابق في Open Plantbook.",
+    lightAverage: "متوسط ضوء النهار",
+    lightNoStats: "يُقيَّم الضوء بحسب المتوسطات اليومية والأسبوعية والشهرية. لا تتوفر لهذا المستشعر إحصاءات طويلة الأمد بعد.",
     advice: {
       moisture: {
         low: { title: "اسقِ النبتة", detail: "التربة أجفّ مما يفضّله هذا النوع." },
@@ -94,6 +96,8 @@
     noIntegration: "প্রজাতির সীমা পেতে Open Plantbook ইন্টিগ্রেশন ইনস্টল করুন।",
     lookupFailed: "Open Plantbook থেকে এই প্রজাতি লোড করা যায়নি।",
     noResults: "Open Plantbook-এ মিল থাকা কোনো প্রজাতি নেই।",
+    lightAverage: "দিনের আলোর গড়",
+    lightNoStats: "আলো মূল্যায়ন করা হয় দৈনিক, সাপ্তাহিক ও মাসিক গড় দিয়ে। এই সেন্সরের এখনও দীর্ঘমেয়াদি পরিসংখ্যান নেই।",
     advice: {
       moisture: {
         low: { title: "গাছে পানি দিন", detail: "এই প্রজাতির পছন্দের চেয়ে মাটি বেশি শুকনো।" },
@@ -154,6 +158,8 @@
     noIntegration: "Installiere die Open-Plantbook-Integration, um Artbereiche zu erhalten.",
     lookupFailed: "Diese Art konnte nicht von Open Plantbook geladen werden.",
     noResults: "Keine passende Art in Open Plantbook gefunden.",
+    lightAverage: "Tageslicht-Durchschnitt",
+    lightNoStats: "Licht wird nach Tages-, Wochen- und Monatsdurchschnitt beurteilt. Dieser Sensor hat noch keine Langzeitstatistik.",
     advice: {
       moisture: {
         low: { title: "Pflanze gießen", detail: "Die Erde ist trockener, als diese Art es mag." },
@@ -214,6 +220,8 @@
     noIntegration: "Install the Open Plantbook integration to get species ranges.",
     lookupFailed: "Could not load this species from Open Plantbook.",
     noResults: "No matching species in Open Plantbook.",
+    lightAverage: "Daylight average",
+    lightNoStats: "Light is judged on daily, weekly and monthly averages. This sensor has no long-term statistics yet.",
     advice: {
       moisture: {
         low: { title: "Water the plant", detail: "The soil is drier than this species likes." },
@@ -274,6 +282,8 @@
     noIntegration: "Instala la integración Open Plantbook para obtener los rangos de la especie.",
     lookupFailed: "No se pudo cargar esta especie desde Open Plantbook.",
     noResults: "No hay ninguna especie que coincida en Open Plantbook.",
+    lightAverage: "Promedio de luz diurna",
+    lightNoStats: "La luz se juzga por promedios diarios, semanales y mensuales. Este sensor aún no tiene estadísticas a largo plazo.",
     advice: {
       moisture: {
         low: { title: "Riega la planta", detail: "El suelo está más seco de lo que le gusta a esta especie." },
@@ -337,6 +347,8 @@
     noIntegration: "Installez l'intégration Open Plantbook pour obtenir les plages de l'espèce.",
     lookupFailed: "Impossible de charger cette espèce depuis Open Plantbook.",
     noResults: "Aucune espèce correspondante dans Open Plantbook.",
+    lightAverage: "Moyenne de lumière du jour",
+    lightNoStats: "La lumière est jugée sur des moyennes quotidiennes, hebdomadaires et mensuelles. Ce capteur n'a pas encore de statistiques à long terme.",
     advice: {
       moisture: {
         low: { title: "Arrosez la plante", detail: "Le sol est plus sec que ce que cette espèce apprécie." },
@@ -403,6 +415,8 @@
     noIntegration: "प्रजाति की सीमाएँ पाने के लिए Open Plantbook इंटीग्रेशन इंस्टॉल करें।",
     lookupFailed: "यह प्रजाति Open Plantbook से लोड नहीं हो सकी।",
     noResults: "Open Plantbook में कोई मेल खाती प्रजाति नहीं मिली।",
+    lightAverage: "दिन के उजाले का औसत",
+    lightNoStats: "रोशनी का आकलन दैनिक, साप्ताहिक और मासिक औसत से होता है। इस सेंसर के पास अभी दीर्घकालिक आँकड़े नहीं हैं।",
     advice: {
       moisture: {
         low: { title: "पौधे को पानी दें", detail: "मिट्टी इस प्रजाति की पसंद से ज़्यादा सूखी है।" },
@@ -463,6 +477,8 @@
     noIntegration: "Pasang integrasi Open Plantbook untuk mendapatkan rentang spesies.",
     lookupFailed: "Spesies ini tidak dapat dimuat dari Open Plantbook.",
     noResults: "Tidak ada spesies yang cocok di Open Plantbook.",
+    lightAverage: "Rata-rata cahaya siang",
+    lightNoStats: "Cahaya dinilai dari rata-rata harian, mingguan, dan bulanan. Sensor ini belum memiliki statistik jangka panjang.",
     advice: {
       moisture: {
         low: { title: "Siram tanamannya", detail: "Tanah lebih kering daripada yang disukai spesies ini." },
@@ -523,6 +539,8 @@
     noIntegration: "Installa l'integrazione Open Plantbook per ottenere gli intervalli della specie.",
     lookupFailed: "Impossibile caricare questa specie da Open Plantbook.",
     noResults: "Nessuna specie corrispondente in Open Plantbook.",
+    lightAverage: "Media della luce diurna",
+    lightNoStats: "La luce viene valutata sulle medie giornaliere, settimanali e mensili. Questo sensore non ha ancora statistiche a lungo termine.",
     advice: {
       moisture: {
         low: { title: "Innaffia la pianta", detail: "Il terreno è più asciutto di quanto piaccia a questa specie." },
@@ -583,6 +601,8 @@
     noIntegration: "品種の範囲を取得するには Open Plantbook 連携をインストールしてください。",
     lookupFailed: "この品種を Open Plantbook から読み込めませんでした。",
     noResults: "Open Plantbook に該当する品種がありません。",
+    lightAverage: "日中の平均照度",
+    lightNoStats: "光は日・週・月ごとの平均で判定します。このセンサーにはまだ長期統計がありません。",
     advice: {
       moisture: {
         low: { title: "水をあげましょう", detail: "土がこの品種の好みより乾いています。" },
@@ -643,6 +663,8 @@
     noIntegration: "품종 범위를 가져오려면 Open Plantbook 통합 구성요소를 설치하세요.",
     lookupFailed: "Open Plantbook에서 이 품종을 불러오지 못했습니다.",
     noResults: "Open Plantbook에 일치하는 품종이 없습니다.",
+    lightAverage: "낮 시간 평균 조도",
+    lightNoStats: "빛은 일별, 주별, 월별 평균으로 판단합니다. 이 센서에는 아직 장기 통계가 없습니다.",
     advice: {
       moisture: {
         low: { title: "물을 주세요", detail: "흙이 이 품종이 좋아하는 것보다 건조합니다." },
@@ -703,6 +725,8 @@
     noIntegration: "Installeer de Open Plantbook-integratie om de bereiken van de soort te krijgen.",
     lookupFailed: "Deze soort kon niet uit Open Plantbook worden geladen.",
     noResults: "Geen overeenkomende soort in Open Plantbook.",
+    lightAverage: "Daglichtgemiddelde",
+    lightNoStats: "Licht wordt beoordeeld op dag-, week- en maandgemiddelden. Deze sensor heeft nog geen langetermijnstatistieken.",
     advice: {
       moisture: {
         low: { title: "Geef de plant water", detail: "De grond is droger dan deze soort fijn vindt." },
@@ -763,6 +787,8 @@
     noIntegration: "Zainstaluj integrację Open Plantbook, aby uzyskać zakresy dla gatunku.",
     lookupFailed: "Nie udało się wczytać tego gatunku z Open Plantbook.",
     noResults: "Nie znaleziono pasującego gatunku w Open Plantbook.",
+    lightAverage: "Średnia światła dziennego",
+    lightNoStats: "Światło oceniamy według średniej dobowej, tygodniowej i miesięcznej. Ten czujnik nie ma jeszcze statystyk długoterminowych.",
     advice: {
       moisture: {
         low: { title: "Podlej roślinę", detail: "Gleba jest suchsza, niż lubi ten gatunek." },
@@ -823,6 +849,8 @@
     noIntegration: "Instale a integração Open Plantbook para obter os intervalos da espécie.",
     lookupFailed: "Não foi possível carregar esta espécie do Open Plantbook.",
     noResults: "Nenhuma espécie correspondente no Open Plantbook.",
+    lightAverage: "Média da luz diurna",
+    lightNoStats: "A luz é avaliada por médias diárias, semanais e mensais. Este sensor ainda não tem estatísticas de longo prazo.",
     advice: {
       moisture: {
         low: { title: "Regue a planta", detail: "O solo está mais seco do que esta espécie gosta." },
@@ -887,6 +915,8 @@
     noIntegration: "Установите интеграцию Open Plantbook, чтобы получить диапазоны для вида.",
     lookupFailed: "Не удалось загрузить этот вид из Open Plantbook.",
     noResults: "В Open Plantbook нет подходящего вида.",
+    lightAverage: "Среднее дневное освещение",
+    lightNoStats: "Свет оценивается по средним значениям за сутки, неделю и месяц. У этого датчика пока нет долговременной статистики.",
     advice: {
       moisture: {
         low: { title: "Полейте растение", detail: "Почва суше, чем нравится этому виду." },
@@ -947,6 +977,8 @@
     noIntegration: "Tür aralıklarını almak için Open Plantbook entegrasyonunu kurun.",
     lookupFailed: "Bu tür Open Plantbook'tan yüklenemedi.",
     noResults: "Open Plantbook'ta eşleşen tür yok.",
+    lightAverage: "Gün ışığı ortalaması",
+    lightNoStats: "Işık; günlük, haftalık ve aylık ortalamalara göre değerlendirilir. Bu sensörün henüz uzun vadeli istatistiği yok.",
     advice: {
       moisture: {
         low: { title: "Bitkiyi sulayın", detail: "Toprak, bu türün sevdiğinden daha kuru." },
@@ -1011,6 +1043,8 @@
     noIntegration: "Встановіть інтеграцію Open Plantbook, щоб отримати діапазони для виду.",
     lookupFailed: "Не вдалося завантажити цей вид з Open Plantbook.",
     noResults: "В Open Plantbook немає відповідного виду.",
+    lightAverage: "Середнє денне освітлення",
+    lightNoStats: "Світло оцінюється за середніми значеннями за добу, тиждень і місяць. Цей датчик ще не має довготривалої статистики.",
     advice: {
       moisture: {
         low: { title: "Полийте рослину", detail: "Ґрунт сухіший, ніж подобається цьому виду." },
@@ -1071,6 +1105,8 @@
     noIntegration: "Hãy cài tích hợp Open Plantbook để lấy khoảng giá trị của loài.",
     lookupFailed: "Không thể tải loài này từ Open Plantbook.",
     noResults: "Không có loài phù hợp trong Open Plantbook.",
+    lightAverage: "Trung bình ánh sáng ban ngày",
+    lightNoStats: "Ánh sáng được đánh giá theo mức trung bình theo ngày, tuần và tháng. Cảm biến này chưa có thống kê dài hạn.",
     advice: {
       moisture: {
         low: { title: "Hãy tưới cây", detail: "Đất khô hơn mức loài này ưa thích." },
@@ -1131,6 +1167,8 @@
     noIntegration: "请安装 Open Plantbook 集成以获取品种范围。",
     lookupFailed: "无法从 Open Plantbook 加载此品种。",
     noResults: "Open Plantbook 中没有匹配的品种。",
+    lightAverage: "白天平均光照",
+    lightNoStats: "光照按日、周、月平均值判断。此传感器暂时没有长期统计数据。",
     advice: {
       moisture: {
         low: { title: "给植物浇水", detail: "土壤比该品种喜欢的更干。" },
@@ -1191,6 +1229,8 @@
     noIntegration: "請安裝 Open Plantbook 整合以取得品種範圍。",
     lookupFailed: "無法從 Open Plantbook 載入此品種。",
     noResults: "Open Plantbook 中沒有符合的品種。",
+    lightAverage: "白天平均光照",
+    lightNoStats: "光照依日、週、月平均值判斷。此感測器目前沒有長期統計資料。",
     advice: {
       moisture: {
         low: { title: "幫植物澆水", detail: "土壤比該品種喜歡的更乾。" },
@@ -2018,10 +2058,16 @@
   // src/ha-plant-care-card.ts
   var CARD_TAG = "ha-plant-care-card";
   var EDITOR_TAG = "ha-plant-care-card-editor";
-  var CARD_VERSION = "0.7.1";
+  var CARD_VERSION = "0.8.0";
   var LOOKUP_RETRY_MS = 5 * 60 * 1e3;
   var SEARCH_DEBOUNCE_MS = 500;
   var SEARCH_MIN_LENGTH = 2;
+  var LIGHT_STATS_REFRESH_MS = 30 * 60 * 1e3;
+  var LIGHT_STATS_RETRY_MS = 5 * 60 * 1e3;
+  var LIGHT_STATS_WINDOW_DAYS = 30;
+  var DAY_MS = 24 * 60 * 60 * 1e3;
+  var DAYLIGHT_MIN_LX = 10;
+  var LIGHT_VERDICT_PERIOD = "week";
   var PARAMS3 = ["moisture", "temperature", "illuminance", "conductivity"];
   var SENSOR_KEYS = [...PARAMS3, "battery"];
   var UNAVAILABLE_STATES = ["unavailable", "unknown", "none", ""];
@@ -2147,6 +2193,27 @@
     }
     return isUnavailable(row.value) || Number.isNaN(Number.parseFloat(row.value)) ? t.status.noReading : t.status.noData;
   }
+  function pointTime(point) {
+    const start = point.start;
+    return typeof start === "string" ? Date.parse(start) : start ?? Number.NaN;
+  }
+  function lightAverages(points, now) {
+    const average = (days) => {
+      const since = now - days * DAY_MS;
+      const lit = points.filter((point) => {
+        const time = pointTime(point);
+        return Number.isFinite(time) && time >= since && typeof point.mean === "number" && point.mean >= DAYLIGHT_MIN_LX;
+      });
+      if (lit.length === 0) {
+        return void 0;
+      }
+      return lit.reduce((sum, point) => sum + point.mean, 0) / lit.length;
+    };
+    return { day: average(1), week: average(7), month: average(30) };
+  }
+  function periodLabel(unit, language) {
+    return new Intl.NumberFormat(language, { style: "unit", unit, unitDisplay: "long" }).format(1);
+  }
   var STYLE = `
   :host { display:block; }
   .card {
@@ -2223,6 +2290,11 @@
   .aico { display:inline-flex; flex:none; width:40px; height:40px; align-items:center; justify-content:center; border-radius:50%; background: var(--alert); color:#fff; }
   .atitle { font-size:15px; font-weight:700; }
   .adetail { font-size:13px; margin-top:1px; color: var(--muted); }
+  .avgs { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:4px; font-size:12px; color: var(--muted); }
+  .avg { display:inline-flex; align-items:center; gap:4px; }
+  .avg svg { width:14px; height:14px; }
+  .avg.ok svg { color: var(--ok); }
+  .avg.low, .avg.high { color: var(--alert-text); font-weight:600; }
   .foot { padding:8px 16px 4px; font-size:12px; color: var(--muted); }
   .notice { padding:0 16px 12px; font-size:12px; color: var(--muted); }
 `;
@@ -2234,6 +2306,7 @@
     _imageResolving = false;
     _failedImage = "";
     _lookup;
+    _light;
     _renderKey = "";
     static getConfigElement() {
       return document.createElement(EDITOR_TAG);
@@ -2411,6 +2484,62 @@
       }
       this._render();
     }
+    /**
+     * Daylight averages for the light sensor, from long-term statistics. They are fetched once and then
+     * refreshed every half hour: statistics are hourly, so asking more often only repeats the answer.
+     */
+    _lightState() {
+      const entityId = this._config.illuminance;
+      if (!entityId) {
+        return void 0;
+      }
+      const known = this._light;
+      if (known && known.entity === entityId) {
+        if (known.status === "loading" || Date.now() < known.refreshAt) {
+          return known;
+        }
+      }
+      this._fetchLight(entityId);
+      return this._light && this._light.entity === entityId ? this._light : { entity: entityId, status: "loading" };
+    }
+    _fetchLight(entityId) {
+      const hass = this._hass;
+      const previous = this._light && this._light.entity === entityId ? this._light : void 0;
+      this._light = previous?.status === "ready" ? { ...previous, refreshAt: Date.now() + LIGHT_STATS_RETRY_MS } : { entity: entityId, status: "loading" };
+      const now = Date.now();
+      Promise.resolve().then(
+        () => hass.callWS({
+          type: "recorder/statistics_during_period",
+          start_time: new Date(now - LIGHT_STATS_WINDOW_DAYS * DAY_MS).toISOString(),
+          statistic_ids: [entityId],
+          period: "hour",
+          types: ["mean"]
+        })
+      ).then((result) => {
+        const points = result?.[entityId];
+        if (!Array.isArray(points) || points.length === 0) {
+          throw new Error("no statistics");
+        }
+        this._settleLight(entityId, {
+          entity: entityId,
+          status: "ready",
+          averages: lightAverages(points, Date.now()),
+          refreshAt: Date.now() + LIGHT_STATS_REFRESH_MS
+        });
+      }).catch(() => {
+        this._settleLight(entityId, {
+          entity: entityId,
+          status: "error",
+          refreshAt: Date.now() + LIGHT_STATS_RETRY_MS
+        });
+      });
+    }
+    _settleLight(entityId, outcome) {
+      if (this._config.illuminance === entityId) {
+        this._light = outcome;
+      }
+      this._render();
+    }
     _summary(language, state, rows) {
       const t = STRINGS[language];
       const problems = rows.filter((row) => row.status === STATUS_LOW || row.status === STATUS_HIGH);
@@ -2443,7 +2572,7 @@
       const reading = row.status === STATUS_UNKNOWN && isUnavailable(row.value) ? "–" : `${formatReading(row.value, language)} ${row.unit}`.trim();
       const status = statusLabel(row, t);
       const name = `${label}: ${reading}, ${status}, ${t.showHistory}`;
-      const bar = isBounded(row.range) ? `<div class="bar" aria-hidden="true"><div class="zone"></div><div class="tick" style="inset-inline-start:${markerPercent(row.value, row.range, row.param === "illuminance")}%"></div></div>` : "";
+      const bar = isBounded(row.range) ? `<div class="bar" aria-hidden="true"><div class="zone"></div><div class="tick" style="inset-inline-start:${markerPercent(row.judged ?? row.value, row.range, row.param === "illuminance")}%"></div></div>` : "";
       const missing = loading ? "" : t.noSpeciesData;
       const ideal = row.range ? `${t.ideal} <bdi dir="ltr">${escapeHtml(formatRange(row.range, t, language))}</bdi>` : missing;
       return `
@@ -2451,8 +2580,29 @@
           <div class="head" role="button" tabindex="0" data-entity="${escapeHtml(entityId)}" aria-label="${escapeHtml(name)}"><span class="lbl"><span class="ico">${ICONS[row.param]}</span>${label}</span><span class="val"><b><bdi dir="ltr">${escapeHtml(reading)}</bdi></b><span class="hist">${ICONS.history}</span></span></div>
           ${bar}
           <div class="meta"><span>${ideal}</span><span class="tag">${ICONS[row.status]}${status}</span></div>
+          ${this._averagesHtml(row, t, language, loading)}
           ${adviceHtml}
         </div>`;
+    }
+    _averagesHtml(row, t, language, loading) {
+      if (row.param !== "illuminance") {
+        return "";
+      }
+      const entityState = this._light;
+      if (!row.averages) {
+        return entityState?.status === "error" ? `<div class="avgs">${t.lightNoStats}</div>` : "";
+      }
+      const periods = [
+        ["day", row.averages.day],
+        ["week", row.averages.week],
+        ["month", row.averages.month]
+      ];
+      const items = periods.map(([period, value]) => {
+        const shown = value === void 0 ? "–" : `${formatNumber(Math.round(value), language)} ${escapeHtml(row.unit || row.range?.unit || "lx")}`;
+        const status = value === void 0 || loading ? STATUS_UNKNOWN : evaluate(String(value), row.range);
+        return `<span class="avg ${status}">${ICONS[status]}${escapeHtml(periodLabel(period, language))} <bdi dir="ltr">${shown}</bdi></span>`;
+      });
+      return `<div class="avgs" role="group" aria-label="${escapeHtml(t.lightAverage)}">${t.lightAverage}: ${items.join("")}</div>`;
     }
     _render() {
       if (!this._config || !this._hass) {
@@ -2463,9 +2613,16 @@
       const t = STRINGS[language];
       const speciesState = this._speciesState();
       const species = speciesState.status === "ready" ? speciesState.species : void 0;
+      const lightState = this._lightState();
       const rows = PARAMS3.filter((param) => config[param]).map((param) => {
         const { value, unit } = this._readSensor(param);
         const range = species?.ranges[param];
+        if (param === "illuminance") {
+          const averages = lightState?.status === "ready" ? lightState.averages : void 0;
+          const judged = averages?.[LIGHT_VERDICT_PERIOD];
+          const judgedText = judged === void 0 ? "unavailable" : String(Math.round(judged));
+          return { param, value, unit, range, status: evaluate(judgedText, range), judged: judgedText, averages };
+        }
         return { param, value, unit, range, status: evaluate(value, range) };
       });
       const battery = config.battery ? this._readSensor("battery") : null;
@@ -2475,7 +2632,8 @@
       const renderKey = JSON.stringify([
         config,
         speciesState,
-        rows.map((row) => [row.value, row.unit]),
+        rows.map((row) => [row.value, row.unit, row.judged, row.averages]),
+        lightState?.status,
         battery,
         areaName,
         language,

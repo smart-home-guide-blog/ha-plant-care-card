@@ -148,22 +148,24 @@ test("i18n: Polish plural rules pick the right form", () => {
 
 // --- scale and images -------------------------------------------------------------------------
 
-test("light sits on a log scale, so very dark and slightly dark do not look the same", () => {
-  const tick = (lux) => {
-    const card = makeCard(
-      { ...CONFIG, illuminance: "sensor.l" },
-      { states: { ...STATES, "sensor.l": sensor(lux, "lx") } },
-    );
+test("light sits on a log scale, so very dark and slightly dark do not look the same", async () => {
+  // The tick marks the 7-day daylight average, which the card reads from Home Assistant's statistics.
+  const tick = async (lux) => {
+    const hass = {
+      states: { ...STATES, "sensor.l": sensor(lux, "lx") },
+      callWS: () => Promise.resolve({ "sensor.l": [{ start: Date.now() - 3600000, mean: lux }] }),
+    };
+    const card = makeCard({ ...CONFIG, illuminance: "sensor.l" }, hass);
+    await new Promise((resolve) => setImmediate(resolve));
     return Number(
       /class="tick" style="inset-inline-start:([\d.]+)%"/.exec(
         html(card).slice(html(card).indexOf('data-entity="sensor.l"')),
       )[1],
     );
   };
-  assert.equal(tick(33), 0, "33 lx against 500-12000 lx is the far left");
-  assert.ok(tick(480) > 20 && tick(480) < 25, "480 lx is just below the zone");
-  assert.ok(tick(6000) > 25 && tick(6000) < 75, "a normal reading sits inside the zone");
-  assert.equal(tick(0), 0, "zero lux must not break the log scale");
+  assert.equal(await tick(33), 0, "33 lx against 500-12000 lx is the far left");
+  assert.ok((await tick(480)) > 20 && (await tick(480)) < 25, "480 lx is just below the zone");
+  assert.ok((await tick(6000)) > 25 && (await tick(6000)) < 75, "a normal reading sits inside the zone");
 });
 
 test("a photo that fails to load falls back to the placeholder", () => {

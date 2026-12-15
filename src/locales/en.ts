@@ -28,6 +28,8 @@ export const en: Strings = {
   noIntegration: "Install the Open Plantbook integration to get species ranges.",
   lookupFailed: "Could not load this species from Open Plantbook.",
   noResults: "No matching species in Open Plantbook.",
+  lightAverage: "Daylight average",
+  lightNoStats: "Light is judged on daily, weekly and monthly averages. This sensor has no long-term statistics yet.",
   advice: {
     moisture: {
       low: { title: "Water the plant", detail: "The soil is drier than this species likes." },

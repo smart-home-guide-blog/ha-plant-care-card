@@ -28,6 +28,9 @@ export const tr: Strings = {
   noIntegration: "Tür aralıklarını almak için Open Plantbook entegrasyonunu kurun.",
   lookupFailed: "Bu tür Open Plantbook'tan yüklenemedi.",
   noResults: "Open Plantbook'ta eşleşen tür yok.",
+  lightAverage: "Gün ışığı ortalaması",
+  lightNoStats:
+    "Işık; günlük, haftalık ve aylık ortalamalara göre değerlendirilir. Bu sensörün henüz uzun vadeli istatistiği yok.",
   advice: {
     moisture: {
       low: { title: "Bitkiyi sulayın", detail: "Toprak, bu türün sevdiğinden daha kuru." },

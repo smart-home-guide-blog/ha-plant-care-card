@@ -28,6 +28,8 @@ export const bn: Strings = {
   noIntegration: "প্রজাতির সীমা পেতে Open Plantbook ইন্টিগ্রেশন ইনস্টল করুন।",
   lookupFailed: "Open Plantbook থেকে এই প্রজাতি লোড করা যায়নি।",
   noResults: "Open Plantbook-এ মিল থাকা কোনো প্রজাতি নেই।",
+  lightAverage: "দিনের আলোর গড়",
+  lightNoStats: "আলো মূল্যায়ন করা হয় দৈনিক, সাপ্তাহিক ও মাসিক গড় দিয়ে। এই সেন্সরের এখনও দীর্ঘমেয়াদি পরিসংখ্যান নেই।",
   advice: {
     moisture: {
       low: { title: "গাছে পানি দিন", detail: "এই প্রজাতির পছন্দের চেয়ে মাটি বেশি শুকনো।" },

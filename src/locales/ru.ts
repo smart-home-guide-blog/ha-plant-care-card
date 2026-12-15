@@ -32,6 +32,9 @@ export const ru: Strings = {
   noIntegration: "Установите интеграцию Open Plantbook, чтобы получить диапазоны для вида.",
   lookupFailed: "Не удалось загрузить этот вид из Open Plantbook.",
   noResults: "В Open Plantbook нет подходящего вида.",
+  lightAverage: "Среднее дневное освещение",
+  lightNoStats:
+    "Свет оценивается по средним значениям за сутки, неделю и месяц. У этого датчика пока нет долговременной статистики.",
   advice: {
     moisture: {
       low: { title: "Полейте растение", detail: "Почва суше, чем нравится этому виду." },
