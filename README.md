@@ -40,6 +40,8 @@ want the dashboard to tell you whether the plant is fine.
   23 popular houseplants are built in and work straight away. For anything else, the optional
   [Open Plantbook](https://open.plantbook.io/) integration adds thousands more species.
 - 🚦 **Instant verdict.** Every reading is OK, LOW or HIGH. No more squinting at graphs.
+- ☀️ **Light is judged on averages.** A lux sensor reads zero at night and spikes in direct sun, so
+  the light row shows the daylight average of the last day, week and month and judges the week.
 - 💬 **Advice, not just data.** When something is off, the card says what to change.
 - 🔍 **It shows its working.** The card names where each range came from. When there is no range
   for a reading, it says "no species data" instead of judging it against a number somebody made
@@ -150,7 +152,8 @@ One card per plant. Got five plants? Add five cards and put them in a grid. 🪴
   work without it. With it, the card can also look up any other species. Without it, a species that
   is not built in shows your readings and says what to install.
 - At least one numeric sensor entity per plant (soil moisture, temperature, light, conductivity
-  or battery).
+  or battery). A light sensor needs long-term statistics (a `state_class`) and the Recorder, because
+  the card judges light on daylight averages. An hour counts as daylight from 10 lx.
 - Tested on **Home Assistant 2026.12.2** in desktop Chrome. Other versions and the mobile apps
   are untested, so if you try one, tell us how it went in an issue.
 
@@ -162,6 +165,7 @@ One card per plant. Got five plants? Add five cards and put them in a grid. 🪴
 | **Select at least one sensor entity** | The card needs at least one of `moisture`, `temperature`, `illuminance`, `conductivity` or `battery` |
 | **Install the Open Plantbook integration** | That species is not in the built-in list, and the card could not find the integration in Home Assistant. Pick a built-in plant, or install and set up the integration (see Requirements), then wait up to five minutes or reload the dashboard |
 | **Could not load this species from Open Plantbook** | The name is not in Open Plantbook (use the editor's search to find the exact name), the account hit its rate limit, or the service was unreachable. The line under the message says what Home Assistant answered. The card tries again after five minutes |
+| The light row says **no data** and mentions long-term statistics | Home Assistant keeps statistics only for sensors with a `state_class` (usually `measurement`). Give the light sensor one, or check the Recorder is on. The card never judges light on the reading of the moment |
 | A row says **no species data** | No species is chosen, or Open Plantbook has no range for that reading for this species |
 | Photo does not show | Use a URL, or pick the image in the media selector. Files from `/config/www/` are served at `/local/...` |
 | Numbers look off | Cheap capacitive soil probes are not calibrated to a common scale. Judge the trend, not one absolute value |

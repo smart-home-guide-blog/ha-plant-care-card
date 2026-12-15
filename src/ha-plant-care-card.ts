@@ -69,6 +69,26 @@ interface Row {
   unit: string;
   range: Range | undefined;
   status: Status;
+  /** Light only: the value the verdict was made on, as a string (the 7-day average). */
+  judged?: string;
+  averages?: LightAverages;
+}
+
+/** Daylight averages of the light sensor over the last day, week and month. Missing = no daylight hour in the window. */
+interface LightAverages {
+  day: number | undefined;
+  week: number | undefined;
+  month: number | undefined;
+}
+
+type LightStats =
+  | { entity: string; status: "loading" }
+  | { entity: string; status: "ready"; averages: LightAverages; refreshAt: number }
+  | { entity: string; status: "error"; refreshAt: number };
+
+interface StatisticPoint {
+  start?: number | string;
+  mean?: number | null;
 }
 
 declare global {
@@ -79,12 +99,23 @@ declare global {
 
 const CARD_TAG = "ha-plant-care-card";
 const EDITOR_TAG = "ha-plant-care-card-editor";
-const CARD_VERSION = "0.7.1";
+const CARD_VERSION = "0.8.0";
 
 // A failed lookup is tried again after this long, so installing the integration needs no page reload.
 const LOOKUP_RETRY_MS = 5 * 60 * 1000;
 const SEARCH_DEBOUNCE_MS = 500;
 const SEARCH_MIN_LENGTH = 2;
+
+// Light is judged on averages from Home Assistant's long-term statistics, not on the reading of the
+// moment: a sensor that says 0 lx at night or 40000 lx for a minute of direct sun says little about the plant.
+const LIGHT_STATS_REFRESH_MS = 30 * 60 * 1000;
+const LIGHT_STATS_RETRY_MS = 5 * 60 * 1000;
+const LIGHT_STATS_WINDOW_DAYS = 30;
+const DAY_MS = 24 * 60 * 60 * 1000;
+// An hour counts as daylight when its mean is at least this. Night hours would otherwise pull every average
+// far below any species minimum, and the species ranges describe the light a plant gets while it is lit.
+const DAYLIGHT_MIN_LX = 10;
+const LIGHT_VERDICT_PERIOD: keyof LightAverages = "week";
 
 const PARAMS: readonly Param[] = ["moisture", "temperature", "illuminance", "conductivity"];
 const SENSOR_KEYS: readonly SensorKey[] = [...PARAMS, "battery"];
@@ -244,6 +275,31 @@ function statusLabel(row: Row, t: Strings): string {
   return isUnavailable(row.value) || Number.isNaN(Number.parseFloat(row.value)) ? t.status.noReading : t.status.noData;
 }
 
+function pointTime(point: StatisticPoint): number {
+  const start = point.start;
+  return typeof start === "string" ? Date.parse(start) : (start ?? Number.NaN);
+}
+
+/** Mean of the hourly means that count as daylight, per window. Exported only through the card, kept pure for the tests. */
+function lightAverages(points: readonly StatisticPoint[], now: number): LightAverages {
+  const average = (days: number): number | undefined => {
+    const since = now - days * DAY_MS;
+    const lit = points.filter((point) => {
+      const time = pointTime(point);
+      return Number.isFinite(time) && time >= since && typeof point.mean === "number" && point.mean >= DAYLIGHT_MIN_LX;
+    });
+    if (lit.length === 0) {
+      return undefined;
+    }
+    return lit.reduce((sum, point) => sum + (point.mean as number), 0) / lit.length;
+  };
+  return { day: average(1), week: average(7), month: average(30) };
+}
+
+function periodLabel(unit: "day" | "week" | "month", language: string): string {
+  return new Intl.NumberFormat(language, { style: "unit", unit, unitDisplay: "long" }).format(1);
+}
+
 const STYLE = `
   :host { display:block; }
   .card {
@@ -320,6 +376,11 @@ const STYLE = `
   .aico { display:inline-flex; flex:none; width:40px; height:40px; align-items:center; justify-content:center; border-radius:50%; background: var(--alert); color:#fff; }
   .atitle { font-size:15px; font-weight:700; }
   .adetail { font-size:13px; margin-top:1px; color: var(--muted); }
+  .avgs { display:flex; flex-wrap:wrap; gap:4px 12px; margin-top:4px; font-size:12px; color: var(--muted); }
+  .avg { display:inline-flex; align-items:center; gap:4px; }
+  .avg svg { width:14px; height:14px; }
+  .avg.ok svg { color: var(--ok); }
+  .avg.low, .avg.high { color: var(--alert-text); font-weight:600; }
   .foot { padding:8px 16px 4px; font-size:12px; color: var(--muted); }
   .notice { padding:0 16px 12px; font-size:12px; color: var(--muted); }
 `;
@@ -332,6 +393,7 @@ class PlantCareCard extends HTMLElement {
   _imageResolving = false;
   _failedImage = "";
   _lookup?: Lookup;
+  _light?: LightStats;
   _renderKey = "";
 
   static getConfigElement() {
@@ -534,6 +596,73 @@ class PlantCareCard extends HTMLElement {
     this._render();
   }
 
+  /**
+   * Daylight averages for the light sensor, from long-term statistics. They are fetched once and then
+   * refreshed every half hour: statistics are hourly, so asking more often only repeats the answer.
+   */
+  _lightState(): LightStats | undefined {
+    const entityId = this._config.illuminance;
+    if (!entityId) {
+      return undefined;
+    }
+    const known = this._light;
+    if (known && known.entity === entityId) {
+      if (known.status === "loading" || Date.now() < known.refreshAt) {
+        return known;
+      }
+    }
+    this._fetchLight(entityId);
+    return this._light && this._light.entity === entityId ? this._light : { entity: entityId, status: "loading" };
+  }
+
+  _fetchLight(entityId: string): void {
+    const hass = this._hass;
+    const previous = this._light && this._light.entity === entityId ? this._light : undefined;
+    // Keep showing the last good answer while the next one loads, so the card does not flicker back to "no data".
+    this._light =
+      previous?.status === "ready"
+        ? { ...previous, refreshAt: Date.now() + LIGHT_STATS_RETRY_MS }
+        : { entity: entityId, status: "loading" };
+    const now = Date.now();
+    Promise.resolve()
+      .then(() =>
+        hass.callWS<Record<string, StatisticPoint[]>>({
+          type: "recorder/statistics_during_period",
+          start_time: new Date(now - LIGHT_STATS_WINDOW_DAYS * DAY_MS).toISOString(),
+          statistic_ids: [entityId],
+          period: "hour",
+          types: ["mean"],
+        }),
+      )
+      .then((result) => {
+        const points = result?.[entityId];
+        if (!Array.isArray(points) || points.length === 0) {
+          throw new Error("no statistics");
+        }
+        this._settleLight(entityId, {
+          entity: entityId,
+          status: "ready",
+          averages: lightAverages(points, Date.now()),
+          refreshAt: Date.now() + LIGHT_STATS_REFRESH_MS,
+        });
+      })
+      .catch(() => {
+        this._settleLight(entityId, {
+          entity: entityId,
+          status: "error",
+          refreshAt: Date.now() + LIGHT_STATS_RETRY_MS,
+        });
+      });
+  }
+
+  _settleLight(entityId: string, outcome: LightStats): void {
+    // The user may have picked another light sensor while this one was loading: drop the late answer.
+    if (this._config.illuminance === entityId) {
+      this._light = outcome;
+    }
+    this._render();
+  }
+
   _summary(language: Language, state: SpeciesState, rows: Row[]): string {
     const t = STRINGS[language];
     const problems = rows.filter((row) => row.status === STATUS_LOW || row.status === STATUS_HIGH);
@@ -574,7 +703,7 @@ class PlantCareCard extends HTMLElement {
     // The accessible name has to carry the value and status: aria-label replaces the visible text.
     const name = `${label}: ${reading}, ${status}, ${t.showHistory}`;
     const bar = isBounded(row.range)
-      ? `<div class="bar" aria-hidden="true"><div class="zone"></div><div class="tick" style="inset-inline-start:${markerPercent(row.value, row.range, row.param === "illuminance")}%"></div></div>`
+      ? `<div class="bar" aria-hidden="true"><div class="zone"></div><div class="tick" style="inset-inline-start:${markerPercent(row.judged ?? row.value, row.range, row.param === "illuminance")}%"></div></div>`
       : "";
     // While the species is still loading, "no species data" would be a claim the card cannot make yet.
     const missing = loading ? "" : t.noSpeciesData;
@@ -586,8 +715,34 @@ class PlantCareCard extends HTMLElement {
           <div class="head" role="button" tabindex="0" data-entity="${escapeHtml(entityId)}" aria-label="${escapeHtml(name)}"><span class="lbl"><span class="ico">${ICONS[row.param]}</span>${label}</span><span class="val"><b><bdi dir="ltr">${escapeHtml(reading)}</bdi></b><span class="hist">${ICONS.history}</span></span></div>
           ${bar}
           <div class="meta"><span>${ideal}</span><span class="tag">${ICONS[row.status]}${status}</span></div>
+          ${this._averagesHtml(row, t, language, loading)}
           ${adviceHtml}
         </div>`;
+  }
+
+  _averagesHtml(row: Row, t: Strings, language: Language, loading: boolean): string {
+    if (row.param !== "illuminance") {
+      return "";
+    }
+    const entityState = this._light;
+    if (!row.averages) {
+      // Say why there is no verdict instead of falling back to the reading of the moment.
+      return entityState?.status === "error" ? `<div class="avgs">${t.lightNoStats}</div>` : "";
+    }
+    const periods = [
+      ["day", row.averages.day],
+      ["week", row.averages.week],
+      ["month", row.averages.month],
+    ] as const;
+    const items = periods.map(([period, value]) => {
+      const shown =
+        value === undefined
+          ? "–"
+          : `${formatNumber(Math.round(value), language)} ${escapeHtml(row.unit || row.range?.unit || "lx")}`;
+      const status = value === undefined || loading ? STATUS_UNKNOWN : evaluate(String(value), row.range);
+      return `<span class="avg ${status}">${ICONS[status]}${escapeHtml(periodLabel(period, language))} <bdi dir="ltr">${shown}</bdi></span>`;
+    });
+    return `<div class="avgs" role="group" aria-label="${escapeHtml(t.lightAverage)}">${t.lightAverage}: ${items.join("")}</div>`;
   }
 
   _render(): void {
@@ -599,9 +754,16 @@ class PlantCareCard extends HTMLElement {
     const t = STRINGS[language];
     const speciesState = this._speciesState();
     const species = speciesState.status === "ready" ? speciesState.species : undefined;
+    const lightState = this._lightState();
     const rows: Row[] = PARAMS.filter((param) => config[param]).map((param) => {
       const { value, unit } = this._readSensor(param);
       const range = species?.ranges[param];
+      if (param === "illuminance") {
+        const averages = lightState?.status === "ready" ? lightState.averages : undefined;
+        const judged = averages?.[LIGHT_VERDICT_PERIOD];
+        const judgedText = judged === undefined ? "unavailable" : String(Math.round(judged));
+        return { param, value, unit, range, status: evaluate(judgedText, range), judged: judgedText, averages };
+      }
       return { param, value, unit, range, status: evaluate(value, range) };
     });
     const battery = config.battery ? this._readSensor("battery") : null;
@@ -615,7 +777,8 @@ class PlantCareCard extends HTMLElement {
     const renderKey = JSON.stringify([
       config,
       speciesState,
-      rows.map((row) => [row.value, row.unit]),
+      rows.map((row) => [row.value, row.unit, row.judged, row.averages]),
+      lightState?.status,
       battery,
       areaName,
       language,

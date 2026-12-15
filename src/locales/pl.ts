@@ -28,6 +28,9 @@ export const pl: Strings = {
   noIntegration: "Zainstaluj integrację Open Plantbook, aby uzyskać zakresy dla gatunku.",
   lookupFailed: "Nie udało się wczytać tego gatunku z Open Plantbook.",
   noResults: "Nie znaleziono pasującego gatunku w Open Plantbook.",
+  lightAverage: "Średnia światła dziennego",
+  lightNoStats:
+    "Światło oceniamy według średniej dobowej, tygodniowej i miesięcznej. Ten czujnik nie ma jeszcze statystyk długoterminowych.",
   advice: {
     moisture: {
       low: { title: "Podlej roślinę", detail: "Gleba jest suchsza, niż lubi ten gatunek." },

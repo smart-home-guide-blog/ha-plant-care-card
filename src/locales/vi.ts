@@ -28,6 +28,9 @@ export const vi: Strings = {
   noIntegration: "Hãy cài tích hợp Open Plantbook để lấy khoảng giá trị của loài.",
   lookupFailed: "Không thể tải loài này từ Open Plantbook.",
   noResults: "Không có loài phù hợp trong Open Plantbook.",
+  lightAverage: "Trung bình ánh sáng ban ngày",
+  lightNoStats:
+    "Ánh sáng được đánh giá theo mức trung bình theo ngày, tuần và tháng. Cảm biến này chưa có thống kê dài hạn.",
   advice: {
     moisture: {
       low: { title: "Hãy tưới cây", detail: "Đất khô hơn mức loài này ưa thích." },

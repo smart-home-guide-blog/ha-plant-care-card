@@ -28,6 +28,9 @@ export const id: Strings = {
   noIntegration: "Pasang integrasi Open Plantbook untuk mendapatkan rentang spesies.",
   lookupFailed: "Spesies ini tidak dapat dimuat dari Open Plantbook.",
   noResults: "Tidak ada spesies yang cocok di Open Plantbook.",
+  lightAverage: "Rata-rata cahaya siang",
+  lightNoStats:
+    "Cahaya dinilai dari rata-rata harian, mingguan, dan bulanan. Sensor ini belum memiliki statistik jangka panjang.",
   advice: {
     moisture: {
       low: { title: "Siram tanamannya", detail: "Tanah lebih kering daripada yang disukai spesies ini." },

@@ -28,6 +28,8 @@ export const ko: Strings = {
   noIntegration: "품종 범위를 가져오려면 Open Plantbook 통합 구성요소를 설치하세요.",
   lookupFailed: "Open Plantbook에서 이 품종을 불러오지 못했습니다.",
   noResults: "Open Plantbook에 일치하는 품종이 없습니다.",
+  lightAverage: "낮 시간 평균 조도",
+  lightNoStats: "빛은 일별, 주별, 월별 평균으로 판단합니다. 이 센서에는 아직 장기 통계가 없습니다.",
   advice: {
     moisture: {
       low: { title: "물을 주세요", detail: "흙이 이 품종이 좋아하는 것보다 건조합니다." },

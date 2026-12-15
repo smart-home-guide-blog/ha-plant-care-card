@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.8.0 - 2026-12-15
+
+**Light is judged on daylight averages, not on the reading of the moment.**
+
+- The light row no longer says LOW because it is night, or HIGH because the sun hit the sensor for a
+  minute. The card now reads Home Assistant's long-term statistics for the light sensor and shows the
+  daylight average over the last day, week and month, each with its own OK, LOW or HIGH mark.
+- The verdict, the summary line and the advice follow the 7-day average. The reading of the moment is
+  still shown in the row header, and a tap still opens the sensor's history.
+- An hour counts as daylight when its mean is at least 10 lx. Without that, night hours would pull every
+  average below any species minimum.
+- The sensor needs long-term statistics, which Home Assistant keeps for sensors with a `state_class`
+  (most lux sensors have one). Without them the row says "no data" and explains why. It never falls back
+  to the reading of the moment.
+- One request to Home Assistant per half hour (`recorder/statistics_during_period`). The card still makes
+  no network request of its own.
+- New strings in all 20 languages, written with AI like the rest and not reviewed by native speakers.
+- Soil moisture, temperature and conductivity are unchanged: they are still judged on the current reading.
+
 ## 0.7.1 - 2026-12-14
 
 **Open Plantbook is optional again, and 23 plants are built in.**

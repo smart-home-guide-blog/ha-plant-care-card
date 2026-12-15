@@ -96,7 +96,14 @@ function makeHass(reading) {
   for (const [pid, record] of Object.entries(MOCK_PLANTBOOK)) {
     states[`openplantbook.${pid.replace(/[^a-z0-9]+/g, "_")}`] = { state: record.display_pid, attributes: record };
   }
-  return { states, language: LANGUAGE };
+  // The light row is judged on daylight averages from long-term statistics, which the preview fakes:
+  // every hour of the last 30 days reads the example's light value, so the averages equal it.
+  const callWS = () => {
+    const now = Date.now();
+    const points = Array.from({ length: 30 * 24 }, (_, i) => ({ start: now - (i + 1) * 3600000, mean: reading.illuminance }));
+    return Promise.resolve({ "sensor.mock_illuminance": points });
+  };
+  return { states, language: LANGUAGE, callWS };
 }
 
 function addCard(grid, caption) {

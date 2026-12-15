@@ -51,6 +51,10 @@ export interface Strings {
   lookupFailed: string;
   /** The Open Plantbook search in the editor found nothing. */
   noResults: string;
+  /** Light is judged on daylight averages; the row shows them under this label. */
+  lightAverage: string;
+  /** Shown when the light sensor has no long-term statistics, so there is no verdict. */
+  lightNoStats: string;
   advice: Record<Param, Record<Side, AdviceText>>;
   editor: {
     name: string;
