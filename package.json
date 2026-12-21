@@ -20,11 +20,11 @@
     "coverage": "node scripts/coverage.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@types/node": "26.6.12",
     "esbuild": "0.28.2",
-    "fast-check": "4.11.0",
-    "typescript": "7.0.2"
+    "fast-check": "5.0.1",
+    "typescript": "7.1.2"
   },
   "engines": {
     "node": ">=22.18"
